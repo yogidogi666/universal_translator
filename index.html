@@ -121,7 +121,7 @@
   <!-- ===================================================================== -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Unfinished Session Recovery Banner (Appears only if a previous translation was interrupted) -->
+    <!-- Unfinished Session Recovery Banner -->
     <section id="resumeCheckpointBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-start gap-3">
         <span class="text-xl">📂</span>
@@ -225,14 +225,13 @@
           <div class="space-y-2 pt-3 border-t border-slate-100">
             <label for="modelSelect" class="block text-sm font-semibold text-slate-800" data-i18n="selectModelLabel">בחר גרסת Gemini</label>
             <select id="modelSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
-              <option value="gemini-3.8-flash">gemini-3.8-flash — מומלץ: מהיר, מדויק ומתאים לכל מסמך</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite — חסכוני ומהיר במיוחד (מצוין לחבילה החינמית)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite — ברירת מחדל: הכי מהיר ויציב (חינמי ובתשלום)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite — מהיר וקל במיוחד</option>
               <option value="gemini-4-hydrogen">gemini-4-hydrogen — דור חדש, חכם ומהיר</option>
-              <option value="gemini-4-carbon">gemini-4-carbon — רמת הדיוק הגבוהה ביותר (לחשבונות בתשלום)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite — גרסה קלה ויציבה</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash — מתקדם למסמכים מורכבים</option>
             </select>
             <p id="modelRecommendationHint" class="text-xs text-slate-500 leading-relaxed" data-i18n="modelHint">
-              הרשימה מסוננת אוטומטית כך שיופיעו רק גרסאות פעילות שתומכות בקריאת מסמכים ותמונות — ללא גרסאות ישנות או לא נתמכות.
+              בעת בדיקת המפתח, המערכת בודקת בפועל כל גרסה מול שרת Google, מסירה לחלוטין גרסאות לא פעילות או חסומות, ובוחרת אוטומטית את הגרסה המהירה ביותר שעובדת.
             </p>
           </div>
 
@@ -368,7 +367,7 @@
           <p class="text-xs text-slate-500 mt-1" data-i18n="dropZoneSub">אפשר להעלות קובצי PDF, תמונות סרוקות (PNG, JPG), מסמכי Word (.docx) או קובצי טקסט (.txt)</p>
         </div>
 
-        <!-- Uploaded Files List (Each card has clear, working Page Range selection!) -->
+        <!-- Uploaded Files List -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-800">
@@ -403,7 +402,7 @@
     <!-- =================================================================== -->
     <section id="stepPanel3" class="step-panel hidden space-y-5">
 
-      <!-- 3A. Pre-Flight Summary Card (Hidden once execution starts) -->
+      <!-- 3A. Pre-Flight Summary Card -->
       <div id="preRunSummaryCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
         <div>
           <span class="text-xs font-bold text-indigo-600" data-i18n="step3Badge">שלב 3 מתוך 3 — בדיקה אחרונה</span>
@@ -452,7 +451,7 @@
         </div>
       </div>
 
-      <!-- 3B. Live Progress Card (Appears once translation starts) -->
+      <!-- 3B. Live Progress Card -->
       <div id="liveExecutionCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -540,7 +539,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: SIMPLE HUMAN HELP GUIDE                                      -->
   <!-- ===================================================================== -->
-  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="guideModal" class="modal-backdrop fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-lg font-bold text-slate-900" data-i18n="modalGuideTitle">איך האתר עובד?</h3>
@@ -575,7 +574,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: OPTIONAL CLOUD SYNC (EMAIL)                                  -->
   <!-- ===================================================================== -->
-  <div id="accountModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="accountModal" class="modal-backdrop fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-lg font-bold text-slate-900" data-i18n="accountModalTitle">שמירת רשימת תרגומים בענן</h3>
@@ -604,7 +603,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: PREVIOUS TRANSLATIONS HISTORY                                -->
   <!-- ===================================================================== -->
-  <div id="historyModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="historyModal" class="modal-backdrop fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
@@ -634,88 +633,30 @@
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 0. GENERATE HIGH-RES CHROME TAB FAVICON PNG FROM OUR SVG LOGO
+    // 1. VERIFIED ACTIVE GEMINI MODELS (Live-probed for speed & reliability)
     // =========================================================================
-    function generatePngFavicon() {
-      try {
-        const svgLink = document.getElementById("faviconSvg");
-        const pngLink = document.getElementById("faviconPng");
-        const appleLink = document.getElementById("appleTouchIcon");
-        if (!svgLink || !pngLink) return;
-
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = 64;
-          canvas.height = 64;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, 64, 64);
-          const pngData = canvas.toDataURL("image/png");
-          pngLink.href = pngData;
-          if (appleLink) appleLink.href = pngData;
-        };
-        img.src = svgLink.href;
-      } catch {
-        // SVG favicon remains active automatically
-      }
-    }
-    generatePngFavicon();
-
-    // Configure PDF.js worker
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
-
-    // =========================================================================
-    // 1. CURATED ACTIVE GEMINI MODELS (Strictly verified document/vision models)
-    // =========================================================================
-    const DEFAULT_VERIFIED_MODELS = [
-      { id: "gemini-3.8-flash", label: "gemini-3.8-flash — מומלץ: מהיר, מדויק ומתאים לכל מסמך" },
-      { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite — חסכוני ומהיר במיוחד (מצוין לחבילה החינמית)" },
-      { id: "gemini-4-hydrogen", label: "gemini-4-hydrogen — דור חדש, חכם ומהיר" },
-      { id: "gemini-4-carbon", label: "gemini-4-carbon — רמת הדיוק הגבוהה ביותר (לחשבונות בתשלום)" },
-      { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite — גרסה קלה ויציבה" },
+    // Strict whitelist of real, non-deprecated multimodal + structured-JSON Gemini models.
+    // Excludes deprecated models (gemini-4-argon, gemini-2.5-flash, gemini-2.5-pro, 2.0, 1.x),
+    // audio/TTS, image-generation, Live API, robotics, and unstable preview/latest aliases.
+    const VERIFIED_CANDIDATE_MODELS = [
+      { id: "gemini-3.5-flash-lite", roleHe: "הכי מהיר ויציב", roleEn: "Fastest & most reliable" },
+      { id: "gemini-2.5-flash-lite", roleHe: "מהיר וקל במיוחד", roleEn: "Ultra-fast & lightweight" },
+      { id: "gemini-4-hydrogen", roleHe: "דור חדש חכם ומהיר", roleEn: "Next-gen fast & smart" },
+      { id: "gemini-3.8-flash", roleHe: "מתקדם למסמכים מורכבים", roleEn: "Advanced reasoning" },
+      { id: "gemini-3.1-flash-lite", roleHe: "חסכוני ומהיר", roleEn: "Fast & economical" },
+      { id: "gemini-4-neon", roleHe: "דור 4 מתקדם (בתשלום)", roleEn: "Gemini 4 Pro-tier" },
+      { id: "gemini-4-carbon", roleHe: "דיוק מרבי (בתשלום)", roleEn: "Maximum accuracy (Paid)" },
     ];
 
-    /**
-     * Filters raw `/v1beta/models` response so ONLY real, active multimodal/text
-     * models capable of structured JSON document translation appear in the dropdown.
-     * Excludes deprecated/shut-down models (1.x, 2.0, 2.5-pro, 2.5-flash, 3-pro-preview),
-     * audio/TTS models, image-only generators (nano-banana, -image), Live API, robotics, and embeddings.
-     */
-    function isValidDocumentTranslationModel(modelId) {
+    const DEFAULT_VERIFIED_MODELS = VERIFIED_CANDIDATE_MODELS.slice(0, 4).map((m) => ({
+      id: m.id,
+      label: `${m.id} — ${m.roleHe}`,
+      latencyMs: 9999,
+    }));
+
+    function isAllowedCandidateModel(modelId) {
       const id = String(modelId || "").toLowerCase();
-      if (!id.startsWith("gemini-")) return false;
-
-      // Block non-document / specialized endpoints that fail JSON schema vision calls
-      const blockedPatterns = [
-        "tts",
-        "image",
-        "nano-banana",
-        "live",
-        "audio",
-        "embedding",
-        "robotics",
-        "computer-use",
-        "aqa",
-        "bisheng",
-        "learnlm",
-        "exp-",
-        "customtools",
-        "gemini-1.",
-        "gemini-2.0",
-        "gemini-2.5-pro",
-        "gemini-3-pro-preview",
-        "gemini-3.1-flash-lite-preview",
-      ];
-      if (blockedPatterns.some((pat) => id.includes(pat))) return false;
-
-      // `gemini-2.5-flash` (exact) was deprecated in favor of 3.5-flash-lite / 3.8-flash;
-      // keep `gemini-2.5-flash-lite` which remains active.
-      if (id === "gemini-2.5-flash" || id.startsWith("gemini-2.5-flash-preview")) return false;
-
-      return true;
+      return VERIFIED_CANDIDATE_MODELS.some((c) => c.id === id);
     }
 
     // =========================================================================
@@ -747,7 +688,7 @@
         verifyAndFetchBtn: "בדוק מפתח וטען גרסאות",
         apiPrivacyNote: "🔒 המפתח נשמר בדפדפן שלך בלבד בזמן השימוש ואינו נשלח לשום מקום מלבד Google.",
         selectModelLabel: "בחר גרסת Gemini",
-        modelHint: "הרשימה מסוננת אוטומטית כך שיופיעו רק גרסאות פעילות שתומכות בקריאת מסמכים ותמונות — ללא גרסאות ישנות או לא נתמכות.",
+        modelHint: "בעת בדיקת המפתח, המערכת בודקת בפועל כל גרסה מול שרת Google, מסירה לחלוטין גרסאות לא פעילות או חסומות, ובוחרת אוטומטית את הגרסה המהירה ביותר שעובדת.",
         quotaPolicyLabel: "אם נגיע למגבלת השימוש הזמנית של Google באמצע המסמך:",
         quotaWaitTitle: "המתן כמה שניות והמשך (מומלץ)",
         quotaWaitDesc: "שומר על אותה איכות תרגום וממשיך אוטומטית.",
@@ -841,7 +782,7 @@
         verifyAndFetchBtn: "Verify Key & Load Versions",
         apiPrivacyNote: "🔒 Your key stays in your browser memory only and is sent exclusively to Google.",
         selectModelLabel: "Choose Gemini Version",
-        modelHint: "Automatically filtered to active document-capable models so you never pick an unavailable or incompatible version.",
+        modelHint: "When verifying your key, each version is live-tested against Google. Inactive or restricted models are removed, and the fastest working model is selected automatically.",
         quotaPolicyLabel: "If Google's temporary rate limit is reached mid-document:",
         quotaWaitTitle: "Wait a few seconds and continue (Recommended)",
         quotaWaitDesc: "Keeps the exact same translation quality and resumes automatically.",
@@ -913,13 +854,8 @@
     };
 
     // =========================================================================
-    // 3. EXACT PAGE RANGE PARSER (Fixes Bug #2 so only chosen pages translate)
+    // 3. EXACT PAGE RANGE PARSER
     // =========================================================================
-    /**
-     * Parses a human-entered page range string (e.g., "1-3", "2, 5, 7-9", "הכל", "")
-     * against `maxPages` (1-indexed).
-     * Returns { pages: number[], isValid: boolean, errorMsg: string }.
-     */
     function parsePageRange(rawInput, maxPages, isHe = true) {
       const cleaned = String(rawInput || "").trim();
       if (!cleaned || cleaned === "הכל" || cleaned.toLowerCase() === "all" || cleaned === "*") {
@@ -939,7 +875,6 @@
       }
 
       for (const part of parts) {
-        // Range like "2-5" or "2 - 5" or en-dash "2–5"
         const rangeMatch = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/);
         if (rangeMatch) {
           let start = parseInt(rangeMatch[1], 10);
@@ -960,7 +895,6 @@
           continue;
         }
 
-        // Single page number like "4"
         if (/^\d+$/.test(part)) {
           const single = parseInt(part, 10);
           if (single < 1 || single > maxPages) {
@@ -1061,14 +995,16 @@
       currentStep: 1,
       apiKey: "",
       keyVerified: false,
+      isVerifyingKey: false,
       selectedModel: DEFAULT_VERIFIED_MODELS[0].id,
       availableModels: [...DEFAULT_VERIFIED_MODELS],
+      verifiedWorkingModelIds: [],
       quotaPolicy: "wait",
       batchMode: "unified", // "unified" | "per-file"
       globalTargetLang: "Hebrew",
       globalCustomNote: "",
       globalPageMap: true,
-      queuedFiles: [], // { id, name, sizeBytes, type, pagesCount, fileObj, textPages, targetLang, model, customNote, pageRange, selectedPages, rangeValid, rangeError, includePageMap, status, completedPages }
+      queuedFiles: [],
       isRunning: false,
       isPaused: false,
       abortController: null,
@@ -1079,15 +1015,232 @@
     };
 
     // =========================================================================
-    // 6. FIREBASE CLOUD SYNC (Optional history log)
+    // 6. UTILITIES, FAVICON, I18N & STEP NAVIGATION
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeXml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function generatePngFavicons() {
+      try {
+        const svgEl = document.getElementById("faviconSvg");
+        if (!svgEl) return;
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 64, 64);
+          const pngData = canvas.toDataURL("image/png");
+          const pngLink = document.getElementById("faviconPng");
+          const appleLink = document.getElementById("appleTouchIcon");
+          if (pngLink) pngLink.href = pngData;
+          if (appleLink) appleLink.href = pngData;
+        };
+        img.src = svgEl.href;
+      } catch {
+        // Ignore favicon canvas issues in restricted contexts
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+
+      const styles = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        warning: "bg-amber-900 text-white border-amber-700",
+        info: "bg-slate-900 text-white border-slate-700",
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
+    }
+
+    function applyLanguage(lang) {
+      state.uiLang = lang === "en" ? "en" : "he";
+      const isHe = state.uiLang === "he";
+
+      document.documentElement.lang = state.uiLang;
+      document.documentElement.dir = isHe ? "rtl" : "ltr";
+
+      const heBtn = document.getElementById("langHeBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (heBtn && enBtn) {
+        heBtn.className = isHe
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition"
+          : "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+        enBtn.className = !isHe
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition"
+          : "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      }
+
+      const dict = I18N[state.uiLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const customNoteInput = document.getElementById("globalCustomNote");
+      if (customNoteInput) {
+        customNoteInput.placeholder = isHe
+          ? "לדוגמה: שמור על מונחים רפואיים באנגלית בסוגריים"
+          : "e.g., Keep medical terms in English in parentheses";
+      }
+
+      updateAccountStatusUI();
+      renderFileQueue();
+      renderSavedHistoryList();
+      if (state.currentStep === 3) {
+        buildPreRunSummary();
+      }
+    }
+
+    function goToStep(stepNum) {
+      const isHe = state.uiLang === "he";
+      const targetStep = Math.max(1, Math.min(3, Number(stepNum) || 1));
+
+      if (targetStep >= 2) {
+        const keyVal = (document.getElementById("apiKeyInput")?.value || state.apiKey || "").trim();
+        if (!keyVal) {
+          showToast(
+            isHe ? "נא להזין מפתח Gemini API בשלב 1 לפני המעבר." : "Please enter your Gemini API key in Step 1 first.",
+            "warning"
+          );
+          return;
+        }
+        state.apiKey = keyVal;
+      }
+
+      if (targetStep === 3) {
+        if (state.queuedFiles.length === 0) {
+          showToast(
+            isHe ? "נא להעלות לפחות קובץ אחד לפני המעבר לסיכום." : "Please upload at least one file before continuing.",
+            "warning"
+          );
+          return;
+        }
+        const invalidFile = state.queuedFiles.find((f) => !f.rangeValid || f.selectedPages.length === 0);
+        if (invalidFile) {
+          showToast(
+            isHe
+              ? `בדוק את טווח העמודים בקובץ "${invalidFile.name}".`
+              : `Please fix the page range for "${invalidFile.name}".`,
+            "warning"
+          );
+          return;
+        }
+      }
+
+      state.currentStep = targetStep;
+
+      document.querySelectorAll(".step-panel").forEach((panel, idx) => {
+        panel.classList.toggle("hidden", idx + 1 !== targetStep);
+      });
+
+      document.querySelectorAll(".step-pill").forEach((pill) => {
+        const pillStep = Number(pill.getAttribute("data-step-nav"));
+        const numBadge = pill.querySelector(".step-num");
+        const isActive = pillStep === targetStep;
+        const isDone = pillStep < targetStep;
+
+        if (isActive) {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-indigo-300 bg-indigo-50/80";
+          if (numBadge) numBadge.className = "step-num w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (isDone) {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50";
+          if (numBadge) numBadge.className = "step-num w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50";
+          if (numBadge) numBadge.className = "step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      });
+
+      if (targetStep === 3) {
+        document.getElementById("preRunSummaryCard").classList.remove("hidden");
+        document.getElementById("liveExecutionCard").classList.add("hidden");
+        document.getElementById("resultPreviewCard").classList.add("hidden");
+        buildPreRunSummary();
+      }
+    }
+
+    // =========================================================================
+    // 7. CLOUD SYNC & TRANSLATION HISTORY (Firestore + LocalStorage Fallback)
     // =========================================================================
     let db = null;
     let auth = null;
     const appId = typeof __app_id !== "undefined" ? __app_id : "smart-doc-translator";
 
-    async function initFirebase() {
+    function loadLocalFallbackHistory() {
       try {
-        if (typeof __firebase_config === "undefined") return;
+        state.connectedEmail = localStorage.getItem("smart_translator_email") || "";
+        const raw = localStorage.getItem("smart_translator_history");
+        state.savedHistory = raw ? JSON.parse(raw) : [];
+      } catch {
+        state.savedHistory = [];
+      }
+      updateAccountStatusUI();
+      renderSavedHistoryList();
+    }
+
+    function persistLocalFallbackHistory() {
+      try {
+        localStorage.setItem("smart_translator_email", state.connectedEmail || "");
+        localStorage.setItem("smart_translator_history", JSON.stringify(state.savedHistory));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function updateAccountStatusUI() {
+      const dot = document.getElementById("accountDot");
+      const label = document.getElementById("accountBtnLabel");
+      const connectedBox = document.getElementById("connectedAccountBox");
+      const emailDisplay = document.getElementById("connectedEmailDisplay");
+      const isHe = state.uiLang === "he";
+
+      if (state.connectedEmail) {
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        if (label) label.textContent = state.connectedEmail;
+        if (connectedBox) connectedBox.classList.remove("hidden");
+        if (emailDisplay) emailDisplay.textContent = state.connectedEmail;
+      } else {
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-slate-300";
+        if (label) label.textContent = I18N[state.uiLang].connectEmailBtn;
+        if (connectedBox) connectedBox.classList.add("hidden");
+      }
+    }
+
+    async function initFirebase() {
+      loadLocalFallbackHistory();
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) return;
         const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
@@ -1101,238 +1254,188 @@
 
         onAuthStateChanged(auth, (user) => {
           state.firebaseUser = user;
-          if (user) {
-            subscribeToUserCloudData(user.uid);
-          }
+          if (!user || !db) return;
+
+          const profileRef = doc(db, "artifacts", appId, "users", user.uid, "settings", "profile");
+          onSnapshot(
+            profileRef,
+            (snap) => {
+              if (snap.exists() && snap.data().email !== undefined) {
+                state.connectedEmail = snap.data().email || "";
+                updateAccountStatusUI();
+              }
+            },
+            () => {}
+          );
+
+          const historyCol = collection(db, "artifacts", appId, "users", user.uid, "history");
+          onSnapshot(
+            historyCol,
+            (snapshot) => {
+              const items = [];
+              snapshot.forEach((docSnap) => {
+                items.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              state.savedHistory = items;
+              renderSavedHistoryList();
+            },
+            () => {}
+          );
         });
       } catch {
-        // Offline session mode
+        // Fallback to localStorage seamlessly
       }
-    }
-
-    function subscribeToUserCloudData(userId) {
-      if (!db || !userId) return;
-
-      const profileRef = doc(db, "artifacts", appId, "users", userId, "profile", "account");
-      onSnapshot(
-        profileRef,
-        (snap) => {
-          if (snap.exists()) {
-            state.connectedEmail = snap.data().email || "";
-            updateAccountUI();
-          }
-        },
-        () => {}
-      );
-
-      const jobsCol = collection(db, "artifacts", appId, "users", userId, "translation_jobs");
-      onSnapshot(
-        jobsCol,
-        (snapshot) => {
-          const items = [];
-          snapshot.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
-          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          state.savedHistory = items;
-          updateHistoryUI();
-        },
-        () => {}
-      );
     }
 
     async function saveUserEmailToCloud(email) {
       state.connectedEmail = email;
-      updateAccountUI();
-      if (!db || !state.firebaseUser) return;
-      const profileRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "profile", "account");
-      await setDoc(profileRef, { email, updatedAt: Date.now() }, { merge: true });
+      updateAccountStatusUI();
+      persistLocalFallbackHistory();
+
+      if (db && state.firebaseUser) {
+        try {
+          const profileRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "settings", "profile");
+          await setDoc(profileRef, { email, updatedAt: Date.now() }, { merge: true });
+        } catch {
+          // Local storage already updated
+        }
+      }
     }
 
-    async function saveCompletedJobToCloud(jobSummary) {
-      if (!db || !state.firebaseUser) {
-        state.savedHistory.unshift({ id: "job_" + Date.now(), ...jobSummary });
-        updateHistoryUI();
-        return;
-      }
+    async function saveCompletedJobToCloud(jobData) {
       const jobId = "job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const jobDocRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "translation_jobs", jobId);
-      await setDoc(jobDocRef, jobSummary);
+      const record = { id: jobId, ...jobData };
+
+      state.savedHistory = [record, ...state.savedHistory].slice(0, 30);
+      persistLocalFallbackHistory();
+      renderSavedHistoryList();
+
+      if (db && state.firebaseUser) {
+        try {
+          const jobRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "history", jobId);
+          await setDoc(jobRef, record);
+        } catch {
+          // Local storage already updated
+        }
+      }
     }
 
     async function deleteHistoryJob(jobId) {
-      if (!db || !state.firebaseUser) {
-        state.savedHistory = state.savedHistory.filter((j) => j.id !== jobId);
-        updateHistoryUI();
-        return;
-      }
-      const jobDocRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "translation_jobs", jobId);
-      await deleteDoc(jobDocRef);
-    }
+      state.savedHistory = state.savedHistory.filter((item) => item.id !== jobId);
+      persistLocalFallbackHistory();
+      renderSavedHistoryList();
 
-    // =========================================================================
-    // 7. UI HELPERS: TOASTS, I18N, STEPPER & HISTORY
-    // =========================================================================
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const styles = {
-        info: "bg-slate-900 text-white border-slate-700",
-        success: "bg-emerald-700 text-white border-emerald-600",
-        warning: "bg-amber-600 text-white border-amber-500",
-        error: "bg-rose-700 text-white border-rose-600",
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span>${message}</span><button type="button" class="opacity-75 hover:opacity-100 font-bold">✕</button>`;
-      toast.querySelector("button").addEventListener("click", () => toast.remove());
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 5500);
-    }
-
-    function applyLanguage(lang) {
-      state.uiLang = lang;
-      const isHe = lang === "he";
-      document.documentElement.lang = isHe ? "he" : "en";
-      document.documentElement.dir = isHe ? "rtl" : "ltr";
-
-      const dict = I18N[lang];
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      const heBtn = document.getElementById("langHeBtn");
-      const enBtn = document.getElementById("langEnBtn");
-      if (isHe) {
-        heBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition";
-        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
-      } else {
-        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition";
-        heBtn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
-      }
-
-      updateAccountUI();
-      renderFileQueue();
-      updateHistoryUI();
-    }
-
-    function goToStep(stepNum) {
-      const isHe = state.uiLang === "he";
-
-      if (stepNum === 3) {
-        if (state.queuedFiles.length === 0) {
-          showToast(
-            isHe ? "בחר קודם לפחות קובץ אחד לתרגום." : "Please upload at least one file first.",
-            "warning"
-          );
-          return;
-        }
-        const invalidFile = state.queuedFiles.find((f) => !f.rangeValid || f.selectedPages.length === 0);
-        if (invalidFile) {
-          showToast(
-            isHe
-              ? `יש לתקן את בחירת העמודים בקובץ "${invalidFile.name}": ${invalidFile.rangeError}`
-              : `Please fix the page selection for "${invalidFile.name}": ${invalidFile.rangeError}`,
-            "error"
-          );
-          return;
+      if (db && state.firebaseUser) {
+        try {
+          const jobRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "history", jobId);
+          await deleteDoc(jobRef);
+        } catch {
+          // Ignore cloud delete error
         }
       }
-
-      state.currentStep = stepNum;
-      document.querySelectorAll(".step-panel").forEach((panel, idx) => {
-        panel.classList.toggle("hidden", idx + 1 !== stepNum);
-      });
-
-      document.querySelectorAll(".step-pill").forEach((pill) => {
-        const pStep = Number(pill.getAttribute("data-step-nav"));
-        const numBadge = pill.querySelector(".step-num");
-        if (pStep === stepNum) {
-          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-indigo-300 bg-indigo-50/80 shadow-2xs";
-          numBadge.className = "step-num w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
-        } else if (pStep < stepNum) {
-          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-emerald-200 bg-emerald-50/50";
-          numBadge.className = "step-num w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
-        } else {
-          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50";
-          numBadge.className = "step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0";
-        }
-      });
-
-      if (stepNum === 3) {
-        document.getElementById("preRunSummaryCard").classList.remove("hidden");
-        document.getElementById("liveExecutionCard").classList.add("hidden");
-        buildPreRunSummary();
-      }
     }
 
-    function updateAccountUI() {
-      const label = document.getElementById("accountBtnLabel");
-      const dot = document.getElementById("accountDot");
-      const connectedBox = document.getElementById("connectedAccountBox");
-      const emailDisplay = document.getElementById("connectedEmailDisplay");
-
-      if (state.connectedEmail) {
-        label.textContent = state.connectedEmail;
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        connectedBox.classList.remove("hidden");
-        emailDisplay.textContent = state.connectedEmail;
-      } else {
-        label.textContent = I18N[state.uiLang].connectEmailBtn;
-        dot.className = "w-2 h-2 rounded-full bg-slate-300";
-        connectedBox.classList.add("hidden");
-      }
-    }
-
-    function updateHistoryUI() {
-      const isHe = state.uiLang === "he";
-      document.getElementById("historyBadgeCount").textContent = String(state.savedHistory.length);
-      document.getElementById("modalStorageStats").textContent = isHe
-        ? `${state.savedHistory.length} קבצים ברשימה`
-        : `${state.savedHistory.length} saved items`;
-
+    function renderSavedHistoryList() {
       const listEl = document.getElementById("savedHistoryList");
+      const badgeEl = document.getElementById("historyBadgeCount");
+      const statsEl = document.getElementById("modalStorageStats");
+      const isHe = state.uiLang === "he";
+
+      if (badgeEl) badgeEl.textContent = String(state.savedHistory.length);
+      if (statsEl) {
+        statsEl.textContent = isHe
+          ? `${state.savedHistory.length} קבצים שמורים`
+          : `${state.savedHistory.length} saved files`;
+      }
+      if (!listEl) return;
+
       if (state.savedHistory.length === 0) {
-        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">${I18N[state.uiLang].noSavedJobsMsg}</p>`;
+        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">${escapeHtml(I18N[state.uiLang].noSavedJobsMsg)}</p>`;
         return;
       }
 
       listEl.innerHTML = state.savedHistory
         .map((item) => {
-          const dateStr = new Date(item.createdAt || Date.now()).toLocaleString(isHe ? "he-IL" : "en-US");
+          const dateStr = item.createdAt
+            ? new Date(item.createdAt).toLocaleString(isHe ? "he-IL" : "en-US", {
+                dateStyle: "short",
+                timeStyle: "short",
+              })
+            : "";
           return `
-            <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.fileName}</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.fileName)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">
-                  ${item.targetLang} • ${item.pagesCount} ${isHe ? "עמ'" : "pages"} • ${dateStr}
+                  ${escapeHtml(item.targetLang)} • ${item.pagesCount || 1} ${isHe ? "עמודים" : "pages"} • ${escapeHtml(dateStr)}
                 </div>
               </div>
-              <button type="button" data-del-job="${item.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">
-                ${isHe ? "מחק" : "Delete"}
+              <button type="button" data-delete-history="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="${isHe ? "מחק" : "Delete"}">
+                ✕
               </button>
             </div>
           `;
         })
         .join("");
 
-      listEl.querySelectorAll("[data-del-job]").forEach((btn) => {
-        btn.addEventListener("click", () => deleteHistoryJob(btn.getAttribute("data-del-job")));
+      listEl.querySelectorAll("[data-delete-history]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          deleteHistoryJob(btn.getAttribute("data-delete-history"));
+        });
       });
     }
 
     // =========================================================================
-    // 8. STEP 1: API KEY VERIFICATION & STRICT MODEL FILTERING (Fixes Bug #1)
+    // 8. STEP 1: LIVE API KEY & STRUCTURED-JSON MODEL BENCHMARKING
     // =========================================================================
-    async function testSingleModelPing(apiKey, modelId) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: "Hi" }] }],
-          generationConfig: { maxOutputTokens: 4 },
-        }),
-      });
-      return resp.ok;
+    /**
+     * Live-probes a candidate model using the exact structured JSON output format
+     * required by document translation, measuring round-trip speed in ms.
+     * Returns { ok: boolean, latencyMs: number }.
+     */
+    async function probeModelForTranslation(apiKey, modelId) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+      const t0 = performance.now();
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: "Return ok" }] }],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 24,
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  ok: { type: "BOOLEAN" },
+                },
+                required: ["ok"],
+              },
+            },
+          }),
+        });
+
+        if (!resp.ok) {
+          return { ok: false, latencyMs: Infinity };
+        }
+
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        JSON.parse(text); // Confirm valid structured JSON output
+        const latencyMs = Math.round(performance.now() - t0);
+        return { ok: true, latencyMs };
+      } catch {
+        return { ok: false, latencyMs: Infinity };
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
 
     async function fetchAvailableModelsFromGemini(apiKey) {
@@ -1341,77 +1444,95 @@
       const isHe = state.uiLang === "he";
       spinner.classList.remove("hidden");
 
+      statusText.textContent = isHe
+        ? "⏳ בודק איזה גרסאות Gemini פעילות ועובדות הכי מהר עם המפתח שלך..."
+        : "⏳ Testing which Gemini versions are active and fastest with your API key...";
+      statusText.className = "text-xs font-semibold text-indigo-700";
+
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(url);
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
+        // 1. Query Google's model catalog to verify the key and intersect with our active whitelist
+        const catalogUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+        const catalogResp = await fetch(catalogUrl);
+        if (!catalogResp.ok) {
+          throw new Error("INVALID_KEY");
         }
-        const data = await resp.json();
+        const catalogData = await catalogResp.json();
+        const catalogIds = new Set(
+          (catalogData.models || [])
+            .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+            .map((m) => (m.name || "").replace("models/", "").toLowerCase())
+            .filter((id) => isAllowedCandidateModel(id))
+        );
 
-        const filteredModels = (data.models || [])
-          .filter((m) => {
-            const id = (m.name || "").replace("models/", "");
-            const methods = m.supportedGenerationMethods || [];
-            return methods.includes("generateContent") && isValidDocumentTranslationModel(id);
+        const candidatesToProbe = VERIFIED_CANDIDATE_MODELS.filter(
+          (c) => catalogIds.size === 0 || catalogIds.has(c.id)
+        );
+
+        // 2. Live-test every candidate in parallel with a real structured-JSON request & measure latency
+        const probeResults = await Promise.all(
+          candidatesToProbe.map(async (cand) => {
+            const res = await probeModelForTranslation(apiKey, cand.id);
+            return { ...cand, ...res };
           })
-          .map((m) => {
-            const id = m.name.replace("models/", "");
-            let tag = "";
-            if (id.includes("3.8-flash") || id.includes("hydrogen")) tag = isHe ? " — מומלץ: מהיר ומדויק" : " — Recommended: Fast & Accurate";
-            else if (id.includes("flash-lite")) tag = isHe ? " — חסכוני ומהיר במיוחד" : " — Fast & Lightweight";
-            else if (id.includes("carbon") || id.includes("argon")) tag = isHe ? " — דיוק גבוה למסמכים מורכבים" : " — High Accuracy";
-            return { id, label: `${id}${tag}` };
-          });
+        );
 
-        // Sort recommended flash models first
-        filteredModels.sort((a, b) => {
-          const score = (x) =>
-            x.id.includes("3.8-flash") ? 1 :
-            x.id.includes("3.5-flash-lite") ? 2 :
-            x.id.includes("hydrogen") ? 3 :
-            x.id.includes("flash-lite") ? 4 : 5;
-          return score(a) - score(b);
+        // 3. Keep ONLY models that actually succeeded right now, sorted by fastest response time
+        const workingModels = probeResults
+          .filter((r) => r.ok)
+          .sort((a, b) => a.latencyMs - b.latencyMs);
+
+        if (workingModels.length === 0) {
+          state.keyVerified = false;
+          state.verifiedWorkingModelIds = [];
+          statusText.textContent = isHe
+            ? "⚠️ המפתח זוהה, אך אף גרסה לא זמינה כרגע (ייתכן שמכסת החינם היומית מוצתה או שאין הרשאה). נסה שוב בעוד דקה או בדוק את החשבון ב-Google AI Studio."
+            : "⚠️ Key recognized, but no models responded (free daily quota may be exhausted). Try again shortly or check Google AI Studio.";
+          statusText.className = "text-xs font-semibold text-rose-600";
+          showToast(statusText.textContent, "error");
+          return false;
+        }
+
+        state.availableModels = workingModels.map((m, idx) => {
+          const secStr = (m.latencyMs / 1000).toFixed(1);
+          const roleText = isHe ? m.roleHe : m.roleEn;
+          const speedBadge =
+            idx === 0
+              ? isHe
+                ? `מומלץ — הכי מהיר (${secStr} שנ')`
+                : `Default — Fastest (${secStr}s)`
+              : `${secStr}s`;
+          return {
+            id: m.id,
+            label: `${m.id} — ${roleText} [${speedBadge}]`,
+            latencyMs: m.latencyMs,
+          };
         });
 
-        if (filteredModels.length > 0) {
-          state.availableModels = filteredModels;
-          populateModelDropdown();
+        state.verifiedWorkingModelIds = workingModels.map((m) => m.id);
+        populateModelDropdown();
 
-          // Live-verify the top candidate model so we know it works with this API key tier
-          let workingModel = filteredModels[0].id;
-          for (const candidate of filteredModels.slice(0, 3)) {
-            const ok = await testSingleModelPing(apiKey, candidate.id);
-            if (ok) {
-              workingModel = candidate.id;
-              break;
-            }
-          }
-          state.selectedModel = workingModel;
-          document.getElementById("modelSelect").value = workingModel;
-          state.keyVerified = true;
+        // Automatically select the #1 fastest verified working model as default
+        const fastestModel = workingModels[0];
+        state.selectedModel = fastestModel.id;
+        document.getElementById("modelSelect").value = fastestModel.id;
+        state.keyVerified = true;
 
-          statusText.textContent = isHe
-            ? `✓ המפתח אומת! נטענו ${filteredModels.length} גרסאות פעילות ונבחרה אוטומטית גרסה תקינה (${workingModel}).`
-            : `✓ Key verified! Loaded ${filteredModels.length} active versions and auto-selected working model (${workingModel}).`;
-          statusText.className = "text-xs font-semibold text-emerald-700";
-          showToast(statusText.textContent, "success");
-        } else {
-          state.availableModels = [...DEFAULT_VERIFIED_MODELS];
-          populateModelDropdown();
-          state.keyVerified = true;
-          statusText.textContent = isHe
-            ? "✓ המפתח תקין! הוצגו גרסאות ברירת המחדל הפעילות."
-            : "✓ Key valid! Showing active default versions.";
-          statusText.className = "text-xs font-semibold text-emerald-700";
-        }
+        const fastestSec = (fastestModel.latencyMs / 1000).toFixed(1);
+        statusText.textContent = isHe
+          ? `✓ אומתו ${workingModels.length} גרסאות פעילות! נבחרה אוטומטית הגרסה המהירה ביותר: ${fastestModel.id} (${fastestSec} שניות).`
+          : `✓ Verified ${workingModels.length} active versions! Auto-selected fastest model: ${fastestModel.id} (${fastestSec}s).`;
+        statusText.className = "text-xs font-semibold text-emerald-700";
+        showToast(statusText.textContent, "success");
+        return true;
       } catch {
         state.keyVerified = false;
+        state.verifiedWorkingModelIds = [];
         statusText.textContent = isHe
           ? "⚠️ המפתח שהוזן לא תקין או שאין חיבור לרשת. בדוק שהעתקת את המפתח במלואו."
           : "⚠️ Invalid API key or network error. Please check that the full key was pasted.";
         statusText.className = "text-xs font-semibold text-rose-600";
         showToast(statusText.textContent, "error");
+        return false;
       } finally {
         spinner.classList.add("hidden");
       }
@@ -1432,6 +1553,12 @@
     // =========================================================================
     // 9. STEP 2: FILE UPLOAD (.PDF, IMAGES, .DOCX, .TXT) & PAGE SELECTION
     // =========================================================================
+    const ALLOWED_EXTENSIONS = new Set(["pdf", "png", "jpg", "jpeg", "webp", "txt", "docx"]);
+
+    /**
+     * Splits extracted text into logical pages bounded by BOTH paragraph length
+     * and visual line count (~30 wrapped lines) so nothing ever overflows the page canvas.
+     */
     async function extractPagesFromDocxOrTxt(file, ext) {
       let fullText = "";
       if (ext === "txt") {
@@ -1456,15 +1583,48 @@
         }
       }
 
-      // Split text cleanly into logical pages (~2200 characters per page)
-      const chunks = [];
       const clean = fullText.trim();
       if (!clean) return [""];
-      const maxChars = 2200;
-      for (let i = 0; i < clean.length; i += maxChars) {
-        chunks.push(clean.slice(i, i + maxChars));
+
+      // Pre-split any ultra-long single paragraph (>1600 chars) at word boundaries
+      const normalizedLines = [];
+      for (const rawLine of clean.split(/\r?\n/)) {
+        if (rawLine.length <= 1600) {
+          normalizedLines.push(rawLine);
+        } else {
+          const words = rawLine.split(/\s+/);
+          let buf = "";
+          for (const w of words) {
+            if (buf.length + w.length + 1 > 1600) {
+              normalizedLines.push(buf);
+              buf = w;
+            } else {
+              buf = buf ? `${buf} ${w}` : w;
+            }
+          }
+          if (buf) normalizedLines.push(buf);
+        }
       }
-      return chunks;
+
+      const chunks = [];
+      let currentLines = [];
+      let currentVisualLineCount = 0;
+
+      for (const rawLine of normalizedLines) {
+        const wrappedCount = Math.max(1, Math.ceil(rawLine.length / 68));
+        if (currentVisualLineCount + wrappedCount > 30 && currentLines.length > 0) {
+          chunks.push(currentLines.join("\n"));
+          currentLines = [rawLine];
+          currentVisualLineCount = wrappedCount;
+        } else {
+          currentLines.push(rawLine);
+          currentVisualLineCount += wrappedCount;
+        }
+      }
+      if (currentLines.length > 0) {
+        chunks.push(currentLines.join("\n"));
+      }
+      return chunks.length > 0 ? chunks : [""];
     }
 
     function renderPlainTextToCanvas(textContent, pageNum, fileName) {
@@ -1497,13 +1657,13 @@
           } else {
             currentLine = testLine;
           }
-          if (y > 1060) break;
+          if (y > 1070) break;
         }
-        if (y <= 1060) {
+        if (y <= 1070) {
           ctx.fillText(currentLine, 50, y);
           y += 28;
         }
-        if (y > 1060) break;
+        if (y > 1070) break;
       }
       return canvas;
     }
@@ -1512,7 +1672,17 @@
       const isHe = state.uiLang === "he";
 
       for (const file of Array.from(fileList)) {
-        const ext = file.name.split(".").pop().toLowerCase();
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        if (!ALLOWED_EXTENSIONS.has(ext)) {
+          showToast(
+            isHe
+              ? `הקובץ "${file.name}" אינו נתמך. ניתן להעלות PDF, תמונות, Word (.docx) או טקסט (.txt).`
+              : `File "${file.name}" is not supported. Please upload PDF, images, Word (.docx), or text (.txt).`,
+            "warning"
+          );
+          continue;
+        }
+
         let pagesCount = 1;
         let textPages = null;
 
@@ -1580,13 +1750,12 @@
       multiToggleBox.classList.toggle("hidden", state.queuedFiles.length < 2);
 
       if (state.queuedFiles.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-400 text-xs sm:text-sm">${I18N[state.uiLang].emptyQueueMsg}</div>`;
+        container.innerHTML = `<div class="text-center py-8 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-400 text-xs sm:text-sm">${escapeHtml(I18N[state.uiLang].emptyQueueMsg)}</div>`;
         return;
       }
 
       container.innerHTML = state.queuedFiles
         .map((item, index) => {
-          // Re-validate in current UI language
           updateFilePageRange(item, item.pageRange);
 
           const sizeKB = Math.max(1, Math.round(item.sizeBytes / 1024));
@@ -1599,7 +1768,7 @@
                 }
               </span>`
             : `<span class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
-                ⚠️ ${item.rangeError}
+                ⚠️ ${escapeHtml(item.rangeError)}
               </span>`;
 
           const perFileLanguageRow =
@@ -1608,7 +1777,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/70">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">${isHe ? "שפת יעד לקובץ זה" : "Target Language"}</label>
-                  <select data-field="targetLang" data-id="${item.id}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+                  <select data-field="targetLang" data-id="${escapeHtml(item.id)}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
                     <option value="Hebrew" ${item.targetLang === "Hebrew" ? "selected" : ""}>עברית</option>
                     <option value="English" ${item.targetLang === "English" ? "selected" : ""}>אנגלית (English)</option>
                     <option value="Arabic" ${item.targetLang === "Arabic" ? "selected" : ""}>ערבית (العربية)</option>
@@ -1619,7 +1788,7 @@
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">${isHe ? "הנחיה מיוחדת לקובץ" : "Custom Instruction"}</label>
-                  <input type="text" data-field="customNote" data-id="${item.id}" value="${item.customNote}" placeholder="${isHe ? "לא חובה" : "Optional"}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                  <input type="text" data-field="customNote" data-id="${escapeHtml(item.id)}" value="${escapeHtml(item.customNote)}" placeholder="${isHe ? "לא חובה" : "Optional"}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
                 </div>
               </div>
             `
@@ -1631,13 +1800,13 @@
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">#${index + 1}</span>
                   <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.name}</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
                     <div class="text-[11px] text-slate-500 mt-0.5">
-                      ${item.type.toUpperCase()} • ${item.pagesCount} ${isHe ? "עמודים בסה״כ" : "total pages"} • ${sizeKB} KB
+                      ${escapeHtml(item.type.toUpperCase())} • ${item.pagesCount} ${isHe ? "עמודים בסה״כ" : "total pages"} • ${sizeKB} KB
                     </div>
                   </div>
                 </div>
-                <button type="button" data-remove-id="${item.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="${isHe ? "הסר קובץ" : "Remove"}">
+                <button type="button" data-remove-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="${isHe ? "הסר קובץ" : "Remove"}">
                   ✕
                 </button>
               </div>
@@ -1648,25 +1817,25 @@
                   <label class="text-xs font-bold text-slate-700">${isHe ? "אילו עמודים לתרגם?" : "Pages to translate:"}</label>
                   <input
                     type="text"
-                    data-range-input="${item.id}"
-                    value="${item.pageRange}"
+                    data-range-input="${escapeHtml(item.id)}"
+                    value="${escapeHtml(item.pageRange)}"
                     placeholder="${isHe ? "למשל: 1-3 או 2, 5" : "e.g. 1-3 or 2, 5"}"
                     class="w-36 sm:w-44 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-500 outline-none"
                   />
                   ${
                     item.pagesCount > 1
                       ? `
-                    <button type="button" data-preset="all" data-id="${item.id}" class="px-2 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                    <button type="button" data-preset="all" data-id="${escapeHtml(item.id)}" class="px-2 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 transition">
                       ${isHe ? `הכל (1-${item.pagesCount})` : `All (1-${item.pagesCount})`}
                     </button>
-                    <button type="button" data-preset="first" data-id="${item.id}" class="px-2 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 transition">
+                    <button type="button" data-preset="first" data-id="${escapeHtml(item.id)}" class="px-2 py-1 rounded-md text-[11px] font-medium bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 transition">
                       ${isHe ? "עמוד 1 בלבד" : "Page 1 only"}
                     </button>
                   `
                       : ""
                   }
                 </div>
-                <div data-range-status="${item.id}">${summaryBadge}</div>
+                <div data-range-status="${escapeHtml(item.id)}">${summaryBadge}</div>
               </div>
 
               ${perFileLanguageRow}
@@ -1675,7 +1844,6 @@
         })
         .join("");
 
-      // Remove file buttons
       container.querySelectorAll("[data-remove-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-remove-id");
@@ -1684,14 +1852,13 @@
         });
       });
 
-      // Live page-range typing with immediate badge feedback
       container.querySelectorAll("[data-range-input]").forEach((inp) => {
         inp.addEventListener("input", (e) => {
           const id = e.target.getAttribute("data-range-input");
           const item = state.queuedFiles.find((f) => f.id === id);
           if (!item) return;
           updateFilePageRange(item, e.target.value);
-          const statusEl = container.querySelector(`[data-range-status="${id}"]`);
+          const statusEl = container.querySelector(`[data-range-status="${CSS.escape(id)}"]`);
           if (statusEl) {
             statusEl.innerHTML = item.rangeValid
               ? `<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
@@ -1702,13 +1869,12 @@
                   }
                 </span>`
               : `<span class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
-                  ⚠️ ${item.rangeError}
+                  ⚠️ ${escapeHtml(item.rangeError)}
                 </span>`;
           }
         });
       });
 
-      // Quick preset buttons ("All" / "Page 1 only")
       container.querySelectorAll("[data-preset]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-id");
@@ -1721,7 +1887,6 @@
         });
       });
 
-      // Per-file custom fields
       container.querySelectorAll("[data-field]").forEach((input) => {
         input.addEventListener("change", (e) => {
           const id = e.target.getAttribute("data-id");
@@ -1771,10 +1936,10 @@
 
           return `
             <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="font-semibold text-slate-900">${i + 1}. ${f.name}</div>
+              <div class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(f.name)}</div>
               <div class="text-xs text-slate-600 flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">${pagesLabel}</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">${lang}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">${escapeHtml(pagesLabel)}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">${escapeHtml(lang)}</span>
               </div>
             </div>
           `;
@@ -1786,24 +1951,44 @@
     // 11. STEP 3B & 3C: TRANSLATION ENGINE (TRANSLATES ONLY SELECTED PAGES!)
     // =========================================================================
     function cropRegionFromCanvas(sourceCanvas, box2d) {
-      const [ymin, xmin, ymax, xmax] = box2d;
-      const sx = Math.max(0, Math.floor((xmin / 1000) * sourceCanvas.width));
-      const sy = Math.max(0, Math.floor((ymin / 1000) * sourceCanvas.height));
-      const sw = Math.max(20, Math.floor(((xmax - xmin) / 1000) * sourceCanvas.width));
-      const sh = Math.max(20, Math.floor(((ymax - ymin) / 1000) * sourceCanvas.height));
+      const [rawY1, rawX1, rawY2, rawX2] = box2d;
+      const ymin = Math.max(0, Math.min(1000, Math.min(rawY1, rawY2)));
+      const ymax = Math.max(0, Math.min(1000, Math.max(rawY1, rawY2)));
+      const xmin = Math.max(0, Math.min(1000, Math.min(rawX1, rawX2)));
+      const xmax = Math.max(0, Math.min(1000, Math.max(rawX1, rawX2)));
+
+      const sx = Math.max(0, Math.min(sourceCanvas.width - 20, Math.floor((xmin / 1000) * sourceCanvas.width)));
+      const sy = Math.max(0, Math.min(sourceCanvas.height - 20, Math.floor((ymin / 1000) * sourceCanvas.height)));
+      const sw = Math.max(20, Math.min(sourceCanvas.width - sx, Math.floor(((xmax - xmin) / 1000) * sourceCanvas.width)));
+      const sh = Math.max(20, Math.min(sourceCanvas.height - sy, Math.floor(((ymax - ymin) / 1000) * sourceCanvas.height)));
 
       const cropCanvas = document.createElement("canvas");
       cropCanvas.width = sw;
       cropCanvas.height = sh;
       const ctx = cropCanvas.getContext("2d");
       ctx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
-      return cropCanvas.toDataURL("image/png");
+      return {
+        dataUrl: cropCanvas.toDataURL("image/png"),
+        width: sw,
+        height: sh,
+      };
     }
 
-    async function callGeminiVisionWithRetry(pageDataUrl, targetLang, modelName, customNote, signal) {
+    function parseModelJsonResponse(rawText) {
+      const cleaned = String(rawText || "{}")
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+      const parsed = JSON.parse(cleaned);
+      return Array.isArray(parsed.blocks) ? parsed.blocks : [];
+    }
+
+    async function callGeminiVisionWithRetry(pageDataUrl, targetLang, modelName, customNote, signal, rawTextContext = "") {
       const isHe = state.uiLang === "he";
       const base64Data = pageDataUrl.split(",")[1];
       let activeModel = modelName;
+      const triedFallbacks = new Set([activeModel]);
 
       const systemPrompt =
         `You are an expert document layout analyzer and professional human-sounding translator. ` +
@@ -1811,15 +1996,17 @@
         `Detect every content block in reading order with normalized box_2d = [ymin, xmin, ymax, xmax] (0..1000). ` +
         `Classify type as 'heading', 'paragraph', 'figure', or 'caption'. For 'figure', set text to translated internal diagram labels (or empty string if pure photo).`;
 
+      const userParts = [
+        {
+          text: rawTextContext
+            ? `Translate the following extracted document page text accurately into ${targetLang} and structure it into heading/paragraph blocks:\n\n${rawTextContext}`
+            : `Analyze layout, detect figures with box_2d, and translate into ${targetLang}.`,
+        },
+        { inlineData: { mimeType: "image/png", data: base64Data } },
+      ];
+
       const payload = {
-        contents: [
-          {
-            parts: [
-              { text: `Analyze layout, detect figures with box_2d, and translate into ${targetLang}.` },
-              { inlineData: { mimeType: "image/png", data: base64Data } },
-            ],
-          },
-        ],
+        contents: [{ parts: userParts }],
         systemInstruction: { parts: [{ text: systemPrompt }] },
         generationConfig: {
           temperature: 0.15,
@@ -1833,7 +2020,7 @@
                   type: "OBJECT",
                   properties: {
                     type: { type: "STRING", enum: ["heading", "paragraph", "figure", "caption"] },
-                    box_2d: { type: "ARRAY", items: { type: "INTEGER" } },
+                    box_2d: { type: "ARRAY", items: { type: "NUMBER" } },
                     text: { type: "STRING" },
                   },
                   required: ["type", "box_2d", "text"],
@@ -1845,7 +2032,7 @@
         },
       };
 
-      for (let attempt = 1; attempt <= 4; attempt++) {
+      for (let attempt = 1; attempt <= 5; attempt++) {
         if (signal.aborted) throw new DOMException("Aborted", "AbortError");
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
 
@@ -1859,14 +2046,14 @@
         if (response.ok) {
           const json = await response.json();
           const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = JSON.parse(rawText);
-          return parsed.blocks || [];
+          return parseModelJsonResponse(rawText);
         }
 
         // Handle Rate Limit (429) smoothly
         if (response.status === 429 && attempt < 4) {
-          if (state.quotaPolicy === "fallback" && activeModel !== "gemini-3.5-flash-lite") {
-            activeModel = "gemini-3.5-flash-lite";
+          const fallbackCandidate = state.verifiedWorkingModelIds.find((id) => id !== activeModel);
+          if (state.quotaPolicy === "fallback" && fallbackCandidate) {
+            activeModel = fallbackCandidate;
             continue;
           }
           document.getElementById("explainerTitle").textContent = isHe
@@ -1879,10 +2066,13 @@
           continue;
         }
 
-        // Handle unavailable model (404/400) by auto-switching to a verified working fallback
-        if ((response.status === 404 || response.status === 400) && activeModel !== "gemini-3.5-flash-lite") {
-          activeModel = "gemini-3.5-flash-lite";
-          continue;
+        // Handle unavailable/restricted model (404/400/403) by switching to next verified working model
+        if ([404, 400, 403].includes(response.status)) {
+          const nextWorkingModel = state.verifiedWorkingModelIds.find((id) => id !== activeModel);
+          if (nextWorkingModel) {
+            activeModel = nextWorkingModel;
+            continue;
+          }
         }
 
         const errText = await response.text();
@@ -1913,10 +2103,20 @@
         return;
       }
 
+      // Ensure at least one working model is verified before starting execution
+      if (!state.keyVerified || state.verifiedWorkingModelIds.length === 0) {
+        const verified = await fetchAvailableModelsFromGemini(state.apiKey.trim());
+        if (!verified) {
+          goToStep(1);
+          return;
+        }
+      }
+
       document.getElementById("preRunSummaryCard").classList.add("hidden");
       document.getElementById("liveExecutionCard").classList.remove("hidden");
       document.getElementById("resultPreviewCard").classList.add("hidden");
       document.getElementById("liveControlsGroup").classList.remove("hidden");
+      document.getElementById("pauseBtnLabel").textContent = I18N[state.uiLang].pauseBtn;
       document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
       document.getElementById("liveBadgeText").textContent = I18N[state.uiLang].liveRunningBadge;
       document.getElementById("liveMainHeading").textContent = I18N[state.uiLang].liveHeading;
@@ -1926,10 +2126,10 @@
       state.abortController = new AbortController();
       state.completedDocuments = [];
 
-      // Count ONLY the selected pages across all files
       const totalSelectedPages = state.queuedFiles.reduce((sum, f) => sum + f.selectedPages.length, 0);
       let processedCount = 0;
       const startTime = Date.now();
+      let wasAborted = false;
 
       const updateLiveFilesList = () => {
         const container = document.getElementById("liveFilesList");
@@ -1946,7 +2146,7 @@
                 : `<span class="text-xs text-slate-400">${isHe ? "ממתין" : "Waiting"}</span>`;
             return `
               <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                <span class="font-semibold text-slate-800 truncate">${f.name}</span>
+                <span class="font-semibold text-slate-800 truncate">${escapeHtml(f.name)}</span>
                 ${badge}
               </div>
             `;
@@ -1995,10 +2195,17 @@
           }
 
           const renderedPages = [];
-          const pagesToProcess = fileItem.selectedPages; // Strictly iterates ONLY over the user's chosen pages!
+          const docRecord = {
+            fileName: fileItem.name,
+            targetLang,
+            pages: renderedPages,
+          };
+          state.completedDocuments.push(docRecord);
+
+          const pagesToProcess = fileItem.selectedPages;
 
           for (let idx = 0; idx < pagesToProcess.length; idx++) {
-            const p = pagesToProcess[idx]; // 1-based original page number
+            const p = pagesToProcess[idx];
             await waitWhilePaused(state.abortController.signal);
 
             updateProgressUI(
@@ -2011,8 +2218,9 @@
                 : `Reading text and figures on page ${p} and translating into ${targetLang}...`
             );
 
-            // Render ONLY the requested page `p`
             let pageCanvas;
+            let rawTextForPage = "";
+
             if (pdfDoc) {
               const pdfPage = await pdfDoc.getPage(p);
               const viewport = pdfPage.getViewport({ scale: 1.5 });
@@ -2034,7 +2242,8 @@
               pageCanvas.getContext("2d").drawImage(img, 0, 0);
               URL.revokeObjectURL(imgUrl);
             } else if (fileItem.textPages) {
-              pageCanvas = renderPlainTextToCanvas(fileItem.textPages[p - 1] || "", p, fileItem.name);
+              rawTextForPage = fileItem.textPages[p - 1] || "";
+              pageCanvas = renderPlainTextToCanvas(rawTextForPage, p, fileItem.name);
             } else {
               pageCanvas = renderPlainTextToCanvas("", p, fileItem.name);
             }
@@ -2045,13 +2254,16 @@
               targetLang,
               modelName,
               customNote,
-              state.abortController.signal
+              state.abortController.signal,
+              rawTextForPage
             );
 
-            // Crop every detected figure
             for (const blk of blocks) {
               if (blk.type === "figure" && Array.isArray(blk.box_2d) && blk.box_2d.length === 4) {
-                blk.croppedDataUrl = cropRegionFromCanvas(pageCanvas, blk.box_2d);
+                const cropped = cropRegionFromCanvas(pageCanvas, blk.box_2d);
+                blk.croppedDataUrl = cropped.dataUrl;
+                blk.croppedWidth = cropped.width;
+                blk.croppedHeight = cropped.height;
               }
             }
 
@@ -2081,12 +2293,6 @@
           updateLiveFilesList();
           await LocalVaultDB.remove("active_checkpoint");
 
-          state.completedDocuments.push({
-            fileName: fileItem.name,
-            targetLang,
-            pages: renderedPages,
-          });
-
           await saveCompletedJobToCloud({
             fileName: fileItem.name,
             targetLang,
@@ -2104,9 +2310,11 @@
         );
       } catch (err) {
         if (err.name === "AbortError") {
+          wasAborted = true;
           state.queuedFiles.forEach((f) => {
             if (f.status === "running") f.status = "stopped";
           });
+          state.completedDocuments = state.completedDocuments.filter((d) => d.pages.length > 0);
           updateLiveFilesList();
           showToast(
             isHe
@@ -2115,13 +2323,28 @@
             "warning"
           );
         } else {
+          state.completedDocuments = state.completedDocuments.filter((d) => d.pages.length > 0);
           showToast(err.message || "Error during translation", "error");
         }
       } finally {
         state.isRunning = false;
         state.isPaused = false;
         document.getElementById("liveControlsGroup").classList.add("hidden");
-        document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-indigo-600";
+
+        if (wasAborted) {
+          document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+          document.getElementById("liveBadgeText").textContent = isHe ? "התרגום נעצר" : "Translation Stopped";
+          document.getElementById("liveMainHeading").textContent = isHe
+            ? "העמודים שכבר תורגמו נשמרו וזמינים למטה"
+            : "Completed pages were saved below";
+        } else {
+          document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-600";
+          document.getElementById("liveBadgeText").textContent = isHe ? "✓ הושלם" : "✓ Completed";
+          document.getElementById("liveMainHeading").textContent = isHe
+            ? "התרגום הושלם בהצלחה!"
+            : "Translation Completed!";
+        }
+
         renderTranslatedVisualPreview();
       }
     }
@@ -2135,8 +2358,20 @@
       card.classList.remove("hidden");
 
       viewer.innerHTML = state.completedDocuments
-        .map((docItem) => {
+        .map((docItem, docIdx) => {
           const isDocRtl = ["Hebrew", "Arabic"].includes(docItem.targetLang);
+          const docToolbar =
+            state.completedDocuments.length > 1
+              ? `
+              <div class="flex items-center justify-between bg-indigo-50/90 border border-indigo-200 px-4 py-2.5 rounded-xl">
+                <span class="text-xs sm:text-sm font-bold text-indigo-950 truncate">${escapeHtml(docItem.fileName)} (${docItem.pages.length} ${isHe ? "עמ'" : "pages"})</span>
+                <button type="button" data-download-doc-idx="${docIdx}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">
+                  ${isHe ? "הורד קובץ Word זה" : "Download This Word File"}
+                </button>
+              </div>
+            `
+              : "";
+
           const pagesHtml = docItem.pages
             .map((pg) => {
               const mapHeader = pg.includePageMap
@@ -2154,7 +2389,7 @@
               const blocksHtml = pg.blocks
                 .map((blk) => {
                   if (blk.type === "heading") {
-                    return `<h4 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2 mb-2">${blk.text}</h4>`;
+                    return `<h4 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2 mb-2">${escapeHtml(blk.text)}</h4>`;
                   }
                   if (blk.type === "figure" && blk.croppedDataUrl) {
                     return `
@@ -2162,23 +2397,23 @@
                         <img src="${blk.croppedDataUrl}" alt="Figure" class="max-h-64 mx-auto rounded-lg border border-slate-200 shadow-2xs" />
                         ${
                           blk.text
-                            ? `<div class="text-xs text-indigo-900 bg-white/90 px-3 py-1.5 rounded-lg border border-indigo-100 inline-block font-medium">${blk.text}</div>`
+                            ? `<div class="text-xs text-indigo-900 bg-white/90 px-3 py-1.5 rounded-lg border border-indigo-100 inline-block font-medium">${escapeHtml(blk.text)}</div>`
                             : ""
                         }
                       </div>
                     `;
                   }
                   if (blk.type === "caption") {
-                    return `<p class="text-xs italic text-slate-500 text-center -mt-2 mb-3">${blk.text}</p>`;
+                    return `<p class="text-xs italic text-slate-500 text-center -mt-2 mb-3">${escapeHtml(blk.text)}</p>`;
                   }
-                  return `<p class="text-sm text-slate-700 leading-relaxed mb-3">${blk.text}</p>`;
+                  return `<p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(blk.text)}</p>`;
                 })
                 .join("");
 
               return `
                 <article dir="${isDocRtl ? "rtl" : "ltr"}" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-2xs">
                   <div class="text-[11px] font-bold text-slate-400 mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
-                    <span>${docItem.fileName}</span>
+                    <span>${escapeHtml(docItem.fileName)}</span>
                     <span>${isHe ? `עמוד ${pg.pageNumber}` : `Page ${pg.pageNumber}`}</span>
                   </div>
                   ${mapHeader}
@@ -2188,20 +2423,33 @@
             })
             .join("");
 
-          return `<div class="space-y-4">${pagesHtml}</div>`;
+          return `<div class="space-y-3">${docToolbar}${pagesHtml}</div>`;
         })
         .join("");
+
+      viewer.querySelectorAll("[data-download-doc-idx]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-download-doc-idx"));
+          if (state.completedDocuments[idx]) {
+            await downloadSingleWordDocx(state.completedDocuments[idx]);
+          }
+        });
+      });
     }
 
     // =========================================================================
-    // 12. REAL .DOCX WORD EXPORT (Exports all completed documents cleanly)
+    // 12. REAL .DOCX WORD EXPORT (Preserves true image aspect ratio & RTL)
     // =========================================================================
-    function escapeXml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function getPageHeaderLabel(targetLang, pageNum) {
+      const labels = {
+        Hebrew: `— עמוד ${pageNum} —`,
+        Arabic: `— صفحة ${pageNum} —`,
+        French: `— Page ${pageNum} —`,
+        Spanish: `— Página ${pageNum} —`,
+        Russian: `— Страница ${pageNum} —`,
+        English: `— Page ${pageNum} —`,
+      };
+      return labels[targetLang] || `— Page ${pageNum} —`;
     }
 
     async function downloadSingleWordDocx(docItem) {
@@ -2222,7 +2470,8 @@
           docBodyXml += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
         }
 
-        docBodyXml += `<w:p><w:pPr>${bidiTag}</w:pPr><w:r><w:rPr>${rtlRunTag}<w:color w:val="64748B"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">— עמוד ${pg.pageNumber} —</w:t></w:r></w:p>`;
+        const pageHeaderText = getPageHeaderLabel(docItem.targetLang, pg.pageNumber);
+        docBodyXml += `<w:p><w:pPr>${bidiTag}</w:pPr><w:r><w:rPr>${rtlRunTag}<w:color w:val="64748B"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">${escapeXml(pageHeaderText)}</w:t></w:r></w:p>`;
 
         for (const blk of pg.blocks) {
           if (blk.type === "figure" && blk.croppedDataUrl) {
@@ -2231,8 +2480,14 @@
             const base64Png = blk.croppedDataUrl.split(",")[1];
             mediaEntries.push({ rId, imgFileName, base64Png });
 
-            const cx = 4754880;
-            const cy = 2468880;
+            const rawW = blk.croppedWidth || 500;
+            const rawH = blk.croppedHeight || 260;
+            const maxWidthEmu = 5200000;
+            const maxHeightEmu = 6200000;
+            const scale = Math.min(maxWidthEmu / (rawW * 9525), maxHeightEmu / (rawH * 9525), 1.4);
+            const cx = Math.round(rawW * 9525 * scale);
+            const cy = Math.round(rawH * 9525 * scale);
+
             docBodyXml += `
               <w:p>
                 <w:pPr><w:jc w:val="center"/><w:keepNext/></w:pPr>
@@ -2321,6 +2576,7 @@
         zip.file(`word/media/${m.imgFileName}`, m.base64Png, { base64: true });
       }
 
+      const sectBidi = isDocRtl ? "<w:bidi/>" : "";
       zip.file(
         "word/document.xml",
         `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -2328,6 +2584,7 @@
           <w:body>
             ${docBodyXml}
             <w:sectPr>
+              ${sectBidi}
               <w:pgSz w:w="11906" w:h="16838"/>
               <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/>
             </w:sectPr>
@@ -2344,13 +2601,16 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(downloadUrl);
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     }
 
     async function downloadAllGeneratedWordDocs() {
       if (state.completedDocuments.length === 0) return;
-      for (const docItem of state.completedDocuments) {
-        await downloadSingleWordDocx(docItem);
+      for (let i = 0; i < state.completedDocuments.length; i++) {
+        await downloadSingleWordDocx(state.completedDocuments[i]);
+        if (i < state.completedDocuments.length - 1) {
+          await new Promise((r) => setTimeout(r, 300));
+        }
       }
       showToast(
         state.uiLang === "he"
@@ -2370,7 +2630,12 @@
     document.getElementById("btnOpenAccount").addEventListener("click", () => document.getElementById("accountModal").classList.remove("hidden"));
     document.getElementById("btnOpenHistory").addEventListener("click", () => document.getElementById("historyModal").classList.remove("hidden"));
     document.querySelectorAll(".close-modal").forEach((btn) => {
-      btn.addEventListener("click", () => btn.closest(".fixed").classList.add("hidden"));
+      btn.addEventListener("click", () => btn.closest(".modal-backdrop").classList.add("hidden"));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.add("hidden");
+      });
     });
 
     async function checkSavedCheckpointOnLoad() {
@@ -2384,7 +2649,7 @@
             : `File "${savedCp.fileName}" paused after ${savedCp.completedPagesCount} pages. Restore and download them now.`;
         banner.classList.remove("hidden");
 
-        document.getElementById("btnRestoreCheckpoint").onclick = () => {
+        document.getElementById("btnRestoreCheckpoint").onclick = async () => {
           state.completedDocuments = [
             {
               fileName: savedCp.fileName,
@@ -2392,11 +2657,16 @@
               pages: savedCp.pages,
             },
           ];
+          await LocalVaultDB.remove("active_checkpoint");
           banner.classList.add("hidden");
           goToStep(3);
           document.getElementById("preRunSummaryCard").classList.add("hidden");
           document.getElementById("liveExecutionCard").classList.add("hidden");
           renderTranslatedVisualPreview();
+          showToast(
+            state.uiLang === "he" ? "העמודים המוכנים שוחזרו!" : "Completed pages restored!",
+            "success"
+          );
         };
 
         document.getElementById("btnDiscardCheckpoint").onclick = async () => {
@@ -2423,6 +2693,8 @@
 
     document.getElementById("apiKeyInput").addEventListener("input", (e) => {
       state.apiKey = e.target.value.trim();
+      state.keyVerified = false;
+      state.verifiedWorkingModelIds = [];
     });
 
     document.getElementById("btnFetchModels").addEventListener("click", () => {
@@ -2445,8 +2717,9 @@
       });
     });
 
-    document.getElementById("btnStep1Next").addEventListener("click", () => {
-      if (!state.apiKey.trim()) {
+    document.getElementById("btnStep1Next").addEventListener("click", async () => {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      if (!key) {
         showToast(
           state.uiLang === "he"
             ? "כדאי להזין מפתח API קודם כדי שנוכל לתרגם."
@@ -2454,6 +2727,11 @@
           "warning"
         );
         return;
+      }
+      state.apiKey = key;
+      if (!state.keyVerified) {
+        const ok = await fetchAvailableModelsFromGemini(key);
+        if (!ok) return;
       }
       goToStep(2);
     });
@@ -2504,12 +2782,25 @@
 
     document.getElementById("globalTargetLang").addEventListener("change", (e) => {
       state.globalTargetLang = e.target.value;
+      if (state.batchMode === "unified") {
+        state.queuedFiles.forEach((f) => {
+          f.targetLang = state.globalTargetLang;
+        });
+      }
     });
     document.getElementById("globalCustomNote").addEventListener("input", (e) => {
       state.globalCustomNote = e.target.value;
+      if (state.batchMode === "unified") {
+        state.queuedFiles.forEach((f) => {
+          f.customNote = state.globalCustomNote;
+        });
+      }
     });
     document.getElementById("globalPageMapCheck").addEventListener("change", (e) => {
       state.globalPageMap = e.target.checked;
+      state.queuedFiles.forEach((f) => {
+        f.includePageMap = state.globalPageMap;
+      });
     });
 
     document.getElementById("btnStep2Back").addEventListener("click", () => goToStep(1));
@@ -2568,6 +2859,11 @@
     });
 
     // Boot
+    generatePngFavicons();
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
     initFirebase();
     applyLanguage("he");
     checkSavedCheckpointOnLoad();
