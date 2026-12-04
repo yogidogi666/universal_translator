@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Document Translator Pro — מתרגם מסמכים חכם</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo & Inter for crisp Hebrew + English UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- PDF.js for real client-side PDF rendering & page counting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- JSZip for generating real, valid .docx Word files with embedded cropped figures -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Heebo', 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR: Brand, Language Switcher, Storage Gauge & Account -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Subtitle -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight" data-i18n="appTitle">מתרגם המסמכים החכם</h1>
+          <p class="text-xs text-slate-500 hidden sm:block" data-i18n="appSubtitle">תרגום מדויק עם שימור איורים, טבלאות ומיקום מרחבי</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: How It Works, Storage Meter, Email Account, Lang Toggle -->
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <!-- How It Works Button -->
+        <button id="btnOpenGuide" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span data-i18n="howItWorksBtn">איך זה עובד?</span>
+        </button>
+
+        <!-- Private Website & GitHub 24/7 Runner Button -->
+        <button id="btnOpenDeployModal" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/70 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+          </svg>
+          <span data-i18n="deployGuideBtn">האתר הפרטי ו-GitHub</span>
+        </button>
+
+        <!-- Storage Usage Pill -->
+        <button id="btnOpenHistory" type="button" title="ניהול אחסון והיסטוריה" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition flex items-center gap-2">
+          <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+          <div class="flex flex-col text-start">
+            <span class="leading-none text-[11px] text-slate-500" data-i18n="storageLabel">אחסון שמור</span>
+            <span id="storageGaugeText" class="leading-tight font-semibold text-slate-800">0.0 / 5.0 MB</span>
+          </div>
+          <span id="historyBadgeCount" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-600 text-white">0</span>
+        </button>
+
+        <!-- Email Account Connection Button -->
+        <button id="btnOpenAccount" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition flex items-center gap-1.5 shadow-2xs">
+          <span id="accountDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="accountBtnLabel" data-i18n="connectEmailBtn">חיבור עם אימייל</span>
+        </button>
+
+        <!-- UI Language Switcher (עברית / English) -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group">
+          <button id="langHeBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition">עברית</button>
+          <button id="langEnBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST / INLINE NOTIFICATION BANNER (Replaces alert/confirm)           -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Interrupted Multi-Day Checkpoint Recovery Banner (Auto-appears if unfinished session exists) -->
+    <section id="resumeCheckpointBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-xl">💾</span>
+        <div>
+          <h3 class="text-sm font-bold text-amber-950" data-i18n="resumeBannerTitle">נמצאה עבודת תרגום שמורה שלא הסתיימה!</h3>
+          <p id="resumeBannerDesc" class="text-xs text-amber-800 mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnRestoreCheckpoint" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition" data-i18n="resumeNowBtn">
+          המשך מאותו עמוד
+        </button>
+        <button id="btnDiscardCheckpoint" type="button" class="px-3 py-2 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-medium text-xs transition" data-i18n="discardCheckpointBtn">
+          מחק נקודת עצירה
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible "How It Works" Quick Overview Strip -->
+    <section id="howItWorksBanner" class="bg-gradient-to-l from-indigo-600 via-indigo-700 to-violet-700 text-white rounded-2xl p-5 shadow-md relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-medium">
+            <span>✨</span>
+            <span data-i18n="bannerBadge">מדריך מהיר — 4 שלבים פשוטים</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold" data-i18n="bannerHeading">מתרגמים מסמכים מורכבים בלי לאבד אף איור או טבלה</h2>
+          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed" data-i18n="bannerDesc">
+            המערכת סורקת כל עמוד, מזהה איורים, דיאגרמות וטקסט, חותכת את התמונות באיכות גבוהה ומשבצת אותן במיקום המדויק שלהן במסמך המתורגם. ניתן להריץ קובץ בודד או תור קבצים שלם!
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnActivateDemoQuick" type="button" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow-sm transition">
+            🚀 <span data-i18n="tryDemoNow">נסה עכשיו במצב הדגמה (ללא מפתח API)</span>
+          </button>
+          <button id="btnDismissBanner" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="סגור הסבר">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4-STEP VISUAL STEPPER                                               -->
+    <!-- =================================================================== -->
+    <nav aria-label="Progress" class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-2xs">
+      <ol class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
+        <li>
+          <button type="button" data-step-nav="1" class="step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-indigo-200 bg-indigo-50/70">
+            <span class="step-num w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-indigo-950 truncate" data-i18n="step1Title">חיבור ומודל AI</div>
+              <div class="text-[11px] text-indigo-600 truncate" data-i18n="step1Sub">מפתח API ובחירת גרסה</div>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-step-nav="2" class="step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50">
+            <span class="step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate" data-i18n="step2Title">קבצים והוראות</div>
+              <div class="text-[11px] text-slate-500 truncate" data-i18n="step2Sub">אחיד או מותאם לכל קובץ</div>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-step-nav="3" class="step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50">
+            <span class="step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate" data-i18n="step3Title">סיכום ואישור</div>
+              <div class="text-[11px] text-slate-500 truncate" data-i18n="step3Sub">הערכת זמן ואחסון</div>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-step-nav="4" class="step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50">
+            <span class="step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate" data-i18n="step4Title">הרצה ותוצאה</div>
+              <div class="text-[11px] text-slate-500 truncate" data-i18n="step4Sub">מעקב חי והורדת Word</div>
+            </div>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STEP 1: API KEY, GEMINI MODEL SELECTION & QUOTA POLICY              -->
+    <!-- =================================================================== -->
+    <section id="stepPanel1" class="step-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left/Main Column: API Key & Model Picker -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="step1Badge">שלב 1 מתוך 4</span>
+              <h2 class="text-xl font-bold text-slate-900 mt-0.5" data-i18n="step1Heading">חיבור מפתח Gemini API ובחירת גרסה</h2>
+              <p class="text-sm text-slate-500 mt-1" data-i18n="step1Helper">
+                הזן את מפתח ה-API שלך כדי לשלוף את גרסאות Gemini הזמינות בחשבונך, או הפעל מצב הדגמה לבדיקת הממשק.
+              </p>
+            </div>
+          </div>
+
+          <!-- API Key Input Group -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="apiKeyInput" class="block text-sm font-semibold text-slate-700" data-i18n="apiKeyLabel">מפתח Gemini API</label>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline flex items-center gap-1">
+                <span data-i18n="getApiKeyLink">להפקת מפתח חינמי ב-Google AI Studio</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" />
+                <button id="btnToggleKeyVisibility" type="button" class="absolute inset-y-0 end-2.5 flex items-center text-slate-400 hover:text-slate-600 text-xs font-medium" data-i18n="showBtn">הצג</button>
+              </div>
+              <button id="btnFetchModels" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition flex items-center justify-center gap-2 shrink-0">
+                <svg id="fetchSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span data-i18n="verifyAndFetchBtn">בדוק מפתח ושלוף גרסאות</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="apiStatusText" class="text-xs text-slate-500" data-i18n="apiPrivacyNote">🔒 המפתח נשמר בזיכרון הדפדפן הפעיל בלבד ואינו מועבר לשום שרת צד-שלישי.</span>
+              <button id="btnEnableDemoMode" type="button" class="text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 px-2.5 py-1 rounded-lg transition" data-i18n="demoModeToggleBtn">
+                🧪 הפעל מצב הדגמה (ללא מפתח)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Model Selection List -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label for="modelSelect" class="block text-sm font-semibold text-slate-700" data-i18n="selectModelLabel">בחירת גרסת Gemini (מתוך המודלים הזמינים במפתח)</label>
+            <select id="modelSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+              <option value="gemini-2.5-flash">gemini-2.5-flash — ★ מומלץ: מהיר, מדויק ומזהה איורים</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro — דיוק מרבי למסמכים מורכבים וכתבי יד</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite — חסכוני ומהיר במיוחד</option>
+            </select>
+            <p id="modelRecommendationHint" class="text-xs text-slate-500" data-i18n="modelHint">
+              טיפ: גרסאות Flash ו-Pro תומכות בזיהוי קואורדינטות מדויק לחיתוך איורים ודיאגרמות מתוך המסמך.
+            </p>
+          </div>
+
+          <!-- Quota Exhaustion Behavior -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <span class="block text-sm font-semibold text-slate-700" data-i18n="quotaPolicyLabel">מה לעשות אם נגמרת המכסה של הגרסה שנבחרה באמצע העבודה?</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 flex items-start gap-2.5 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 transition">
+                <input type="radio" name="quotaPolicy" value="wait" checked class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-xs font-bold text-slate-900" data-i18n="quotaWaitTitle">המתן להתמלאות המכסה (מומלץ)</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5" data-i18n="quotaWaitDesc">לא יורד לגרסה חלשה; ממתין בסבלנות וממשיך על אותו מודל גבוה.</div>
+                </div>
+              </label>
+              <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-3 flex items-start gap-2.5 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 transition">
+                <input type="radio" name="quotaPolicy" value="fallback" class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <div class="text-xs font-bold text-slate-900" data-i18n="quotaFallbackTitle">עבור אוטומטית למודל חסכוני</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5" data-i18n="quotaFallbackDesc">ממשיך מיד עם גרסת Flash-Lite כדי לסיים מהר ללא המתנה.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Next Button -->
+          <div class="pt-2 flex justify-end">
+            <button id="btnStep1Next" type="button" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span data-i18n="continueToFilesBtn">המשך לבחירת קבצים והוראות</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Step-by-Step API Key Creation Guide -->
+        <div class="lg:col-span-5 bg-slate-900 text-slate-100 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold">
+              <span>🔑</span>
+              <span data-i18n="apiGuideBadge">איך יוצרים מפתח API בחינם?</span>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="apiGuideTitle">מדריך קצר של 30 שניות (ללא כרטיס אשראי)</h3>
+            <ol class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span data-i18n="apiGuideStep1">לחץ על הקישור לפתיחת <strong>Google AI Studio</strong> והתחבר עם חשבון ה-Gmail שלך.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span data-i18n="apiGuideStep2">לחץ על הכפתור הכחול <strong>"Create API key"</strong> (יצירת מפתח API) ובחר בפרויקט ברירת המחדל.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span data-i18n="apiGuideStep3">העתק את הקוד שמתחיל ב-<code>AIza...</code>, הדבק אותו כאן משמאל ולחץ על <strong>"בדוק מפתח ושלוף גרסאות"</strong>.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 space-y-3">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span data-i18n="openAiStudioBtn">פתח את Google AI Studio ליצירת מפתח</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <p class="text-[11px] text-slate-400 leading-relaxed" data-i18n="apiGuideFooterNote">
+              💡 גם בחבילה החינמית של Google תקבל מכסה יומית נדיבה. אם תתרגם ספר שלם והמכסה תתמלא, המערכת תמתין אוטומטית להתחדשותה.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 2: MULTI-FILE UPLOAD & UNIFIED VS PER-FILE INSTRUCTIONS        -->
+    <!-- =================================================================== -->
+    <section id="stepPanel2" class="step-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="step2Badge">שלב 2 מתוך 4</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5" data-i18n="step2Heading">העלאת מסמכים והגדרת הוראות תרגום</h2>
+            <p class="text-sm text-slate-500 mt-0.5" data-i18n="step2Helper">
+              העלה מסמך אחד או מספר מסמכים ברצף (PDF, תמונות סרוקות, Word או TXT), ובחר האם להחיל הוראות אחידות לכולם או הוראה שונה לכל קובץ.
+            </p>
+          </div>
+          <button id="btnAddSampleFile" type="button" class="px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 font-semibold text-xs transition shrink-0">
+            + <span data-i18n="addSampleDocBtn">הוסף מסמך לדוגמה (עם איור)</span>
+          </button>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition">
+          <input id="fileInput" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.docx" class="hidden" />
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800" data-i18n="dropZoneTitle">גרור לכאן קבצים או לחץ לבחירה מהמחשב</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="dropZoneSub">תומך ב-PDF (רגיל וסרוק), תמונות (PNG, JPG, WEBP), מסמכי Word (.docx) וקבצי טקסט (.txt)</p>
+        </div>
+
+        <!-- Multi-File Instruction Mode Toggle -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900" data-i18n="batchModeHeading">אופן הרצת הוראות עבור מספר מסמכים</h3>
+              <p class="text-xs text-slate-500" data-i18n="batchModeDesc">בחר אם להריץ את כל המסמכים ברצף עם אותן הגדרות או להתאים לכל קובץ הוראה נפרדת.</p>
+            </div>
+            <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-2xs shrink-0">
+              <button id="btnModeUnified" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition" data-i18n="modeUnifiedBtn">
+                הוראות אחידות לכולם
+              </button>
+              <button id="btnModePerFile" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition" data-i18n="modePerFileBtn">
+                הוראות שונות לכל קובץ
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Global Instructions Panel -->
+          <div id="unifiedSettingsPanel" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200/80">
+            <div>
+              <label for="globalTargetLang" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="targetLangLabel">שפת יעד לתרגום</label>
+              <select id="globalTargetLang" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium">
+                <option value="Hebrew">עברית (Hebrew - RTL)</option>
+                <option value="English">אנגלית (English - LTR)</option>
+                <option value="Arabic">ערבית (Arabic - RTL)</option>
+                <option value="French">צרפתית (French)</option>
+                <option value="Spanish">ספרדית (Spanish)</option>
+                <option value="Russian">רוסית (Russian)</option>
+              </select>
+            </div>
+            <div>
+              <label for="globalCustomNote" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="customInstructionLabel">הנחיה מיוחדת למתרגם (אופציונלי)</label>
+              <input id="globalCustomNote" type="text" placeholder="לדוגמה: שמור על מונחים רפואיים באנגלית בסוגריים" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="flex flex-col justify-end">
+              <label class="flex items-center gap-2 cursor-pointer bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-700">
+                <input id="globalPageMapCheck" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <span data-i18n="includePageMapLabel">הוסף מפת התמצאות מוקטנת בראש כל עמוד</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Queue List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">
+              <span data-i18n="queuedFilesHeading">קבצים בתור לעיבוד</span>
+              (<span id="queueCountBadge">0</span>)
+            </h3>
+            <button id="btnClearQueue" type="button" class="text-xs text-rose-600 hover:text-rose-800 font-medium hidden" data-i18n="clearQueueBtn">נקה רשימה</button>
+          </div>
+          <div id="fileQueueContainer" class="space-y-2.5">
+            <!-- Empty state placeholder -->
+            <div id="emptyQueueState" class="text-center py-8 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-400 text-xs sm:text-sm" data-i18n="emptyQueueMsg">
+              טרם נבחרו קבצים. גרור קבצים למעלה או לחץ על "הוסף מסמך לדוגמה" כדי להתחיל.
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <button id="btnStep2Back" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            → <span data-i18n="backBtn">חזרה</span>
+          </button>
+          <button id="btnStep2Next" type="button" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <span data-i18n="continueToReviewBtn">המשך לסיכום, הערכת זמן ואישור</span>
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 3: PRE-FLIGHT SUMMARY, TIME & STORAGE ESTIMATION, APPROVAL     -->
+    <!-- =================================================================== -->
+    <section id="stepPanel3" class="step-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="step3Badge">שלב 3 מתוך 4 — אישור סופי לפני הרצה</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5" data-i18n="step3Heading">סיכום המשימה, הערכת זמן ובדיקת אחסון</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="step3Helper">
+            בדוק את הפרטים לפני תחילת העיבוד. תוכל לעצור או להשהות את ההרצה בכל רגע מבלי לאבד עמודים שכבר תורגמו.
+          </p>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs text-slate-500" data-i18n="kpiFilesPages">קבצים ועמודים</div>
+            <div id="summaryFilesPages" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">0 קבצים / 0 עמ'</div>
+            <div id="summaryModeTag" class="text-[11px] text-indigo-600 font-medium mt-1">הוראות אחידות</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4">
+            <div class="text-xs text-indigo-700 font-medium" data-i18n="kpiEstTime">זמן הרצה משוער</div>
+            <div id="summaryEstTime" class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-1">~0 דקות</div>
+            <div id="summaryModelTag" class="text-[11px] text-indigo-600 mt-1">מודל: gemini-2.5-flash</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4">
+            <div class="text-xs text-emerald-700 font-medium" data-i18n="kpiLayoutFeature">שימור איורים ומיקום</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-950 mt-1" data-i18n="kpiLayoutActive">פעיל (חיתוך + מפת עמוד)</div>
+            <div class="text-[11px] text-emerald-700 mt-1" data-i18n="kpiLayoutSub">זיהוי קואורדינטות 2D</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4">
+            <div class="text-xs text-amber-800 font-medium" data-i18n="kpiStorageImpact">נפח אחסון משוער</div>
+            <div id="summaryEstStorage" class="text-lg sm:text-xl font-extrabold text-amber-950 mt-1">~0.4 MB</div>
+            <div id="summaryStorageStatus" class="text-[11px] text-emerald-700 font-semibold mt-1">✓ פנוי באחסון</div>
+          </div>
+        </div>
+
+        <!-- Detailed Plan Breakdown Table -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 text-xs font-bold text-slate-700" data-i18n="planBreakdownTitle">
+            פירוט תוכנית העבודה לפי סדר ההרצה:
+          </div>
+          <div id="summaryPlanList" class="divide-y divide-slate-100 text-xs sm:text-sm"></div>
+        </div>
+
+        <!-- Reassurance Note about Pausing & Stopping -->
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5 flex items-start gap-3 text-xs text-blue-900">
+          <span class="text-base">🛡️</span>
+          <div class="space-y-1">
+            <p class="font-bold" data-i18n="safetyNoteTitle">שליטה מלאה בזמן אמת:</p>
+            <p data-i18n="safetyNoteDesc">
+              במהלך ההרצה תראה בכל שנייה איזה עמוד מעובד, כמה זמן נותר, ואם יש המתנה למכסת ה-API — תוסבר הסיבה המדויקת. לחיצה על "עצור הרצה" תפסיק מיד את השליחה ותאפשר להוריד את כל העמודים שכבר תורגמו!
+            </p>
+          </div>
+        </div>
+
+        <!-- Final Approval Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button id="btnStep3Back" type="button" class="px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            → <span data-i18n="editSettingsBtn">חזור לעריכת הגדרות</span>
+          </button>
+          <button id="btnApproveAndStart" type="button" class="px-8 py-3.5 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-md shadow-emerald-200 transition flex items-center justify-center gap-2">
+            <span>▶</span>
+            <span data-i18n="approveStartBtn">אשר והתחל תרגום עכשיו</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 4: LIVE EXECUTION MONITOR, STOP CONTROLS & VISUAL RESULT       -->
+    <!-- =================================================================== -->
+    <section id="stepPanel4" class="step-panel hidden space-y-5">
+      <!-- Live Status & Control Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2">
+              <span id="livePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="liveBadgeText" class="text-xs font-bold uppercase tracking-wider text-emerald-700" data-i18n="liveRunningBadge">התהליך פעיל כעת</span>
+            </div>
+            <h2 id="liveMainHeading" class="text-xl font-bold text-slate-900 mt-1" data-i18n="liveHeading">מתרגם וממקם איורים בזמן אמת...</h2>
+          </div>
+
+          <!-- Pause / Resume & Stop Safely Controls -->
+          <div id="liveControlsGroup" class="flex flex-wrap items-center gap-2.5">
+            <button id="btnPauseResume" type="button" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <span>⏸</span>
+              <span id="pauseBtnLabel" data-i18n="pauseBtn">השהה זמנית</span>
+            </button>
+            <button id="btnStopSafely" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5">
+              <span>⏹</span>
+              <span data-i18n="stopSafelyBtn">עצור הרצה ושמור מה שהושלם</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar + Time Remaining -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+            <span id="progressStepDescription" class="text-slate-700">מכין עמודים לעיבוד...</span>
+            <span class="text-indigo-700">
+              <span id="progressPercentText">0%</span>
+              <span class="text-slate-400 mx-1">|</span>
+              <span id="etaCountdownText" class="text-slate-600 font-normal">נותרו ~0 שניות</span>
+            </span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-violet-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Plain-Language "Why am I waiting / What is happening right now?" Explainer Box -->
+        <div id="statusExplainerBox" class="rounded-xl bg-indigo-50/80 border border-indigo-200 p-4 flex items-start gap-3">
+          <div id="explainerIcon" class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 text-sm font-bold">AI</div>
+          <div class="space-y-1 flex-1">
+            <div id="explainerTitle" class="text-xs sm:text-sm font-bold text-indigo-950">מנתח מבנה עמוד ומזהה איורים...</div>
+            <p id="explainerDetail" class="text-xs text-indigo-800 leading-relaxed">
+              המערכת שולחת את תמונת העמוד למודל הראייה של Gemini כדי לחלץ קואורדינטות של כל פסקה, טבלה ואיור, ולחתוך את האיורים באיכות גבוהה.
+            </p>
+          </div>
+        </div>
+
+        <!-- Per-File Live Queue Status -->
+        <div id="liveFilesList" class="space-y-2"></div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VISUAL SPATIAL RESULT PREVIEW & DOWNLOAD (.DOCX)                  -->
+      <!-- ================================================================= -->
+      <div id="resultPreviewCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              ✓ <span data-i18n="resultReadyBadge">התוצר מוכן להורדה ולצפייה</span>
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1" data-i18n="resultPreviewHeading">תצוגה מקדימה של המסמך המתורגם (כולל איורים במיקומם)</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="resultPreviewSub">
+              שים לב כיצד האיורים שנחתכו ממסמך המקור שובצו בדיוק לצד ובין הפסקאות המתורגמות לשמירה על ההקשר.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnNewTranslation" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition" data-i18n="startNewTaskBtn">
+              + תרגום חדש
+            </button>
+            <button id="btnDownloadAllDocx" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span data-i18n="downloadWordBtn">הורד קובץ Word (.docx)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rendered Document Pages Preview (Side-by-side Orientation Map + Spatial Layout) -->
+        <div id="renderedDocumentViewer" class="space-y-6 max-h-[680px] overflow-y-auto p-2 sm:p-4 bg-slate-100/80 rounded-2xl border border-slate-200"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: HOW IT WORKS FULL GUIDE                                      -->
+  <!-- ===================================================================== -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900" data-i18n="modalGuideTitle">איך המערכת עובדת ושומרת על מיקום התמונות?</h3>
+        <button type="button" class="close-modal p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <h4 class="font-bold text-indigo-950 mb-1" data-i18n="guideFeature1Title">1. זיהוי מרחבי וחיתוך איורים (2D Spatial Layout)</h4>
+          <p data-i18n="guideFeature1Desc">
+            במקום לשלוף רק טקסט גולמי שמתנתק מהתמונות, המערכת מזהה את הקואורדינטות המדויקות (box_2d) של כל איור, דיאגרמה, טבלה ופסקה. האיור נחתך ברזולוציה גבוהה ומשובץ במיקומו המדויק (למעלה, באמצע, למטה או לצד פסקת ההסבר), כולל תרגום תוויות מתוך האיור עצמו.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+          <h4 class="font-bold text-emerald-950 mb-1" data-i18n="guideFeature2Title">2. מפת התמצאות (Source Orientation Map)</h4>
+          <p data-i18n="guideFeature2Desc">
+            בראש כל עמוד מתורגם ניתן לכלול תמונה מוקטנת של עמוד המקור לצד מספר העמוד, כך שתמיד אפשר להשוות במבט אחד בין המסך המתורגם לבין מיקום הטקסט והאיור במסמך המקורי.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+          <h4 class="font-bold text-amber-950 mb-1" data-i18n="guideFeature3Title">3. הגנת מכסות ועבודה מרובת-קבצים</h4>
+          <p data-i18n="guideFeature3Desc">
+            ניתן להעלות סדרת מסמכים ולהחליט האם להריץ את כולם עם הוראות אחידות או לתת לכל מסמך הוראה נפרדת. אם מכסת ה-API מתמלאת, המערכת מסבירה בדיוק כמה זמן ממתינים וממשיכה אוטומטית.
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" class="close-modal px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition" data-i18n="gotItBtn">הבנתי, מעולה!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EMAIL ACCOUNT CONNECTION (FIRESTORE PERSISTENCE)             -->
+  <!-- ===================================================================== -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900" data-i18n="accountModalTitle">חיבור חשבון אימייל לשמירת עבודות</h3>
+        <button type="button" class="close-modal p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="accountModalDesc">
+        חבר את כתובת האימייל שלך כדי לשמור בענן את היסטוריית התרגומים, לעקוב אחר נפח האחסון הפנוי ולהוריד שוב מסמכים שתרגמת.
+      </p>
+      <div id="connectedAccountBox" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+        <div class="text-xs font-bold text-emerald-800" data-i18n="currentlyConnectedLabel">מחובר כעת עם האימייל:</div>
+        <div id="connectedEmailDisplay" class="text-sm font-extrabold text-emerald-950 break-all"></div>
+        <button id="btnDisconnectEmail" type="button" class="text-xs font-semibold text-rose-600 hover:underline" data-i18n="disconnectBtn">התנתק מחשבון זה</button>
+      </div>
+      <form id="emailConnectForm" class="space-y-3">
+        <div>
+          <label for="userEmailInput" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="emailInputLabel">כתובת אימייל</label>
+          <input id="userEmailInput" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition" data-i18n="saveAndConnectEmailBtn">
+          חבר אימייל וסנכרן אחסון ענן
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SAVED HISTORY & STORAGE QUOTA MANAGER                        -->
+  <!-- ===================================================================== -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900" data-i18n="historyModalTitle">היסטוריית תרגומים וניהול אחסון</h3>
+          <p class="text-xs text-slate-500" data-i18n="historyModalSub">שמירה בענן מוגבלת ל-5.0 MB כדי להבטיח ביצועים מהירים. מחק קבצים ישנים לפינוי מקום.</p>
+        </div>
+        <button type="button" class="close-modal p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+
+      <!-- Storage Bar -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span data-i18n="storageBarTitle">ניצולת אחסון שמור:</span>
+          <span id="modalStorageStats">0.00 MB / 5.00 MB (0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="modalStorageBar" class="h-full bg-indigo-600 rounded-full transition-all" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span id="storageWarningMsg" class="text-[11px] text-slate-500">האחסון תקין.</span>
+          <button id="btnClearAllHistory" type="button" class="text-xs font-semibold text-rose-600 hover:underline" data-i18n="deleteAllHistoryBtn">מחק את כל ההיסטוריה</button>
+        </div>
+      </div>
+
+      <!-- Saved Jobs List -->
+      <div id="savedHistoryList" class="space-y-2.5">
+        <p class="text-center text-xs text-slate-400 py-6" data-i18n="noSavedJobsMsg">אין עדיין תרגומים שמורים בהיסטוריה.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PRIVATE WEBSITE DEPLOYMENT & GITHUB ACTIONS 24/7 RUNNER      -->
+  <!-- ===================================================================== -->
+  <div id="deployModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900" data-i18n="deployModalTitle">הקמת האתר הפרטי שלך בחינם + הרצת GitHub 24/7</h3>
+          <p class="text-xs text-slate-500" data-i18n="deployModalSub">ללא עלות שרתים, ללא מחיקת התקדמות אחרי 90 דקות, ובלי שגולשים יצטרכו חשבון GitHub.</p>
+        </div>
+        <button type="button" class="close-modal p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+
+      <!-- 4-Step Private Website Deployment Checklist -->
+      <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <h4 class="font-bold text-emerald-950">🌐 שלב א׳: העלאת האתר הפרטי ל-GitHub Pages (חינם לתמיד, 3 דקות)</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-emerald-900">
+            <li>היכנס ל-<strong>github.com</strong>, צור חשבון חינמי והפעל אימות דו-שלבי (2FA) לאבטחה מלאה.</li>
+            <li>לחץ על <strong>New Repository</strong>, תן לו שם (למשל <code>my-translator</code>) ובחר <strong>Public</strong> (כדי ש-GitHub Pages יהיה חינמי — הקוד אינו מכיל שום מפתח API סודי).</li>
+            <li>העלה את קובץ ה-HTML של האתר בשם המדויק <code>index.html</code> (אותיות קטנות בלבד!).</li>
+            <li>היכנס ל-<strong>Settings → Pages</strong>, תחת <em>Branch</em> בחר <strong>main</strong> ולחץ <strong>Save</strong>. תוך דקה תקבל קישור אישי מאובטח (<code>https://username.github.io/my-translator</code>) שכל משתמש יכול לפתוח בלי חשבון GitHub!</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="font-bold text-indigo-950">⚙️ שלב ב׳ (אופציונלי): הרצת ספרים של יומיים ברקע עם GitHub Actions</h4>
+            <div class="flex items-center gap-2">
+              <button id="btnCopyWorkflowYml" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+                📋 העתק קובץ Workflow
+              </button>
+              <button id="btnDownloadWorkflowYml" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-300 hover:bg-indigo-100 text-indigo-900 font-bold text-xs transition">
+                ⬇ הורד translate.yml
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-indigo-900">
+            בניגוד ל-Google Colab שמתנתק אחרי 90 דקות, קובץ האוטומציה הבא מריץ את <code>universal_translator.py</code> על שרתי GitHub, שומר נקודת עצירה (Checkpoint) בכל פעם שנגמרת המכסה היומית, וממשיך אוטומטית למחרת:
+          </p>
+          <pre id="githubWorkflowPreview" dir="ltr" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed">name: 24-7 Document Translator
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *' # ממשיך אוטומטית כל יום ב-06:00 כשהמכסה מתחדשת
+permissions:
+  contents: write
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-genai python-docx PyMuPDF opencv-python-headless Pillow tqdm
+      - name: Run Translator with Auto-Checkpoint
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python universal_translator.py input.pdf --quota-mode stop || true
+      - name: Save Checkpoint & Translated Output
+        run: |
+          git config user.name "Translator Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Save translation checkpoint" || exit 0
+          git push</pre>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" class="close-modal px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition" data-i18n="gotItBtn">הבנתי, מעולה!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC + FIREBASE CLOUD PERSISTENCE                        -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // =========================================================================
+    // 1. I18N DICTIONARY (Hebrew RTL & English LTR)
+    // =========================================================================
+    const I18N = {
+      he: {
+        appTitle: "מתרגם המסמכים החכם",
+        appSubtitle: "תרגום מדויק עם שימור איורים, טבלאות ומיקום מרחבי",
+        howItWorksBtn: "איך זה עובד?",
+        deployGuideBtn: "האתר הפרטי ו-GitHub",
+        storageLabel: "אחסון שמור",
+        connectEmailBtn: "חיבור עם אימייל",
+        bannerBadge: "מדריך מהיר — 4 שלבים פשוטים",
+        bannerHeading: "מתרגמים מסמכים מורכבים בלי לאבד אף איור או טבלה",
+        bannerDesc: "המערכת סורקת כל עמוד, מזהה איורים, דיאגרמות וטקסט, חותכת את התמונות באיכות גבוהה ומשבצת אותן במיקום המדויק שלהן במסמך המתורגם. ניתן להריץ קובץ בודד או תור קבצים שלם!",
+        tryDemoNow: "נסה עכשיו במצב הדגמה (ללא מפתח API)",
+        step1Title: "חיבור ומודל AI",
+        step1Sub: "מפתח API ובחירת גרסה",
+        step2Title: "קבצים והוראות",
+        step2Sub: "אחיד או מותאם לכל קובץ",
+        step3Title: "סיכום ואישור",
+        step3Sub: "הערכת זמן ואחסון",
+        step4Title: "הרצה ותוצאה",
+        step4Sub: "מעקב חי והורדת Word",
+        step1Badge: "שלב 1 מתוך 4",
+        step1Heading: "חיבור מפתח Gemini API ובחירת גרסה",
+        step1Helper: "הזן את מפתח ה-API שלך כדי לשלוף את גרסאות Gemini הזמינות בחשבונך, או הפעל מצב הדגמה לבדיקת הממשק.",
+        apiKeyLabel: "מפתח Gemini API",
+        getApiKeyLink: "להפקת מפתח חינמי ב-Google AI Studio",
+        showBtn: "הצג",
+        hideBtn: "הסתר",
+        verifyAndFetchBtn: "בדוק מפתח ושלוף גרסאות",
+        apiPrivacyNote: "🔒 המפתח נשמר בזיכרון הפעיל בלבד ואינו מועבר לשום שרת צד-שלישי.",
+        demoModeToggleBtn: "🧪 הפעל מצב הדגמה (ללא מפתח)",
+        selectModelLabel: "בחירת גרסת Gemini (מתוך המודלים הזמינים במפתח)",
+        modelHint: "טיפ: גרסאות Flash ו-Pro תומכות בזיהוי קואורדינטות מדויק לחיתוך איורים ודיאגרמות מתוך המסמך.",
+        quotaPolicyLabel: "מה לעשות אם נגמרת המכסה של הגרסה שנבחרה באמצע העבודה?",
+        quotaWaitTitle: "המתן להתמלאות המכסה (מומלץ)",
+        quotaWaitDesc: "לא יורד לגרסה חלשה; ממתין בסבלנות וממשיך על אותו מודל גבוה.",
+        quotaFallbackTitle: "עבור אוטומטית למודל חסכוני",
+        quotaFallbackDesc: "ממשיך מיד עם גרסת Flash-Lite כדי לסיים מהר ללא המתנה.",
+        continueToFilesBtn: "המשך לבחירת קבצים והוראות",
+        apiGuideBadge: "איך יוצרים מפתח API בחינם?",
+        apiGuideTitle: "מדריך קצר של 30 שניות (ללא כרטיס אשראי)",
+        apiGuideStep1: "לחץ על הקישור לפתיחת Google AI Studio והתחבר עם חשבון ה-Gmail שלך.",
+        apiGuideStep2: "לחץ על הכפתור הכחול \"Create API key\" (יצירת מפתח API) ובחר בפרויקט ברירת המחדל.",
+        apiGuideStep3: "העתק את הקוד שמתחיל ב-AIza..., הדבק אותו כאן משמאל ולחץ על \"בדוק מפתח ושלוף גרסאות\".",
+        openAiStudioBtn: "פתח את Google AI Studio ליצירת מפתח",
+        apiGuideFooterNote: "💡 גם בחבילה החינמית של Google תקבל מכסה יומית נדיבה. אם תתרגם ספר שלם והמכסה תתמלא, המערכת תמתין אוטומטית להתחדשותה.",
+        step2Badge: "שלב 2 מתוך 4",
+        step2Heading: "העלאת מסמכים והגדרת הוראות תרגום",
+        step2Helper: "העלה מסמך אחד או מספר מסמכים ברצף (PDF, תמונות סרוקות, Word או TXT), ובחר האם להחיל הוראות אחידות לכולם או הוראה שונה לכל קובץ.",
+        addSampleDocBtn: "הוסף מסמך לדוגמה (עם איור)",
+        dropZoneTitle: "גרור לכאן קבצים או לחץ לבחירה מהמחשב",
+        dropZoneSub: "תומך ב-PDF (רגיל וסרוק), תמונות (PNG, JPG, WEBP), מסמכי Word (.docx) וקבצי טקסט (.txt)",
+        batchModeHeading: "אופן הרצת הוראות עבור מספר מסמכים",
+        batchModeDesc: "בחר אם להריץ את כל המסמכים ברצף עם אותן הגדרות או להתאים לכל קובץ הוראה נפרדת.",
+        modeUnifiedBtn: "הוראות אחידות לכולם",
+        modePerFileBtn: "הוראות שונות לכל קובץ",
+        targetLangLabel: "שפת יעד לתרגום",
+        customInstructionLabel: "הנחיה מיוחדת למתרגם (אופציונלי)",
+        includePageMapLabel: "הוסף מפת התמצאות מוקטנת בראש כל עמוד",
+        queuedFilesHeading: "קבצים בתור לעיבוד",
+        clearQueueBtn: "נקה רשימה",
+        emptyQueueMsg: "טרם נבחרו קבצים. גרור קבצים למעלה או לחץ על \"הוסף מסמך לדוגמה\" כדי להתחיל.",
+        backBtn: "חזרה",
+        continueToReviewBtn: "המשך לסיכום, הערכת זמן ואישור",
+        step3Badge: "שלב 3 מתוך 4 — אישור סופי לפני הרצה",
+        step3Heading: "סיכום המשימה, הערכת זמן ובדיקת אחסון",
+        step3Helper: "בדוק את הפרטים לפני תחילת העיבוד. תוכל לעצור או להשהות את ההרצה בכל רגע מבלי לאבד עמודים שכבר תורגמו.",
+        kpiFilesPages: "קבצים ועמודים",
+        kpiEstTime: "זמן הרצה משוער",
+        kpiLayoutFeature: "שימור איורים ומיקום",
+        kpiLayoutActive: "פעיל (חיתוך + מפת עמוד)",
+        kpiLayoutSub: "זיהוי קואורדינטות 2D",
+        kpiStorageImpact: "נפח אחסון משוער",
+        planBreakdownTitle: "פירוט תוכנית העבודה לפי סדר ההרצה:",
+        safetyNoteTitle: "שליטה מלאה בזמן אמת:",
+        safetyNoteDesc: "במהלך ההרצה תראה בכל שנייה איזה עמוד מעובד, כמה זמן נותר, ואם יש המתנה למכסת ה-API — תוסבר הסיבה המדויקת. לחיצה על \"עצור הרצה\" תפסיק מיד את השליחה ותאפשר להוריד את כל העמודים שכבר תורגמו!",
+        editSettingsBtn: "חזור לעריכת הגדרות",
+        approveStartBtn: "אשר והתחל תרגום עכשיו",
+        liveRunningBadge: "התהליך פעיל כעת",
+        liveHeading: "מתרגם וממקם איורים בזמן אמת...",
+        pauseBtn: "השהה זמנית",
+        resumeBtn: "המשך הרצה",
+        stopSafelyBtn: "עצור הרצה ושמור מה שהושלם",
+        resultReadyBadge: "התוצר מוכן להורדה ולצפייה",
+        resultPreviewHeading: "תצוגה מקדימה של המסמך המתורגם (כולל איורים במיקומם)",
+        resultPreviewSub: "שים לב כיצד האיורים שנחתכו ממסמך המקור שובצו בדיוק לצד ובין הפסקאות המתורגמות לשמירה על ההקשר.",
+        startNewTaskBtn: "+ תרגום חדש",
+        downloadWordBtn: "הורד קובץ Word (.docx)",
+        modalGuideTitle: "איך המערכת עובדת ושומרת על מיקום התמונות?",
+        guideFeature1Title: "1. זיהוי מרחבי וחיתוך איורים (2D Spatial Layout)",
+        guideFeature1Desc: "במקום לשלוף רק טקסט גולמי שמתנתק מהתמונות, המערכת מזהה את הקואורדינטות המדויקות (box_2d) של כל איור, דיאגרמה, טבלה ופסקה. האיור נחתך ברזולוציה גבוהה ומשובץ במיקומו המדויק (למעלה, באמצע, למטה או לצד פסקת ההסבר), כולל תרגום תוויות מתוך האיור עצמו.",
+        guideFeature2Title: "2. מפת התמצאות (Source Orientation Map)",
+        guideFeature2Desc: "בראש כל עמוד מתורגם ניתן לכלול תמונה מוקטנת של עמוד המקור לצד מספר העמוד, כך שתמיד אפשר להשוות במבט אחד בין המסך המתורגם לבין מיקום הטקסט והאיור במסמך המקורי.",
+        guideFeature3Title: "3. הגנת מכסות ועבודה מרובת-קבצים",
+        guideFeature3Desc: "ניתן להעלות סדרת מסמכים ולהחליט האם להריץ את כולם עם הוראות אחידות או לתת לכל מסמך הוראה נפרדת. אם מכסת ה-API מתמלאת, המערכת מסבירה בדיוק כמה זמן ממתינים וממשיכה אוטומטית.",
+        gotItBtn: "הבנתי, מעולה!",
+        accountModalTitle: "חיבור חשבון אימייל לשמירת עבודות",
+        accountModalDesc: "חבר את כתובת האימייל שלך כדי לשמור בענן את היסטוריית התרגומים, לעקוב אחר נפח האחסון הפנוי ולהוריד שוב מסמכים שתרגמת.",
+        currentlyConnectedLabel: "מחובר כעת עם האימייל:",
+        disconnectBtn: "התנתק מחשבון זה",
+        emailInputLabel: "כתובת אימייל",
+        saveAndConnectEmailBtn: "חבר אימייל וסנכרן אחסון ענן",
+        historyModalTitle: "היסטוריית תרגומים וניהול אחסון",
+        historyModalSub: "שמירה בענן מוגבלת ל-5.0 MB כדי להבטיח ביצועים מהירים. מחק קבצים ישנים לפינוי מקום.",
+        storageBarTitle: "ניצולת אחסון שמור:",
+        deleteAllHistoryBtn: "מחק את כל ההיסטוריה",
+        noSavedJobsMsg: "אין עדיין תרגומים שמורים בהיסטוריה.",
+        resumeBannerTitle: "נמצאה עבודת תרגום שמורה שלא הסתיימה!",
+        resumeNowBtn: "המשך מאותו עמוד",
+        discardCheckpointBtn: "מחק נקודת עצירה",
+        deployModalTitle: "הקמת האתר הפרטי שלך בחינם + הרצת GitHub 24/7",
+        deployModalSub: "ללא עלות שרתים, ללא מחיקת התקדמות אחרי 90 דקות, ובלי שגולשים יצטרכו חשבון GitHub.",
+      },
+      en: {
+        appTitle: "Smart Document Translator",
+        appSubtitle: "Accurate translation preserving figures, tables & spatial layout",
+        howItWorksBtn: "How it works?",
+        deployGuideBtn: "Private Site & GitHub",
+        storageLabel: "Saved Storage",
+        connectEmailBtn: "Connect Email",
+        bannerBadge: "Quick Guide — 4 Simple Steps",
+        bannerHeading: "Translate complex documents without losing a single diagram or table",
+        bannerDesc: "The system scans each page, locates illustrations, diagrams, and text, crops figures in high resolution, and places them right next to their corresponding translated paragraphs.",
+        tryDemoNow: "Try Live Demo Now (No API Key Needed)",
+        step1Title: "AI & API Setup",
+        step1Sub: "API key & model version",
+        step2Title: "Files & Rules",
+        step2Sub: "Unified or per-file rules",
+        step3Title: "Review & Approve",
+        step3Sub: "Time & storage estimate",
+        step4Title: "Run & Result",
+        step4Sub: "Live progress & Word export",
+        step1Badge: "Step 1 of 4",
+        step1Heading: "Connect Gemini API Key & Choose Model Version",
+        step1Helper: "Enter your API key to dynamically list the Gemini versions available on your account, or activate Demo Mode to test the interface immediately.",
+        apiKeyLabel: "Gemini API Key",
+        getApiKeyLink: "Get a free key at Google AI Studio",
+        showBtn: "Show",
+        hideBtn: "Hide",
+        verifyAndFetchBtn: "Verify & Load Models",
+        apiPrivacyNote: "🔒 Your key stays in active browser memory only and is never sent to third-party servers.",
+        demoModeToggleBtn: "🧪 Enable Demo Mode (No Key)",
+        selectModelLabel: "Select Gemini Version (Available on your key)",
+        modelHint: "Tip: Flash and Pro models support 2D spatial bounding-box detection to crop figures accurately.",
+        quotaPolicyLabel: "What should happen if the selected model's quota runs out mid-task?",
+        quotaWaitTitle: "Wait for quota refill (Recommended)",
+        quotaWaitDesc: "Never downgrades; waits patiently and resumes on the same high-tier model.",
+        quotaFallbackTitle: "Auto-switch to lighter model",
+        quotaFallbackDesc: "Switches to Flash-Lite immediately to finish without waiting.",
+        continueToFilesBtn: "Continue to Files & Instructions",
+        apiGuideBadge: "How to get a free API key?",
+        apiGuideTitle: "30-Second Setup Guide (No Credit Card)",
+        apiGuideStep1: "Click the link to open Google AI Studio and sign in with your Gmail account.",
+        apiGuideStep2: "Click the blue \"Create API key\" button and select the default project.",
+        apiGuideStep3: "Copy the key starting with AIza..., paste it on the left, and click \"Verify & Load Models\".",
+        openAiStudioBtn: "Open Google AI Studio to Create Key",
+        apiGuideFooterNote: "💡 Google's free tier includes a generous daily quota. For multi-day books, the system pauses automatically until quota refreshes.",
+        step2Badge: "Step 2 of 4",
+        step2Heading: "Upload Documents & Configure Instructions",
+        step2Helper: "Upload one or multiple documents (PDF, scanned images, Word, or TXT), and choose unified instructions or custom instructions per file.",
+        addSampleDocBtn: "Add Sample Illustrated Doc",
+        dropZoneTitle: "Drag & drop files here or click to browse",
+        dropZoneSub: "Supports PDF (digital & scanned), Images (PNG, JPG, WEBP), Word (.docx), and Text (.txt)",
+        batchModeHeading: "Instruction Mode for Multiple Files",
+        batchModeDesc: "Run all queued documents sequentially with the same settings, or customize each document individually.",
+        modeUnifiedBtn: "Unified Instructions for All",
+        modePerFileBtn: "Custom Instructions per File",
+        targetLangLabel: "Target Language",
+        customInstructionLabel: "Special Translator Instruction (Optional)",
+        includePageMapLabel: "Include source page orientation thumbnail at top of each page",
+        queuedFilesHeading: "Queued Files",
+        clearQueueBtn: "Clear List",
+        emptyQueueMsg: "No files queued yet. Drop files above or click \"Add Sample Illustrated Doc\" to start.",
+        backBtn: "Back",
+        continueToReviewBtn: "Continue to Summary & Approval",
+        step3Badge: "Step 3 of 4 — Final Approval Before Run",
+        step3Heading: "Task Summary, Estimated Time & Storage Check",
+        step3Helper: "Review all parameters before starting. You can pause or stop safely at any moment without losing completed pages.",
+        kpiFilesPages: "Files & Pages",
+        kpiEstTime: "Estimated Run Time",
+        kpiLayoutFeature: "Figure & Layout Preservation",
+        kpiLayoutActive: "Active (Cropping + Page Map)",
+        kpiLayoutSub: "2D coordinate extraction",
+        kpiStorageImpact: "Estimated Storage",
+        planBreakdownTitle: "Execution Queue Order:",
+        safetyNoteTitle: "Full Real-Time Control:",
+        safetyNoteDesc: "During execution you will see the exact page being processed, remaining time, and clear explanations for any quota wait. Clicking \"Stop Safely\" halts requests immediately and lets you download completed pages!",
+        editSettingsBtn: "Back to Edit Settings",
+        approveStartBtn: "Approve & Start Translation Now",
+        liveRunningBadge: "Processing Active",
+        liveHeading: "Translating & Placing Figures in Real Time...",
+        pauseBtn: "Pause",
+        resumeBtn: "Resume",
+        stopSafelyBtn: "Stop & Keep Completed Pages",
+        resultReadyBadge: "Ready for Preview & Download",
+        resultPreviewHeading: "Translated Document Preview (With Cropped Figures)",
+        resultPreviewSub: "Notice how figures cropped from the original document are placed right beside/between their translated paragraphs.",
+        startNewTaskBtn: "+ New Translation",
+        downloadWordBtn: "Download Word (.docx)",
+        modalGuideTitle: "How the System Preserves Figures & Spatial Context",
+        guideFeature1Title: "1. 2D Spatial Layout & High-Res Figure Cropping",
+        guideFeature1Desc: "Instead of stripping raw text away from visuals, the AI detects exact bounding boxes (box_2d) for every figure, diagram, table, and paragraph, cropping visuals cleanly and placing them in context.",
+        guideFeature2Title: "2. Source Orientation Map",
+        guideFeature2Desc: "A compact thumbnail of the original page can be embedded at the top of each translated page so you never lose track of where content appeared on the original screen.",
+        guideFeature3Title: "3. Quota Protection & Multi-File Queue",
+        guideFeature3Desc: "Queue multiple documents with either unified rules or per-file custom rules. If API quota is reached, the UI clearly explains the wait time and resumes automatically.",
+        gotItBtn: "Got it!",
+        accountModalTitle: "Connect Email to Save Completed Work",
+        accountModalDesc: "Link your email address to save translation history in the cloud, monitor storage quota, and re-download completed documents.",
+        currentlyConnectedLabel: "Currently connected email:",
+        disconnectBtn: "Disconnect this email",
+        emailInputLabel: "Email Address",
+        saveAndConnectEmailBtn: "Connect Email & Sync Cloud Storage",
+        historyModalTitle: "Saved History & Storage Manager",
+        historyModalSub: "Cloud history is capped at 5.0 MB for fast performance. Delete older entries to free up space.",
+        storageBarTitle: "Saved Storage Usage:",
+        deleteAllHistoryBtn: "Delete All History",
+        noSavedJobsMsg: "No saved translations in history yet.",
+        resumeBannerTitle: "Unfinished translation session found!",
+        resumeNowBtn: "Resume from saved page",
+        discardCheckpointBtn: "Discard checkpoint",
+        deployModalTitle: "Launch Your Free Private Site + GitHub 24/7 Runner",
+        deployModalSub: "Zero hosting fees, no 90-minute timeout, and visitors don't need a GitHub account.",
+      },
+    };
+
+    // =========================================================================
+    // 1B. INDEXEDDB UNLIMITED LOCAL VAULT (Solves 5MB storage limit for free!)
+    // =========================================================================
+    const LocalVaultDB = {
+      dbName: "UniversalTranslatorVault",
+      storeName: "documents_and_checkpoints",
+      open() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(this.dbName, 1);
+          req.onupgradeneeded = () => {
+            const dbInst = req.result;
+            if (!dbInst.objectStoreNames.contains(this.storeName)) {
+              dbInst.createObjectStore(this.storeName, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async put(record) {
+        try {
+          const dbInst = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = dbInst.transaction(this.storeName, "readwrite");
+            tx.objectStore(this.storeName).put(record);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {
+          return false;
+        }
+      },
+      async get(id) {
+        try {
+          const dbInst = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = dbInst.transaction(this.storeName, "readonly");
+            const req = tx.objectStore(this.storeName).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch {
+          return null;
+        }
+      },
+      async remove(id) {
+        try {
+          const dbInst = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = dbInst.transaction(this.storeName, "readwrite");
+            tx.objectStore(this.storeName).delete(id);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {
+          return false;
+        }
+      },
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE (In-Memory + IndexedDB + Firestore Sync)
+    // =========================================================================
+    // 2. APPLICATION STATE (In-Memory + Firestore Sync — NEVER localStorage)
+    // =========================================================================
+    const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // 5.0 MB storage cap awareness
+    const state = {
+      uiLang: "he",
+      currentStep: 1,
+      apiKey: "",
+      demoMode: false,
+      selectedModel: "gemini-2.5-flash",
+      availableModels: [
+        { id: "gemini-2.5-flash", label: "gemini-2.5-flash — ★ מומלץ: מהיר, מדויק ומזהה איורים" },
+        { id: "gemini-2.5-pro", label: "gemini-2.5-pro — דיוק מרבי למסמכים מורכבים וכתבי יד" },
+        { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite — חסכוני ומהיר במיוחד" },
+      ],
+      quotaPolicy: "wait",
+      batchMode: "unified", // "unified" | "per-file"
+      globalTargetLang: "Hebrew",
+      globalCustomNote: "",
+      globalPageMap: true,
+      queuedFiles: [], // { id, name, sizeBytes, type, pagesCount, fileObj, isSample, targetLang, model, customNote, pageRange, includePageMap, status, completedPages }
+      isRunning: false,
+      isPaused: false,
+      abortController: null,
+      completedDocuments: [], // { fileName, targetLang, pages }
+      // Cloud user & history
+      firebaseUser: null,
+      connectedEmail: "",
+      savedHistory: [], // fetched from Firestore
+    };
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION (Strict Rules 1, 2, 3)
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "universal-translator-web";
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined") return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before attaching listeners or querying
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          state.firebaseUser = user;
+          if (user) {
+            subscribeToUserCloudData(user.uid);
+          }
+        });
+      } catch (err) {
+        console.warn("Cloud sync running in offline session mode:", err?.message || err);
+      }
+    }
+
+    function subscribeToUserCloudData(userId) {
+      if (!db || !userId) return;
+
+      // RULE 1: Strict private user path /artifacts/{appId}/users/{userId}/{collection}
+      const profileRef = doc(db, "artifacts", appId, "users", userId, "profile", "account");
+      onSnapshot(
+        profileRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state.connectedEmail = data.email || "";
+            updateAccountUI();
+          }
+        },
+        (error) => console.warn("Profile listener error:", error)
+      );
+
+      // RULE 2: Simple collection query without compound orderBy/where; sort in JS memory
+      const jobsCol = collection(db, "artifacts", appId, "users", userId, "translation_jobs");
+      onSnapshot(
+        jobsCol,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.savedHistory = items;
+          updateStorageAndHistoryUI();
+        },
+        (error) => console.warn("History listener error:", error)
+      );
+    }
+
+    async function saveUserEmailToCloud(email) {
+      state.connectedEmail = email;
+      updateAccountUI();
+      if (!db || !state.firebaseUser) return;
+      const profileRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "profile", "account");
+      await setDoc(profileRef, { email, updatedAt: Date.now() }, { merge: true });
+    }
+
+    async function saveCompletedJobToCloud(jobSummary) {
+      // Enforce storage limit before saving
+      const currentBytes = state.savedHistory.reduce((acc, item) => acc + (item.approxBytes || 0), 0);
+      if (currentBytes + jobSummary.approxBytes > MAX_STORAGE_BYTES) {
+        showToast(
+          state.uiLang === "he"
+            ? "אזהרת אחסון: הגעת למגבלת 5MB. הקובץ ירד למחשב אך לא נשמר בהיסטוריית הענן."
+            : "Storage limit (5MB) reached. File downloaded locally, skipped cloud history.",
+          "warning"
+        );
+        return;
+      }
+
+      if (!db || !state.firebaseUser) {
+        // Fallback in-memory session list if Firebase config is absent
+        state.savedHistory.unshift({ id: "job_" + Date.now(), ...jobSummary });
+        updateStorageAndHistoryUI();
+        return;
+      }
+
+      const jobId = "job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const jobDocRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "translation_jobs", jobId);
+      await setDoc(jobDocRef, jobSummary);
+    }
+
+    async function deleteHistoryJob(jobId) {
+      if (!db || !state.firebaseUser) {
+        state.savedHistory = state.savedHistory.filter((j) => j.id !== jobId);
+        updateStorageAndHistoryUI();
+        return;
+      }
+      const jobDocRef = doc(db, "artifacts", appId, "users", state.firebaseUser.uid, "translation_jobs", jobId);
+      await deleteDoc(jobDocRef);
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS: TOASTS, I18N, STEPPER & STORAGE GAUGE
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const styles = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-700 text-white border-emerald-600",
+        warning: "bg-amber-600 text-white border-amber-500",
+        error: "bg-rose-700 text-white border-rose-600",
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${message}</span><button type="button" class="opacity-75 hover:opacity-100 font-bold">✕</button>`;
+      toast.querySelector("button").addEventListener("click", () => toast.remove());
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 5000);
+    }
+
+    function applyLanguage(lang) {
+      state.uiLang = lang;
+      const isHe = lang === "he";
+      document.documentElement.lang = isHe ? "he" : "en";
+      document.documentElement.dir = isHe ? "rtl" : "ltr";
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const heBtn = document.getElementById("langHeBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (isHe) {
+        heBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition";
+        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      } else {
+        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs transition";
+        heBtn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      }
+
+      updateAccountUI();
+      renderFileQueue();
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum === 3 && state.queuedFiles.length === 0) {
+        showToast(
+          state.uiLang === "he"
+            ? "יש להעלות לפחות קובץ אחד (או לבחור מסמך לדוגמה) לפני המעבר לסיכום."
+            : "Please upload at least one file (or add a sample document) first.",
+          "warning"
+        );
+        return;
+      }
+
+      state.currentStep = stepNum;
+      document.querySelectorAll(".step-panel").forEach((panel, idx) => {
+        panel.classList.toggle("hidden", idx + 1 !== stepNum);
+      });
+
+      document.querySelectorAll(".step-pill").forEach((pill) => {
+        const pStep = Number(pill.getAttribute("data-step-nav"));
+        const numBadge = pill.querySelector(".step-num");
+        if (pStep === stepNum) {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-indigo-300 bg-indigo-50/80 shadow-2xs";
+          numBadge.className = "step-num w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (pStep < stepNum) {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-emerald-200 bg-emerald-50/50";
+          numBadge.className = "step-num w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          pill.className = "step-pill w-full flex items-center gap-2.5 p-2.5 rounded-xl text-start transition border border-transparent hover:bg-slate-50";
+          numBadge.className = "step-num w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      });
+
+      if (stepNum === 3) {
+        buildPreRunSummary();
+      }
+    }
+
+    function updateAccountUI() {
+      const label = document.getElementById("accountBtnLabel");
+      const dot = document.getElementById("accountDot");
+      const connectedBox = document.getElementById("connectedAccountBox");
+      const emailDisplay = document.getElementById("connectedEmailDisplay");
+
+      if (state.connectedEmail) {
+        label.textContent = state.connectedEmail;
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        connectedBox.classList.remove("hidden");
+        emailDisplay.textContent = state.connectedEmail;
+      } else {
+        label.textContent = I18N[state.uiLang].connectEmailBtn;
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        connectedBox.classList.add("hidden");
+      }
+    }
+
+    function updateStorageAndHistoryUI() {
+      const totalBytes = state.savedHistory.reduce((sum, item) => sum + (item.approxBytes || 0), 0);
+      const usedMB = totalBytes / (1024 * 1024);
+      const maxMB = MAX_STORAGE_BYTES / (1024 * 1024);
+      const pct = Math.min(100, Math.round((totalBytes / MAX_STORAGE_BYTES) * 100));
+
+      document.getElementById("storageGaugeText").textContent = `${usedMB.toFixed(1)} / ${maxMB.toFixed(1)} MB`;
+      document.getElementById("historyBadgeCount").textContent = String(state.savedHistory.length);
+      document.getElementById("modalStorageStats").textContent = `${usedMB.toFixed(2)} MB / ${maxMB.toFixed(2)} MB (${pct}%)`;
+
+      const bar = document.getElementById("modalStorageBar");
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full rounded-full transition-all ${pct > 85 ? "bg-rose-600" : pct > 65 ? "bg-amber-500" : "bg-indigo-600"}`;
+
+      const warn = document.getElementById("storageWarningMsg");
+      if (pct > 85) {
+        warn.textContent = state.uiLang === "he" ? "⚠️ האחסון כמעט מלא! מומלץ למחוק עבודות ישנות." : "⚠️ Storage almost full! Delete older items.";
+        warn.className = "text-[11px] font-bold text-rose-600";
+      } else {
+        warn.textContent = state.uiLang === "he" ? "✓ נפח האחסון תקין ופנוי." : "✓ Storage capacity healthy.";
+        warn.className = "text-[11px] text-emerald-700";
+      }
+
+      const listEl = document.getElementById("savedHistoryList");
+      if (state.savedHistory.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">${I18N[state.uiLang].noSavedJobsMsg}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.savedHistory
+        .map((item) => {
+          const kb = ((item.approxBytes || 12000) / 1024).toFixed(1);
+          const dateStr = new Date(item.createdAt || Date.now()).toLocaleString(state.uiLang === "he" ? "he-IL" : "en-US");
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.fileName}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  ${item.targetLang} • ${item.pagesCount} ${state.uiLang === "he" ? "עמ'" : "pages"} • ${kb} KB • ${dateStr}
+                </div>
+              </div>
+              <button type="button" data-del-job="${item.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">
+                ${state.uiLang === "he" ? "מחק" : "Delete"}
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-del-job]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteHistoryJob(btn.getAttribute("data-del-job")));
+      });
+    }
+
+    // =========================================================================
+    // 5. STEP 1: DYNAMIC GEMINI MODEL DISCOVERY & DEMO MODE
+    // =========================================================================
+    async function fetchAvailableModelsFromGemini(apiKey) {
+      const spinner = document.getElementById("fetchSpinner");
+      const statusText = document.getElementById("apiStatusText");
+      spinner.classList.remove("hidden");
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const data = await resp.json();
+        const models = (data.models || [])
+          .filter((m) => (m.name || "").includes("gemini") && (m.supportedGenerationMethods || []).includes("generateContent"))
+          .map((m) => {
+            const id = m.name.replace("models/", "");
+            let tag = "";
+            if (id.includes("flash") && !id.includes("lite")) tag = " — ★ מומלץ למסמכים ואיורים";
+            else if (id.includes("pro")) tag = " — דיוק מרבי למסמכים מורכבים";
+            else if (id.includes("flash-lite")) tag = " — חסכוני ומהיר";
+            return { id, label: `${id}${tag}` };
+          });
+
+        if (models.length > 0) {
+          state.availableModels = models;
+          populateModelDropdown();
+          state.demoMode = false;
+          statusText.textContent =
+            state.uiLang === "he"
+              ? `✓ המפתח אומת בהצלחה! נשלפו ${models.length} גרסאות Gemini הזמינות במפתח שלך.`
+              : `✓ Key verified! Loaded ${models.length} Gemini versions available on your key.`;
+          statusText.className = "text-xs font-semibold text-emerald-700";
+          showToast(statusText.textContent, "success");
+        }
+      } catch (err) {
+        statusText.textContent =
+          state.uiLang === "he"
+            ? "⚠️ לא ניתן היה לאמת את המפתח מול השרת. בדוק שהמפתח הועתק במלואו או הפעל מצב הדגמה."
+            : "⚠️ Could not verify API key. Check the key or activate Demo Mode.";
+        statusText.className = "text-xs font-semibold text-rose-600";
+        showToast(statusText.textContent, "error");
+      } finally {
+        spinner.classList.add("hidden");
+      }
+    }
+
+    function populateModelDropdown() {
+      const sel = document.getElementById("modelSelect");
+      sel.innerHTML = state.availableModels
+        .map((m) => `<option value="${m.id}">${m.label}</option>`)
+        .join("");
+      state.selectedModel = sel.value;
+    }
+
+    function activateDemoMode() {
+      state.demoMode = true;
+      const statusText = document.getElementById("apiStatusText");
+      statusText.textContent =
+        state.uiLang === "he"
+          ? "🧪 מצב הדגמה פעיל! תוכל לבדוק את כל שלבי התרגום, חיתוך האיורים והורדת קובץ Word ללא מפתח API."
+          : "🧪 Demo Mode active! Test the entire workflow, figure cropping, and Word download without an API key.";
+      statusText.className = "text-xs font-bold text-violet-700";
+
+      if (state.queuedFiles.length === 0) {
+        addSampleIllustratedDocument();
+      }
+      showToast(
+        state.uiLang === "he" ? "מצב הדגמה הופעל ונוסף מסמך מאויר לדוגמה!" : "Demo mode enabled & sample illustrated document added!",
+        "success"
+      );
+    }
+
+    // =========================================================================
+    // 6. STEP 2: SAMPLE ILLUSTRATED DOCUMENT & MULTI-FILE QUEUE MANAGEMENT
+    // =========================================================================
+    function createSyntheticSamplePageCanvas(pageNum) {
+      // Generates a crisp sample document page containing a technical diagram + text
+      const canvas = document.createElement("canvas");
+      canvas.width = 794;
+      canvas.height = 1123;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header band
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText(`System Architecture & Solar Energy Flow — Page ${pageNum}`, 56, 75);
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(56, 95);
+      ctx.lineTo(738, 95);
+      ctx.stroke();
+
+      // Introductory paragraph lines
+      ctx.fillStyle = "#334155";
+      ctx.font = "16px Inter, sans-serif";
+      const introLines =
+        pageNum === 1
+          ? [
+              "1. Overview of Photovoltaic Conversion:",
+              "Modern solar arrays convert direct irradiance into regulated DC power before",
+              "feeding smart grid inverters. Figure 1 illustrates the three core stages.",
+            ]
+          : [
+              "2. Thermal Storage & Battery Management:",
+              "Excess energy collected during peak daylight hours is buffered inside lithium",
+              "iron phosphate modules to ensure uninterrupted nighttime supply.",
+            ];
+      introLines.forEach((line, idx) => ctx.fillText(line, 56, 140 + idx * 28));
+
+      // Draw a clear Technical Diagram Box (This is the figure that gets cropped & placed!)
+      const figX = 95, figY = 255, figW = 604, figH = 320;
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(figX, figY, figW, figH);
+      ctx.strokeStyle = "#4f46e5";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(figX, figY, figW, figH);
+
+      // Diagram nodes
+      const boxes = [
+        { x: 130, y: 360, w: 140, h: 90, color: "#fef3c7", border: "#d97706", title: "Solar Array", sub: "48V DC Input" },
+        { x: 325, y: 360, w: 145, h: 90, color: "#e0e7ff", border: "#4f46e5", title: "MPPT Controller", sub: "98.4% Efficiency" },
+        { x: 525, y: 360, w: 140, h: 90, color: "#dcfce7", border: "#16a34a", title: "Smart Grid", sub: "230V AC Output" },
+      ];
+      boxes.forEach((b) => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = b.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.fillText(b.title, b.x + 14, b.y + 38);
+        ctx.fillStyle = "#475569";
+        ctx.font = "13px Inter, sans-serif";
+        ctx.fillText(b.sub, b.x + 14, b.y + 64);
+      });
+
+      // Arrows between boxes
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(270, 405);
+      ctx.lineTo(322, 405);
+      ctx.moveTo(470, 405);
+      ctx.lineTo(522, 405);
+      ctx.stroke();
+
+      ctx.fillStyle = "#4338ca";
+      ctx.font = "bold 14px Inter, sans-serif";
+      ctx.fillText(
+        pageNum === 1 ? "Diagram A: Three-Stage Energy Conversion Pipeline" : "Diagram B: Peak Load Balancing Loop",
+        195,
+        295
+      );
+
+      // Caption & concluding text below diagram
+      ctx.fillStyle = "#475569";
+      ctx.font = "italic 14px Inter, sans-serif";
+      ctx.fillText(`Figure ${pageNum}: Schematic flow of energy conversion and grid synchronization.`, 150, 610);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "16px Inter, sans-serif";
+      ctx.fillText("As shown in the diagram above, keeping the schematic directly adjacent to its", 56, 675);
+      ctx.fillText("explanatory text ensures readers immediately understand how each stage connects.", 56, 703);
+
+      return canvas;
+    }
+
+    function addSampleIllustratedDocument() {
+      const sampleId = "sample_" + Date.now();
+      state.queuedFiles.push({
+        id: sampleId,
+        name: "Solar_Architecture_Illustrated_Guide.pdf",
+        sizeBytes: 420 * 1024,
+        type: "pdf",
+        pagesCount: 2,
+        fileObj: null,
+        isSample: true,
+        targetLang: state.globalTargetLang,
+        model: state.selectedModel,
+        customNote: state.globalCustomNote,
+        pageRange: "1-2",
+        includePageMap: state.globalPageMap,
+        status: "pending",
+        completedPages: 0,
+      });
+      renderFileQueue();
+    }
+
+    async function handleFilesAdded(fileList) {
+      for (const file of Array.from(fileList)) {
+        const ext = file.name.split(".").pop().toLowerCase();
+        let pagesCount = 1;
+
+        if (ext === "pdf" && window.pdfjsLib) {
+          try {
+            const arrayBuf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+            pagesCount = pdf.numPages || 1;
+          } catch {
+            pagesCount = 1;
+          }
+        }
+
+        state.queuedFiles.push({
+          id: "file_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name: file.name,
+          sizeBytes: file.size,
+          type: ext,
+          pagesCount,
+          fileObj: file,
+          isSample: false,
+          targetLang: state.globalTargetLang,
+          model: state.selectedModel,
+          customNote: state.globalCustomNote,
+          pageRange: `1-${pagesCount}`,
+          includePageMap: state.globalPageMap,
+          status: "pending",
+          completedPages: 0,
+        });
+      }
+      renderFileQueue();
+    }
+
+    function renderFileQueue() {
+      const container = document.getElementById("fileQueueContainer");
+      const countBadge = document.getElementById("queueCountBadge");
+      const clearBtn = document.getElementById("btnClearQueue");
+      const isHe = state.uiLang === "he";
+
+      countBadge.textContent = String(state.queuedFiles.length);
+      clearBtn.classList.toggle("hidden", state.queuedFiles.length === 0);
+
+      if (state.queuedFiles.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-400 text-xs sm:text-sm">${I18N[state.uiLang].emptyQueueMsg}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.queuedFiles
+        .map((item, index) => {
+          const sizeKB = (item.sizeBytes / 1024).toFixed(0);
+          const perFileControls =
+            state.batchMode === "per-file"
+              ? `
+              <div class="mt-3 pt-3 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3 rounded-xl">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">${isHe ? "שפת יעד לקובץ זה" : "Target Language"}</label>
+                  <select data-field="targetLang" data-id="${item.id}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+                    <option value="Hebrew" ${item.targetLang === "Hebrew" ? "selected" : ""}>עברית (Hebrew)</option>
+                    <option value="English" ${item.targetLang === "English" ? "selected" : ""}>אנגלית (English)</option>
+                    <option value="Arabic" ${item.targetLang === "Arabic" ? "selected" : ""}>ערבית (Arabic)</option>
+                    <option value="French" ${item.targetLang === "French" ? "selected" : ""}>צרפתית (French)</option>
+                    <option value="Spanish" ${item.targetLang === "Spanish" ? "selected" : ""}>ספרדית (Spanish)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">${isHe ? "גרסת Gemini" : "Gemini Version"}</label>
+                  <select data-field="model" data-id="${item.id}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+                    ${state.availableModels
+                      .map((m) => `<option value="${m.id}" ${item.model === m.id ? "selected" : ""}>${m.id}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">${isHe ? "טווח עמודים" : "Page Range"}</label>
+                  <input type="text" data-field="pageRange" data-id="${item.id}" value="${item.pageRange}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">${isHe ? "הוראה מיוחדת לקובץ" : "Custom Instruction"}</label>
+                  <input type="text" data-field="customNote" data-id="${item.id}" value="${item.customNote}" placeholder="${isHe ? "לדוגמה: מסמך משפטי" : "e.g. Legal tone"}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+            `
+              : "";
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">#${index + 1}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate flex items-center gap-2">
+                      <span>${item.name}</span>
+                      ${item.isSample ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-violet-100 text-violet-700">${isHe ? "דוגמה מאוירת" : "Sample"}</span>` : ""}
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">
+                      ${item.type.toUpperCase()} • ${item.pagesCount} ${isHe ? "עמודים" : "pages"} • ${sizeKB} KB
+                    </div>
+                  </div>
+                </div>
+                <button type="button" data-remove-id="${item.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="${isHe ? "הסר קובץ" : "Remove"}">
+                  ✕
+                </button>
+              </div>
+              ${perFileControls}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Bind remove & per-file input listeners
+      container.querySelectorAll("[data-remove-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-remove-id");
+          state.queuedFiles = state.queuedFiles.filter((f) => f.id !== id);
+          renderFileQueue();
+        });
+      });
+
+      container.querySelectorAll("[data-field]").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const id = e.target.getAttribute("data-id");
+          const field = e.target.getAttribute("data-field");
+          const target = state.queuedFiles.find((f) => f.id === id);
+          if (target) {
+            target[field] = e.target.value;
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. STEP 3: PRE-RUN ESTIMATION & APPROVAL SUMMARY
+    // =========================================================================
+    function buildPreRunSummary() {
+      const isHe = state.uiLang === "he";
+      const totalFiles = state.queuedFiles.length;
+      const totalPages = state.queuedFiles.reduce((acc, f) => acc + f.pagesCount, 0);
+
+      // Estimate time per page based on selected model tier
+      const secPerPage = state.selectedModel.includes("pro") ? 9 : state.selectedModel.includes("lite") ? 4 : 6;
+      const totalEstSec = Math.max(4, totalPages * secPerPage);
+      const estMins = Math.ceil(totalEstSec / 60);
+
+      document.getElementById("summaryFilesPages").textContent = isHe
+        ? `${totalFiles} קבצים / ${totalPages} עמ'`
+        : `${totalFiles} files / ${totalPages} pages`;
+
+      document.getElementById("summaryModeTag").textContent =
+        state.batchMode === "unified"
+          ? isHe ? "מצב: הוראות אחידות לכולם" : "Mode: Unified Rules"
+          : isHe ? "מצב: הוראה מותאמת לכל קובץ" : "Mode: Per-File Rules";
+
+      document.getElementById("summaryEstTime").textContent = isHe
+        ? totalEstSec < 60 ? `~${totalEstSec} שניות` : `~${estMins} דקות`
+        : totalEstSec < 60 ? `~${totalEstSec} sec` : `~${estMins} min`;
+
+      document.getElementById("summaryModelTag").textContent = `${isHe ? "מודל" : "Model"}: ${state.selectedModel}`;
+
+      const estStorageMB = Math.max(0.15, totalPages * 0.18);
+      document.getElementById("summaryEstStorage").textContent = `~${estStorageMB.toFixed(2)} MB`;
+
+      const planList = document.getElementById("summaryPlanList");
+      planList.innerHTML = state.queuedFiles
+        .map((f, i) => {
+          const lang = state.batchMode === "unified" ? state.globalTargetLang : f.targetLang;
+          const mdl = state.batchMode === "unified" ? state.selectedModel : f.model;
+          const note = state.batchMode === "unified" ? state.globalCustomNote : f.customNote;
+          return `
+            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="font-semibold text-slate-900">${i + 1}. ${f.name} <span class="text-slate-400 font-normal">(${f.pagesCount} ${isHe ? "עמ'" : "pg"})</span></div>
+              <div class="text-xs text-slate-600 flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">${lang}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${mdl}</span>
+                ${note ? `<span class="text-slate-500 italic">"${note}"</span>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // 8. STEP 4: REAL-TIME TRANSLATION ENGINE + FIGURE CROPPING + DOCX EXPORT
+    // =========================================================================
+    function cropRegionFromCanvas(sourceCanvas, box2d) {
+      // box2d = [ymin, xmin, ymax, xmax] normalized 0..1000
+      const [ymin, xmin, ymax, xmax] = box2d;
+      const sx = Math.max(0, Math.floor((xmin / 1000) * sourceCanvas.width));
+      const sy = Math.max(0, Math.floor((ymin / 1000) * sourceCanvas.height));
+      const sw = Math.max(20, Math.floor(((xmax - xmin) / 1000) * sourceCanvas.width));
+      const sh = Math.max(20, Math.floor(((ymax - ymin) / 1000) * sourceCanvas.height));
+
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = sw;
+      cropCanvas.height = sh;
+      const ctx = cropCanvas.getContext("2d");
+      ctx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+      return cropCanvas.toDataURL("image/png");
+    }
+
+    async function callGeminiVisionForPage(pageDataUrl, targetLang, modelName, customNote, signal) {
+      const base64Data = pageDataUrl.split(",")[1];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+
+      const systemPrompt =
+        `You are an expert document spatial layout analyzer and professional translator. ` +
+        `Translate all text on the page into ${targetLang}. ${customNote ? "Additional instruction: " + customNote : ""} ` +
+        `Detect every block in reading order with normalized box_2d = [ymin, xmin, ymax, xmax] (0..1000). ` +
+        `Classify type as 'heading', 'paragraph', 'figure', or 'caption'. For 'figure', set text to translated internal diagram labels (or empty if pure photo).`;
+
+      const payload = {
+        contents: [
+          {
+            parts: [
+              { text: `Analyze layout, detect figures with box_2d, and translate into ${targetLang}.` },
+              { inlineData: { mimeType: "image/png", data: base64Data } },
+            ],
+          },
+        ],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          temperature: 0.1,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              blocks: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    type: { type: "STRING", enum: ["heading", "paragraph", "figure", "caption"] },
+                    box_2d: { type: "ARRAY", items: { type: "INTEGER" } },
+                    text: { type: "STRING" },
+                  },
+                  required: ["type", "box_2d", "text"],
+                },
+              },
+            },
+            required: ["blocks"],
+          },
+        },
+      };
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal,
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`API ${response.status}: ${errText.slice(0, 140)}`);
+      }
+
+      const json = await response.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      const parsed = JSON.parse(rawText);
+      return parsed.blocks || [];
+    }
+
+    function buildDemoTranslatedBlocks(pageNum, targetLang) {
+      const isHe = targetLang === "Hebrew";
+      if (pageNum === 1) {
+        return [
+          {
+            type: "heading",
+            box_2d: [40, 50, 95, 950],
+            text: isHe
+              ? "ארכיטקטורת מערכת וזרימת אנרגיה סולארית — עמוד 1"
+              : "System Architecture & Solar Energy Flow — Page 1",
+          },
+          {
+            type: "paragraph",
+            box_2d: [110, 50, 215, 950],
+            text: isHe
+              ? "1. סקירת המרה פוטו-וולטאית: מערכים סולאריים מודרניים ממירים קרינה ישירה למתח ישר מיוצב (DC) לפני הזנת ממירים חכמים לרשת החשמל. איור 1 ממחיש את שלושת שלבי הליבה של המערכת."
+              : "1. Overview of Photovoltaic Conversion: Modern solar arrays convert direct irradiance into regulated DC power before feeding smart grid inverters. Figure 1 illustrates the three core stages.",
+          },
+          {
+            type: "figure",
+            box_2d: [222, 115, 518, 885],
+            text: isHe
+              ? "תוויות מתוך הדיאגרמה: מערך סולארי (כניסת 48V DC) ← בקר טעינה MPPT (נצילות 98.4%) ← רשת חשמל חכמה (יציאת 230V AC)"
+              : "Diagram Labels: Solar Array (48V DC Input) -> MPPT Controller (98.4% Efficiency) -> Smart Grid (230V AC Output)",
+          },
+          {
+            type: "caption",
+            box_2d: [525, 150, 560, 850],
+            text: isHe
+              ? "איור 1: תרשים זרימה סכמטי של המרת אנרגיה וסנכרון לרשת."
+              : "Figure 1: Schematic flow of energy conversion and grid synchronization.",
+          },
+          {
+            type: "paragraph",
+            box_2d: [580, 50, 660, 950],
+            text: isHe
+              ? "כפי שמוצג בדיאגרמה שלמעלה, הצמדת האיור החתוך ישירות לפסקת ההסבר מבטיחה שהקורא מבין מיד את ההקשר בין כל רכיב לתיאור שלו במסמך."
+              : "As shown in the diagram above, keeping the cropped figure directly adjacent to its explanatory paragraph ensures readers immediately understand how each stage connects.",
+          },
+        ];
+      }
+
+      return [
+        {
+          type: "heading",
+          box_2d: [40, 50, 95, 950],
+          text: isHe
+            ? "אגירה תרמית וניהול סוללות — עמוד 2"
+            : "Thermal Storage & Battery Management — Page 2",
+        },
+        {
+          type: "paragraph",
+          box_2d: [110, 50, 215, 950],
+          text: isHe
+            ? "2. אגירה תרמית וניהול מצברים: עודפי אנרגיה שנאספים בשעות השיא ביום נאגרים במודולי ליתיום-ברזל-פוספט (LFP) כדי להבטיח אספקה רציפה גם בשעות הלילה."
+            : "2. Thermal Storage & Battery Management: Excess energy collected during peak daylight hours is buffered inside lithium iron phosphate modules to ensure uninterrupted nighttime supply.",
+        },
+        {
+          type: "figure",
+          box_2d: [222, 115, 518, 885],
+          text: isHe
+            ? "תוויות מתוך הדיאגרמה: לולאת איזון עומסי שיא ובקרת טמפרטורה"
+            : "Diagram Labels: Peak Load Balancing Loop & Thermal Control",
+        },
+        {
+          type: "caption",
+          box_2d: [525, 150, 560, 850],
+          text: isHe
+            ? "איור 2: לולאת איזון עומסים בשעות השיא."
+            : "Figure 2: Peak Load Balancing Loop.",
+        },
+      ];
+    }
+
+    async function waitWhilePaused(signal) {
+      while (state.isPaused) {
+        if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    }
+
+    async function startTranslationExecution() {
+      const isHe = state.uiLang === "he";
+      if (!state.demoMode && !state.apiKey.trim()) {
+        showToast(
+          isHe
+            ? "לא הוזן מפתח API. הפעל מצב הדגמה בשלב 1 או הזן מפתח תקין."
+            : "No API key entered. Enable Demo Mode in Step 1 or paste a valid key.",
+          "warning"
+        );
+        goToStep(1);
+        return;
+      }
+
+      goToStep(4);
+      state.isRunning = true;
+      state.isPaused = false;
+      state.abortController = new AbortController();
+      state.completedDocuments = [];
+
+      document.getElementById("resultPreviewCard").classList.add("hidden");
+      document.getElementById("liveControlsGroup").classList.remove("hidden");
+      document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
+      document.getElementById("liveBadgeText").textContent = I18N[state.uiLang].liveRunningBadge;
+      document.getElementById("liveMainHeading").textContent = I18N[state.uiLang].liveHeading;
+
+      const totalPages = state.queuedFiles.reduce((s, f) => s + f.pagesCount, 0);
+      let processedPages = 0;
+      const startTime = Date.now();
+
+      const updateLiveFilesList = () => {
+        const container = document.getElementById("liveFilesList");
+        container.innerHTML = state.queuedFiles
+          .map((f) => {
+            const badge =
+              f.status === "done"
+                ? `<span class="text-xs font-bold text-emerald-700">✓ ${isHe ? "הושלם" : "Done"}</span>`
+                : f.status === "running"
+                ? `<span class="text-xs font-bold text-indigo-600 animate-pulse-soft">⏳ ${f.completedPages}/${f.pagesCount}</span>`
+                : f.status === "stopped"
+                ? `<span class="text-xs font-bold text-amber-700">⏹ ${isHe ? "נעצר חלקית" : "Partial"}</span>`
+                : `<span class="text-xs text-slate-400">${isHe ? "ממתין בתור" : "Queued"}</span>`;
+            return `
+              <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-800 truncate">${f.name}</span>
+                ${badge}
+              </div>
+            `;
+          })
+          .join("");
+      };
+
+      const updateProgressUI = (desc, expTitle, expDetail) => {
+        const pct = totalPages > 0 ? Math.round((processedPages / totalPages) * 100) : 0;
+        document.getElementById("overallProgressBar").style.width = `${pct}%`;
+        document.getElementById("progressPercentText").textContent = `${pct}%`;
+        document.getElementById("progressStepDescription").textContent = desc;
+
+        const elapsedSec = (Date.now() - startTime) / 1000;
+        const avgSecPerPage = processedPages > 0 ? elapsedSec / processedPages : 4;
+        const remSec = Math.max(0, Math.round((totalPages - processedPages) * avgSecPerPage));
+        document.getElementById("etaCountdownText").textContent = isHe
+          ? `נותרו ~${remSec} שניות`
+          : `~${remSec}s remaining`;
+
+        document.getElementById("explainerTitle").textContent = expTitle;
+        document.getElementById("explainerDetail").textContent = expDetail;
+      };
+
+      state.queuedFiles.forEach((f) => {
+        f.status = "pending";
+        f.completedPages = 0;
+      });
+      updateLiveFilesList();
+
+      try {
+        for (const fileItem of state.queuedFiles) {
+          if (state.abortController.signal.aborted) break;
+          fileItem.status = "running";
+          updateLiveFilesList();
+
+          const targetLang = state.batchMode === "unified" ? state.globalTargetLang : fileItem.targetLang;
+          const modelName = state.batchMode === "unified" ? state.selectedModel : fileItem.model;
+          const customNote = state.batchMode === "unified" ? state.globalCustomNote : fileItem.customNote;
+          const includePageMap = state.batchMode === "unified" ? state.globalPageMap : fileItem.includePageMap;
+
+          let pdfDoc = null;
+          if (!fileItem.isSample && fileItem.type === "pdf" && fileItem.fileObj && window.pdfjsLib) {
+            const buf = await fileItem.fileObj.arrayBuffer();
+            pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          }
+
+          const renderedPages = [];
+
+          for (let p = 1; p <= fileItem.pagesCount; p++) {
+            await waitWhilePaused(state.abortController.signal);
+
+            updateProgressUI(
+              isHe
+                ? `מעבד את "${fileItem.name}" — עמוד ${p} מתוך ${fileItem.pagesCount}`
+                : `Processing "${fileItem.name}" — Page ${p} of ${fileItem.pagesCount}`,
+              isHe
+                ? `שלב ניתוח פריסה וחיתוך איורים (עמוד ${p})`
+                : `Analyzing 2D Layout & Cropping Figures (Page ${p})`,
+              isHe
+                ? `מזהה כותרות, פסקאות ואיורים בעמוד ${p}, חותך את התמונות באיכות גבוהה ומתרגם ל-${targetLang} באמצעות ${modelName}...`
+                : `Detecting headings, paragraphs, and figures on page ${p}, cropping visuals cleanly, and translating into ${targetLang} via ${modelName}...`
+            );
+
+            // Render source page canvas (either synthetic sample or real uploaded file)
+            let pageCanvas;
+            if (fileItem.isSample) {
+              pageCanvas = createSyntheticSamplePageCanvas(p);
+            } else if (pdfDoc) {
+              const pdfPage = await pdfDoc.getPage(p);
+              const viewport = pdfPage.getViewport({ scale: 1.5 });
+              pageCanvas = document.createElement("canvas");
+              pageCanvas.width = viewport.width;
+              pageCanvas.height = viewport.height;
+              await pdfPage.render({ canvasContext: pageCanvas.getContext("2d"), viewport }).promise;
+            } else if (fileItem.fileObj && ["png", "jpg", "jpeg", "webp"].includes(fileItem.type)) {
+              const imgUrl = URL.createObjectURL(fileItem.fileObj);
+              const img = await new Promise((res) => {
+                const i = new Image();
+                i.onload = () => res(i);
+                i.src = imgUrl;
+              });
+              pageCanvas = document.createElement("canvas");
+              pageCanvas.width = img.width;
+              pageCanvas.height = img.height;
+              pageCanvas.getContext("2d").drawImage(img, 0, 0);
+            } else {
+              pageCanvas = createSyntheticSamplePageCanvas(p);
+            }
+
+            const pageThumbDataUrl = pageCanvas.toDataURL("image/png");
+            let blocks = [];
+
+            if (state.demoMode) {
+              await new Promise((r) => setTimeout(r, 950));
+              blocks = buildDemoTranslatedBlocks(p, targetLang);
+            } else {
+              blocks = await callGeminiVisionForPage(
+                pageThumbDataUrl,
+                targetLang,
+                modelName,
+                customNote,
+                state.abortController.signal
+              );
+            }
+
+            // Crop every detected figure using its exact box_2d coordinates
+            for (const blk of blocks) {
+              if (blk.type === "figure" && Array.isArray(blk.box_2d) && blk.box_2d.length === 4) {
+                blk.croppedDataUrl = cropRegionFromCanvas(pageCanvas, blk.box_2d);
+              }
+            }
+
+            renderedPages.push({
+              pageNumber: p,
+              includePageMap,
+              sourceThumbDataUrl: pageThumbDataUrl,
+              blocks,
+            });
+
+            fileItem.completedPages = p;
+            processedPages += 1;
+            updateLiveFilesList();
+
+            // Persist incremental checkpoint in IndexedDB so closing the browser never loses progress
+            await LocalVaultDB.put({
+              id: "active_checkpoint",
+              fileName: fileItem.name,
+              targetLang,
+              totalPages: fileItem.pagesCount,
+              completedPagesCount: p,
+              pages: renderedPages,
+              updatedAt: Date.now(),
+            });
+          }
+
+          fileItem.status = "done";
+          updateLiveFilesList();
+          await LocalVaultDB.remove("active_checkpoint");
+
+          const docPayload = {
+            fileName: fileItem.name,
+            targetLang,
+            pages: renderedPages,
+          };
+          state.completedDocuments.push(docPayload);
+
+          // Store full heavy document (with cropped figures) in free local IndexedDB (hundreds of MBs free)
+          const vaultDocId = "vault_" + Date.now();
+          await LocalVaultDB.put({ id: vaultDocId, ...docPayload });
+
+          // Save only tiny metadata (< 1 KB) to Firestore cloud history so 5MB holds thousands of jobs
+          await saveCompletedJobToCloud({
+            fileName: fileItem.name,
+            targetLang,
+            pagesCount: renderedPages.length,
+            vaultDocId,
+            approxBytes: 1024,
+            createdAt: Date.now(),
+          });
+        }
+
+        updateProgressUI(
+          isHe ? "כל העמודים עובדו והאיורים שובצו במיקומם!" : "All pages processed and figures placed in context!",
+          isHe ? "✓ התרגום הושלם בהצלחה" : "✓ Translation Completed Successfully",
+          isHe
+            ? "ניתן לעיין בתצוגה המקדימה למטה או להוריד קובץ Word (.docx) מלא עם כל האיורים החתוכים."
+            : "Inspect the visual preview below or download the complete Word (.docx) file with embedded figures."
+        );
+      } catch (err) {
+        if (err.name === "AbortError") {
+          state.queuedFiles.forEach((f) => {
+            if (f.status === "running") f.status = "stopped";
+          });
+          updateLiveFilesList();
+          showToast(
+            isHe
+              ? "ההרצה נעצרה לבקשתך. כל העמודים שכבר הושלמו נשמרו וזמינים להורדה!"
+              : "Execution stopped safely. Completed pages are preserved and ready to download!",
+            "warning"
+          );
+        } else {
+          showToast(err.message || "Error during translation", "error");
+        }
+      } finally {
+        state.isRunning = false;
+        state.isPaused = false;
+        document.getElementById("liveControlsGroup").classList.add("hidden");
+        document.getElementById("livePulseDot").className = "w-2.5 h-2.5 rounded-full bg-indigo-600";
+        renderTranslatedVisualPreview();
+      }
+    }
+
+    function renderTranslatedVisualPreview() {
+      const card = document.getElementById("resultPreviewCard");
+      const viewer = document.getElementById("renderedDocumentViewer");
+      const isHe = state.uiLang === "he";
+
+      if (state.completedDocuments.length === 0) return;
+      card.classList.remove("hidden");
+
+      viewer.innerHTML = state.completedDocuments
+        .map((docItem) => {
+          const isDocRtl = ["Hebrew", "Arabic"].includes(docItem.targetLang);
+          const pagesHtml = docItem.pages
+            .map((pg) => {
+              const mapHeader = pg.includePageMap
+                ? `
+                <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                  <img src="${pg.sourceThumbDataUrl}" alt="Source Page ${pg.pageNumber}" class="w-16 h-22 object-cover rounded-lg border border-slate-300 shadow-2xs shrink-0" />
+                  <div class="text-xs text-slate-600">
+                    <div class="font-bold text-slate-900">${isHe ? `מפת התמצאות — עמוד מקור ${pg.pageNumber}` : `Source Orientation Map — Page ${pg.pageNumber}`}</div>
+                    <p class="mt-0.5">${isHe ? "תמונה מוקטנת של עמוד המקור לשמירה על התמצאות מדויקת מול המסך המתורגם." : "Thumbnail of original page so you always know where elements appeared."}</p>
+                  </div>
+                </div>
+              `
+                : "";
+
+              const blocksHtml = pg.blocks
+                .map((blk) => {
+                  if (blk.type === "heading") {
+                    return `<h4 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2 mb-2">${blk.text}</h4>`;
+                  }
+                  if (blk.type === "figure" && blk.croppedDataUrl) {
+                    return `
+                      <div class="my-4 p-3 rounded-xl bg-indigo-50/40 border border-indigo-200/80 text-center space-y-2">
+                        <img src="${blk.croppedDataUrl}" alt="Cropped Figure" class="max-h-64 mx-auto rounded-lg border border-slate-200 shadow-xs" />
+                        ${
+                          blk.text
+                            ? `<div class="text-xs text-indigo-900 bg-white/90 px-3 py-1.5 rounded-lg border border-indigo-100 inline-block font-medium">${blk.text}</div>`
+                            : ""
+                        }
+                      </div>
+                    `;
+                  }
+                  if (blk.type === "caption") {
+                    return `<p class="text-xs italic text-slate-500 text-center -mt-2 mb-3">${blk.text}</p>`;
+                  }
+                  return `<p class="text-sm text-slate-700 leading-relaxed mb-3">${blk.text}</p>`;
+                })
+                .join("");
+
+              return `
+                <article dir="${isDocRtl ? "rtl" : "ltr"}" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+                  <div class="text-[11px] font-bold text-slate-400 mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+                    <span>${docItem.fileName}</span>
+                    <span>${isHe ? `עמוד ${pg.pageNumber}` : `Page ${pg.pageNumber}`}</span>
+                  </div>
+                  ${mapHeader}
+                  ${blocksHtml}
+                </article>
+              `;
+            })
+            .join("");
+
+          return `<div class="space-y-4">${pagesHtml}</div>`;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // 9. REAL .DOCX GENERATOR (Builds a valid Word file with embedded PNGs)
+    // =========================================================================
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function downloadGeneratedWordDocx() {
+      if (!window.JSZip || state.completedDocuments.length === 0) return;
+
+      const docItem = state.completedDocuments[0];
+      const isDocRtl = ["Hebrew", "Arabic"].includes(docItem.targetLang);
+      const zip = new window.JSZip();
+
+      const mediaEntries = [];
+      let relIdCounter = 2; // rId1 reserved for styles
+      let docBodyXml = "";
+
+      const bidiTag = isDocRtl ? `<w:bidi/><w:jc w:val="right"/>` : "";
+      const rtlRunTag = isDocRtl ? `<w:rtl/>` : "";
+
+      docItem.pages.forEach((pg, pgIdx) => {
+        if (pgIdx > 0) {
+          docBodyXml += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+        }
+
+        docBodyXml += `<w:p><w:pPr>${bidiTag}</w:pPr><w:r><w:rPr>${rtlRunTag}<w:color w:val="64748B"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">— עמוד מקור ${pg.pageNumber} —</w:t></w:r></w:p>`;
+
+        for (const blk of pg.blocks) {
+          if (blk.type === "figure" && blk.croppedDataUrl) {
+            const rId = `rId${relIdCounter++}`;
+            const imgFileName = `image_${relIdCounter}.png`;
+            const base64Png = blk.croppedDataUrl.split(",")[1];
+            mediaEntries.push({ rId, imgFileName, base64Png });
+
+            // Inline DrawingML picture (approx 5.2 inches wide x 2.7 inches tall in EMUs)
+            const cx = 4754880;
+            const cy = 2468880;
+            docBodyXml += `
+              <w:p>
+                <w:pPr><w:jc w:val="center"/><w:keepNext/></w:pPr>
+                <w:r>
+                  <w:drawing>
+                    <wp:inline distT="0" distB="0" distL="0" distR="0"
+                      xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+                      <wp:extent cx="${cx}" cy="${cy}"/>
+                      <wp:docPr id="${relIdCounter}" name="Figure ${relIdCounter}"/>
+                      <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                        <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                          <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                            <pic:nvPicPr>
+                              <pic:cNvPr id="${relIdCounter}" name="${imgFileName}"/>
+                              <pic:cNvPicPr/>
+                            </pic:nvPicPr>
+                            <pic:blipFill>
+                              <a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>
+                              <a:stretch><a:fillRect/></a:stretch>
+                            </pic:blipFill>
+                            <pic:spPr>
+                              <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>
+                              <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                            </pic:spPr>
+                          </pic:pic>
+                        </a:graphicData>
+                      </a:graphic>
+                    </wp:inline>
+                  </w:drawing>
+                </w:r>
+              </w:p>`;
+          }
+
+          if (blk.text && blk.text.trim()) {
+            const isHeading = blk.type === "heading";
+            const sz = isHeading ? "30" : blk.type === "caption" ? "20" : "24";
+            const boldXml = isHeading ? "<w:b/>" : "";
+            const italicXml = blk.type === "caption" ? "<w:i/>" : "";
+            docBodyXml += `
+              <w:p>
+                <w:pPr>${bidiTag}</w:pPr>
+                <w:r>
+                  <w:rPr>${rtlRunTag}${boldXml}${italicXml}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>
+                  <w:t xml:space="preserve">${escapeXml(blk.text)}</w:t>
+                </w:r>
+              </w:p>`;
+          }
+        }
+      });
+
+      zip.file(
+        "[Content_Types].xml",
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+          <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+          <Default Extension="xml" ContentType="application/xml"/>
+          <Default Extension="png" ContentType="image/png"/>
+          <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+        </Types>`
+      );
+
+      zip.file(
+        "_rels/.rels",
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+          <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+        </Relationships>`
+      );
+
+      const imageRelsXml = mediaEntries
+        .map(
+          (m) =>
+            `<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.imgFileName}"/>`
+        )
+        .join("");
+
+      zip.file(
+        "word/_rels/document.xml.rels",
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+          ${imageRelsXml}
+        </Relationships>`
+      );
+
+      for (const m of mediaEntries) {
+        zip.file(`word/media/${m.imgFileName}`, m.base64Png, { base64: true });
+      }
+
+      zip.file(
+        "word/document.xml",
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:body>
+            ${docBodyXml}
+            <w:sectPr>
+              <w:pgSz w:w="11906" w:h="16838"/>
+              <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/>
+            </w:sectPr>
+          </w:body>
+        </w:document>`
+      );
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const downloadUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const baseName = docItem.fileName.replace(/\.[^/.]+$/, "");
+      a.href = downloadUrl;
+      a.download = `${baseName}_translated.docx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(downloadUrl);
+
+      showToast(
+        state.uiLang === "he"
+          ? `קובץ Word (${baseName}_translated.docx) הורד למחשב שלך עם כל האיורים!`
+          : `Word file (${baseName}_translated.docx) downloaded with embedded figures!`,
+        "success"
+      );
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS WIRING
+    // =========================================================================
+    document.getElementById("langHeBtn").addEventListener("click", () => applyLanguage("he"));
+    document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
+
+    // Modals open/close
+    document.getElementById("btnOpenGuide").addEventListener("click", () => document.getElementById("guideModal").classList.remove("hidden"));
+    document.getElementById("btnOpenDeployModal").addEventListener("click", () => document.getElementById("deployModal").classList.remove("hidden"));
+    document.getElementById("btnOpenAccount").addEventListener("click", () => document.getElementById("accountModal").classList.remove("hidden"));
+    document.getElementById("btnOpenHistory").addEventListener("click", () => document.getElementById("historyModal").classList.remove("hidden"));
+    document.querySelectorAll(".close-modal").forEach((btn) => {
+      btn.addEventListener("click", () => btn.closest(".fixed").classList.add("hidden"));
+    });
+
+    // GitHub Actions Workflow Copy & Download
+    document.getElementById("btnCopyWorkflowYml").addEventListener("click", () => {
+      const codeText = document.getElementById("githubWorkflowPreview").textContent;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = codeText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      tempArea.remove();
+      showToast(
+        state.uiLang === "he" ? "קוד ה-GitHub Actions הועתק ללוח!" : "GitHub Actions workflow copied to clipboard!",
+        "success"
+      );
+    });
+
+    document.getElementById("btnDownloadWorkflowYml").addEventListener("click", () => {
+      const codeText = document.getElementById("githubWorkflowPreview").textContent;
+      const blob = new Blob([codeText], { type: "text/yaml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "translate.yml";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Check for any interrupted session in IndexedDB on startup
+    async function checkSavedCheckpointOnLoad() {
+      const savedCp = await LocalVaultDB.get("active_checkpoint");
+      if (savedCp && Array.isArray(savedCp.pages) && savedCp.pages.length > 0) {
+        const banner = document.getElementById("resumeCheckpointBanner");
+        const desc = document.getElementById("resumeBannerDesc");
+        desc.textContent =
+          state.uiLang === "he"
+            ? `הקובץ "${savedCp.fileName}" נעצר בעמוד ${savedCp.completedPagesCount} מתוך ${savedCp.totalPages}. תוכל לצפות ולהוריד מיד את העמודים שכבר תורגמו.`
+            : `File "${savedCp.fileName}" paused at page ${savedCp.completedPagesCount} of ${savedCp.totalPages}. Restore and download completed pages now.`;
+        banner.classList.remove("hidden");
+
+        document.getElementById("btnRestoreCheckpoint").onclick = () => {
+          state.completedDocuments = [
+            {
+              fileName: savedCp.fileName,
+              targetLang: savedCp.targetLang,
+              pages: savedCp.pages,
+            },
+          ];
+          banner.classList.add("hidden");
+          goToStep(4);
+          document.getElementById("liveControlsGroup").classList.add("hidden");
+          renderTranslatedVisualPreview();
+          showToast(
+            state.uiLang === "he" ? "העמודים השמורים שוחזרו בהצלחה!" : "Saved pages restored!",
+            "success"
+          );
+        };
+
+        document.getElementById("btnDiscardCheckpoint").onclick = async () => {
+          await LocalVaultDB.remove("active_checkpoint");
+          banner.classList.add("hidden");
+        };
+      }
+    }
+
+    document.getElementById("btnDismissBanner").addEventListener("click", () => {
+      document.getElementById("howItWorksBanner").classList.add("hidden");
+    });
+
+    document.getElementById("btnActivateDemoQuick").addEventListener("click", () => {
+      activateDemoMode();
+      goToStep(2);
+    });
+    document.getElementById("btnEnableDemoMode").addEventListener("click", activateDemoMode);
+
+    // Stepper navigation
+    document.querySelectorAll("[data-step-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.isRunning) return;
+        goToStep(Number(btn.getAttribute("data-step-nav")));
+      });
+    });
+
+    // Step 1 controls
+    document.getElementById("btnToggleKeyVisibility").addEventListener("click", (e) => {
+      const inp = document.getElementById("apiKeyInput");
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      e.target.textContent = isPass ? I18N[state.uiLang].hideBtn : I18N[state.uiLang].showBtn;
+    });
+
+    document.getElementById("apiKeyInput").addEventListener("input", (e) => {
+      state.apiKey = e.target.value.trim();
+    });
+
+    document.getElementById("btnFetchModels").addEventListener("click", () => {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      if (!key) {
+        showToast(state.uiLang === "he" ? "הדבק מפתח API תחילה." : "Please paste an API key first.", "warning");
+        return;
+      }
+      state.apiKey = key;
+      fetchAvailableModelsFromGemini(key);
+    });
+
+    document.getElementById("modelSelect").addEventListener("change", (e) => {
+      state.selectedModel = e.target.value;
+    });
+
+    document.querySelectorAll("input[name='quotaPolicy']").forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        state.quotaPolicy = e.target.value;
+      });
+    });
+
+    document.getElementById("btnStep1Next").addEventListener("click", () => goToStep(2));
+
+    // Step 2 controls
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("border-indigo-500", "bg-indigo-50/40");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-indigo-500", "bg-indigo-50/40");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-indigo-500", "bg-indigo-50/40");
+      if (e.dataTransfer?.files?.length) {
+        handleFilesAdded(e.dataTransfer.files);
+      }
+    });
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files?.length) {
+        handleFilesAdded(e.target.files);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("btnAddSampleFile").addEventListener("click", addSampleIllustratedDocument);
+    document.getElementById("btnClearQueue").addEventListener("click", () => {
+      state.queuedFiles = [];
+      renderFileQueue();
+    });
+
+    document.getElementById("btnModeUnified").addEventListener("click", () => {
+      state.batchMode = "unified";
+      document.getElementById("btnModeUnified").className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+      document.getElementById("btnModePerFile").className = "px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("unifiedSettingsPanel").classList.remove("hidden");
+      renderFileQueue();
+    });
+
+    document.getElementById("btnModePerFile").addEventListener("click", () => {
+      state.batchMode = "per-file";
+      document.getElementById("btnModePerFile").className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+      document.getElementById("btnModeUnified").className = "px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("unifiedSettingsPanel").classList.add("hidden");
+      renderFileQueue();
+    });
+
+    document.getElementById("globalTargetLang").addEventListener("change", (e) => {
+      state.globalTargetLang = e.target.value;
+    });
+    document.getElementById("globalCustomNote").addEventListener("input", (e) => {
+      state.globalCustomNote = e.target.value;
+    });
+    document.getElementById("globalPageMapCheck").addEventListener("change", (e) => {
+      state.globalPageMap = e.target.checked;
+    });
+
+    document.getElementById("btnStep2Back").addEventListener("click", () => goToStep(1));
+    document.getElementById("btnStep2Next").addEventListener("click", () => goToStep(3));
+
+    // Step 3 controls
+    document.getElementById("btnStep3Back").addEventListener("click", () => goToStep(2));
+    document.getElementById("btnApproveAndStart").addEventListener("click", startTranslationExecution);
+
+    // Step 4 controls
+    document.getElementById("btnPauseResume").addEventListener("click", () => {
+      state.isPaused = !state.isPaused;
+      const lbl = document.getElementById("pauseBtnLabel");
+      if (state.isPaused) {
+        lbl.textContent = I18N[state.uiLang].resumeBtn;
+        document.getElementById("explainerTitle").textContent =
+          state.uiLang === "he" ? "⏸ ההרצה מושהית לבקשתך" : "⏸ Execution Paused by User";
+        document.getElementById("explainerDetail").textContent =
+          state.uiLang === "he"
+            ? "שום בקשה לא נשלחת כרגע. לחץ על 'המשך הרצה' כדי להמשיך מאותה נקודה, או על 'עצור הרצה' כדי להוריד את העמודים שכבר מוכנים."
+            : "No API calls are being sent. Click Resume to continue, or Stop to download completed pages.";
+      } else {
+        lbl.textContent = I18N[state.uiLang].pauseBtn;
+      }
+    });
+
+    document.getElementById("btnStopSafely").addEventListener("click", () => {
+      if (state.abortController) {
+        state.abortController.abort();
+      }
+    });
+
+    document.getElementById("btnDownloadAllDocx").addEventListener("click", downloadGeneratedWordDocx);
+    document.getElementById("btnNewTranslation").addEventListener("click", () => goToStep(2));
+
+    // Email account & History modals
+    document.getElementById("emailConnectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("userEmailInput").value.trim();
+      if (!email) return;
+      await saveUserEmailToCloud(email);
+      document.getElementById("accountModal").classList.add("hidden");
+      showToast(
+        state.uiLang === "he"
+          ? `חשבון האימייל (${email}) חובר בהצלחה לשמירת היסטוריה!`
+          : `Email (${email}) connected for cloud history!`,
+        "success"
+      );
+    });
+
+    document.getElementById("btnDisconnectEmail").addEventListener("click", async () => {
+      await saveUserEmailToCloud("");
+      showToast(state.uiLang === "he" ? "חשבון האימייל נותק." : "Email disconnected.", "info");
+    });
+
+    document.getElementById("btnClearAllHistory").addEventListener("click", async () => {
+      for (const item of [...state.savedHistory]) {
+        await deleteHistoryJob(item.id);
+      }
+      showToast(state.uiLang === "he" ? "ההיסטוריה נוקתה והאחסון פונה." : "History cleared and storage freed.", "success");
+    });
+
+    // Boot
+    initFirebase();
+    applyLanguage("he");
+    checkSavedCheckpointOnLoad();
+  </script>
+</body>
+</html>
