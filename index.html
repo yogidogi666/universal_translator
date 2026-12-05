@@ -2914,10 +2914,13 @@
     }
 
     function groupBlocksIntoLayoutRows(rawBlocks, isDocRtl) {
-      const filteredBlocks = filterOverlappingTableFigures(rawBlocks || []);
+      const normalizedRaw = (rawBlocks || []).map((b) =>
+        b && b.type === "header_footer" ? { ...b, type: "paragraph" } : b
+      );
+      const filteredBlocks = filterOverlappingTableFigures(normalizedRaw);
       const indexedBlocks = filteredBlocks
         .map((b, origIdx) => (b ? { ...b, _origIdx: origIdx } : null))
-        .filter((b) => b && b.type !== "header_footer");
+        .filter(Boolean);
       if (indexedBlocks.length === 0) return [];
 
       const getRect = (blk) => {
@@ -3102,17 +3105,23 @@
         .replace(/\s*```$/i, "")
         .trim();
 
+      const normalizeBlocks = (list) =>
+        filterOverlappingTableFigures(
+          (Array.isArray(list) ? list : []).map((b) =>
+            b && b.type === "header_footer" ? { ...b, type: "paragraph" } : b
+          )
+        );
+
       try {
         const parsed = JSON.parse(cleaned);
-        const rawBlocks = Array.isArray(parsed.blocks) ? parsed.blocks : [];
         return {
-          blocks: filterOverlappingTableFigures(rawBlocks),
+          blocks: normalizeBlocks(parsed.blocks),
           wasTruncated: false,
         };
       } catch {
         const salvaged = salvageTruncatedBlocksJson(cleaned);
         return {
-          blocks: filterOverlappingTableFigures(salvaged),
+          blocks: normalizeBlocks(salvaged),
           wasTruncated: true,
         };
       }
@@ -3173,7 +3182,7 @@
     }
 
     function sliceCanvasVerticalHalf(sourceCanvas, isTopHalf) {
-      const halfRatio = 0.52;
+      const halfRatio = 0.55;
       const sh = Math.max(40, Math.floor(sourceCanvas.height * halfRatio));
       const sy = isTopHalf ? 0 : Math.max(0, sourceCanvas.height - sh);
 
@@ -3210,7 +3219,7 @@
       const extraRules = [];
       if (includeOriginalTerms) {
         extraRules.push(
-          "For technical/professional terms, proper names, and acronyms, include the original source-language term in parentheses immediately after its translation, e.g., 'המונח המתורגם (Original Term)'."
+          "Include the original source-language term in parentheses ONLY for rare technical/domain-specific terms, proper names, or acronyms (e.g., 'המונח המקצועי (Technical Term)'). Do NOT add parentheses after ordinary everyday words, verbs, or common phrases so the translation remains concise."
         );
       }
       if (sessionGlossary && sessionGlossary.size > 0) {
@@ -3227,13 +3236,14 @@
       }
 
       const systemPrompt =
-        `You are an expert document layout analyzer and professional human-sounding translator. ` +
-        `Translate all text on the page naturally and accurately into ${targetLang}. ` +
+        `You are an expert document layout analyzer and thorough professional human translator. ` +
+        `Translate 100% of ALL visible text on the page naturally and completely into ${targetLang} — including every heading, paragraph, sidebar box, table cell, footnote, label, and caption — without omitting, summarizing, or shortening any text. ` +
         `${customNote ? "Additional instruction: " + customNote + ". " : ""}` +
         `${extraRules.join(" ")} ` +
         `Detect every content block in reading order with normalized box_2d = [ymin, xmin, ymax, xmax] (0..1000). ` +
-        `Classify each block's type as one of: 'heading', 'paragraph', 'table', 'list', 'equation', 'figure', 'caption', or 'header_footer'. ` +
+        `Classify each block's type as one of: 'heading', 'paragraph', 'table', 'list', 'equation', 'figure', or 'caption'. ` +
         `Rules per type: ` +
+        `- Translate all running headers, footers, sidebars, and footnotes as 'paragraph' blocks so zero text is ever dropped. ` +
         `- For 'table', populate 'tableRows' as an array of row objects, each containing 'cells' (an array of cell objects with 'text', 'colspan', 'rowspan', and 'isHeader'), and set 'text' to "". ` +
         `  Table merging & header rules: ` +
         `  1) If a cell is merged horizontally across N columns, return it ONCE with colspan: N and do NOT add redundant empty cells for the covered columns in that row. ` +
@@ -3241,14 +3251,13 @@
         `  3) Identify top or side header rows/columns and mark those cells with isHeader: true (and regular data cells with isHeader: false). ` +
         `- For 'list', set 'ordered' (boolean: true if numbered, false if bulleted), populate 'items' as an array of translated item strings, and set 'text' to "". ` +
         `- For 'equation', put the mathematical formula/equation in 'text'. ` +
-        `- For 'figure', set 'box_2d' around the diagram/chart/image and set 'text' to translated internal diagram labels (or "" if pure photo). ` +
-        `- For 'header_footer', classify running page headers, footers, and original page numbers so they can be filtered out.`;
+        `- Classify a block as 'figure' ONLY if it is an actual illustration, diagram, chart, or photograph (not text paragraphs or tables); set 'box_2d' around the graphic and set 'text' to translated internal diagram labels (or "" if pure photo).`;
 
       const userParts = [
         {
           text: rawTextContext
-            ? `Translate the following extracted document page content accurately into ${targetLang} and structure it into blocks:\n\n${rawTextContext}`
-            : `Analyze layout, detect figures/tables/lists/equations with box_2d, and translate into ${targetLang}.`,
+            ? `Translate 100% of the following extracted document page content completely into ${targetLang} and structure every part into blocks:\n\n${rawTextContext}`
+            : `Analyze layout and translate 100% of all visible text on this entire page into ${targetLang} without skipping any section.`,
         },
         { inlineData: { mimeType: "image/jpeg", data: base64Data } },
       ];
@@ -3258,6 +3267,7 @@
         systemInstruction: { parts: [{ text: systemPrompt }] },
         generationConfig: {
           temperature: 0.15,
+          maxOutputTokens: 65536,
           responseMimeType: "application/json",
           responseSchema: {
             type: "OBJECT",
@@ -3347,7 +3357,7 @@
             const bottomCanvas = sliceCanvasVerticalHalf(sourceCanvas, false);
 
             const topBlocks = await callGeminiVisionWithRetry(
-              topCanvas.toDataURL("image/jpeg", 0.85),
+              topCanvas.toDataURL("image/jpeg", 0.92),
               targetLang,
               activeModel,
               customNote,
@@ -3360,7 +3370,7 @@
             );
 
             const bottomBlocks = await callGeminiVisionWithRetry(
-              bottomCanvas.toDataURL("image/jpeg", 0.85),
+              bottomCanvas.toDataURL("image/jpeg", 0.92),
               targetLang,
               activeModel,
               customNote,
@@ -3373,14 +3383,15 @@
             );
 
             const remappedTop = topBlocks.map((b) => {
-              if (Array.isArray(b.box_2d) && b.box_2d.length === 4) {
-                const [y1, x1, y2, x2] = b.box_2d;
+              const normalized = b && b.type === "header_footer" ? { ...b, type: "paragraph" } : { ...b };
+              if (Array.isArray(normalized.box_2d) && normalized.box_2d.length === 4) {
+                const [y1, x1, y2, x2] = normalized.box_2d;
                 return {
-                  ...b,
-                  box_2d: [Math.round(y1 * 0.52), x1, Math.round(y2 * 0.52), x2],
+                  ...normalized,
+                  box_2d: [Math.round(y1 * 0.55), x1, Math.round(y2 * 0.55), x2],
                 };
               }
-              return b;
+              return normalized;
             });
 
             const topTextSet = new Set(
@@ -3388,6 +3399,7 @@
             );
 
             const remappedBottom = bottomBlocks
+              .map((b) => (b && b.type === "header_footer" ? { ...b, type: "paragraph" } : { ...b }))
               .filter((b) => {
                 const txt = (b.text || "").trim();
                 return !(txt && topTextSet.has(txt));
@@ -3398,9 +3410,9 @@
                   return {
                     ...b,
                     box_2d: [
-                      Math.min(1000, Math.round(480 + y1 * 0.52)),
+                      Math.min(1000, Math.round(450 + y1 * 0.55)),
                       x1,
-                      Math.min(1000, Math.round(480 + y2 * 0.52)),
+                      Math.min(1000, Math.round(450 + y2 * 0.55)),
                       x2,
                     ],
                   };
@@ -3408,13 +3420,13 @@
                 return b;
               });
 
-            return filterOverlappingTableFigures(
-              [...remappedTop, ...remappedBottom].filter((b) => b.type !== "header_footer")
-            );
+            return filterOverlappingTableFigures([...remappedTop, ...remappedBottom]);
           }
 
           return filterOverlappingTableFigures(
-            parsedResult.blocks.filter((b) => b && b.type !== "header_footer")
+            parsedResult.blocks
+              .filter(Boolean)
+              .map((b) => (b.type === "header_footer" ? { ...b, type: "paragraph" } : b))
           );
         }
 
@@ -3484,7 +3496,7 @@
         return `[BLOCK ${idx} | PARAGRAPH]: ${b.text}`;
       });
 
-      const jpegUrl = previewCanvas.toDataURL("image/jpeg", 0.85);
+      const jpegUrl = previewCanvas.toDataURL("image/jpeg", 0.92);
 
       const translatedFromGemini = await callGeminiVisionWithRetry(
         jpegUrl,
@@ -3674,7 +3686,7 @@
             if (fileItem.type === "docx" && fileItem.structuredDocxPages) {
               const logicalPage = fileItem.structuredDocxPages[p - 1] || { blocks: [] };
               const previewCanvas = await renderDocxLogicalPagePreviewCanvas(logicalPage, p, fileItem.name);
-              const pageThumbDataUrl = previewCanvas.toDataURL("image/jpeg", 0.85);
+              const pageThumbDataUrl = previewCanvas.toDataURL("image/jpeg", 0.92);
 
               const blocks = await translateStructuredDocxLogicalPage(
                 logicalPage,
@@ -3732,7 +3744,7 @@
             }
 
             const workingCanvas = enhanceContrast ? applyContrastEnhancement(rawCanvas, 1.38) : rawCanvas;
-            const apiJpegDataUrl = workingCanvas.toDataURL("image/jpeg", 0.85);
+            const apiJpegDataUrl = workingCanvas.toDataURL("image/jpeg", 0.92);
 
             const blocks = await callGeminiVisionWithRetry(
               apiJpegDataUrl,
