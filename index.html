@@ -27,9 +27,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- JSZip for reading .docx text/media/tables and generating valid .docx Word files -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- pdf-lib & @pdf-lib/fontkit for generating In-Place Overlay PDFs with full Hebrew/Arabic Unicode support -->
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <!-- html2canvas & jsPDF for crisp 1:1 A4 PDF export matching the translated preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
     body {
@@ -534,7 +534,7 @@
           <div class="space-y-1 flex-1">
             <div id="explainerTitle" class="text-xs sm:text-sm font-bold text-indigo-950">קורא את העמוד ומתרגם...</div>
             <p id="explainerDetail" class="text-xs text-indigo-800 leading-relaxed">
-              המערכת מזהה את הפסקאות, הטבלאות, העמודות, הכותרות והתמונות בעמוד כדי לשמור עליהן מסודרות בדיוק כמו במקור.
+              המערכת מזהה את הפסקאות, הטבלאות (כולל תאים ממוזגים), העמודות, הכותרות והתמונות בעמוד כדי לשמור עליהן מסודרות בדיוק כמו במקור.
             </p>
           </div>
         </div>
@@ -617,9 +617,9 @@
       </div>
       <div class="space-y-3.5 text-sm text-slate-600 leading-relaxed">
         <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
-          <h4 class="font-bold text-indigo-950 mb-1" data-i18n="guideFeature1Title">1. שומר על התמונות, הטבלאות והעיצוב במקום</h4>
+          <h4 class="font-bold text-indigo-950 mb-1" data-i18n="guideFeature1Title">1. שומר על התמונות, הטבלאות המורכבות והעיצוב במקום</h4>
           <p data-i18n="guideFeature1Desc">
-            במקום להעתיק טקסט יבש ולאבד את התמונות, העמודות והתרשימים, המערכת מזהה את מיקום כל בלוק בעמוד, גוזרת תמונות באיכות גבוהה ומשחזרת פריסה דו-עמודית וטבלאות מלאות.
+            במקום להעתיק טקסט יבש ולאבד את התמונות, העמודות והתרשימים, המערכת מזהה את מיקום כל בלוק בעמוד, גוזרת תמונות באיכות גבוהה ומשחזרת פריסה דו-עמודית וטבלאות כולל תאים ממוזגים לרוחב ולגובה.
           </p>
         </div>
         <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
@@ -631,7 +631,7 @@
         <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
           <h4 class="font-bold text-amber-950 mb-1" data-i18n="guideFeature3Title">3. בחירה בין קובץ Word לעריכה או PDF זהה למקור</h4>
           <p data-i18n="guideFeature3Desc">
-            בסיום התרגום תוכל להוריד קובץ Word מסודר בגופן Arial לעריכה חופשית, או קובץ PDF עם שכבת-על מדויקת שמחליפה את הטקסט ישירות על גבי העמוד המקורי.
+            בסיום התרגום תוכל להוריד קובץ Word מסודר בגופן Arial לעריכה חופשית, או קובץ PDF נקי התואם לתצוגה המקדימה.
           </p>
         </div>
       </div>
@@ -813,12 +813,12 @@
         liveEditHintBadge: "עריכה חיה פעילה — שינויים נשמרים אוטומטית",
         openTranslationBtn: "פתח תרגום להורדה",
         modalGuideTitle: "איך האתר עובד?",
-        guideFeature1Title: "1. שומר על התמונות, הטבלאות והעיצוב במקום",
-        guideFeature1Desc: "במקום להעתיק טקסט יבש ולאבד את התמונות, העמודות והתרשימים, המערכת מזהה את מיקום כל בלוק בעמוד, גוזרת תמונות באיכות גבוהה ומשחזרת פריסה דו-עמודית וטבלאות מלאות.",
+        guideFeature1Title: "1. שומר על התמונות, הטבלאות המורכבות והעיצוב במקום",
+        guideFeature1Desc: "במקום להעתיק טקסט יבש ולאבד את התמונות, העמודות והתרשימים, המערכת מזהה את מיקום כל בלוק בעמוד, גוזרת תמונות באיכות גבוהה ומשחזרת פריסה דו-עמודית וטבלאות כולל תאים ממוזגים לרוחב ולגובה.",
         guideFeature2Title: "2. תצוגה משווה ועריכה חיה לפני ההורדה",
         guideFeature2Desc: "עבור ל\"תצוגה משווה\" כדי לראות את עמוד המקור מול התרגום עם הדגשה אוטומטית של כל פסקה במקור, ולחץ על כל טקסט או תא בטבלה כדי לתקן אותו ישירות לפני ההורדה.",
         guideFeature3Title: "3. בחירה בין קובץ Word לעריכה או PDF זהה למקור",
-        guideFeature3Desc: "בסיום התרגום תוכל להוריד קובץ Word מסודר בגופן Arial לעריכה חופשית, או קובץ PDF עם שכבת-על מדויקת שמחליפה את הטקסט ישירות על גבי העמוד המקורי.",
+        guideFeature3Desc: "בסיום התרגום תוכל להוריד קובץ Word מסודר בגופן Arial לעריכה חופשית, או קובץ PDF נקי התואם לתצוגה המקדימה.",
         gotItBtn: "הבנתי, תודה!",
         accountModalTitle: "שמירת רשימת תרגומים בענן",
         accountModalDesc: "אפשר לחבר כתובת אימייל כדי לשמור תיעוד של המסמכים שתרגמת ולראות מתי תורגם כל קובץ. (לא חובה לשימוש באתר).",
@@ -914,12 +914,12 @@
         liveEditHintBadge: "Live editing active — changes save automatically",
         openTranslationBtn: "Open Translation to Download",
         modalGuideTitle: "How does this site work?",
-        guideFeature1Title: "1. Keeps Images, Tables & Dual-Column Layout in Place",
-        guideFeature1Desc: "Instead of stripping raw text away from visuals, the system detects each block's coordinates, reconstructs dual-column layouts, and places cropped figures and native tables right where they belong.",
+        guideFeature1Title: "1. Keeps Images, Merged Tables & Dual-Column Layout in Place",
+        guideFeature1Desc: "Instead of stripping raw text away from visuals, the system detects each block's coordinates, reconstructs dual-column layouts, and preserves complex tables including colspan, rowspan, and multi-row headers.",
         guideFeature2Title: "2. Interactive Split View & Live Editing Before Download",
         guideFeature2Desc: "Switch to Split View to compare the original page side-by-side with automatic source bounding-box highlights, and click any text or table cell to edit directly before exporting.",
-        guideFeature3Title: "3. Choose Editable Word or Original-Layout PDF",
-        guideFeature3Desc: "Download a clean Word (.docx) file in Arial font for editing, or an in-place overlay PDF that preserves your exact original page visual layout.",
+        guideFeature3Title: "3. Choose Editable Word or Clean 1:1 PDF",
+        guideFeature3Desc: "Download a clean Word (.docx) file in Arial font with native merged cells, or a clean 1:1 PDF matching the preview.",
         gotItBtn: "Got it, thanks!",
         accountModalTitle: "Save Translation History in Cloud",
         accountModalDesc: "Optionally link your email address to keep a log of translated files.",
@@ -1086,7 +1086,6 @@
             tx.onerror = () => reject(tx.error);
           });
 
-          // Enforce retention cap of 8 most recent full documents
           const allDocs = await this.getAllCompletedDocuments();
           if (allDocs.length > this.maxSavedDocs) {
             const toDelete = allDocs.slice(this.maxSavedDocs);
@@ -1185,7 +1184,7 @@
       isPaused: false,
       abortController: null,
       completedDocuments: [],
-      vaultDocsMap: new Map(), // id -> full document record from IndexedDB
+      vaultDocsMap: new Map(),
       firebaseUser: null,
       connectedEmail: "",
       savedHistory: [],
@@ -1203,8 +1202,12 @@
         .replace(/'/g, "&#39;");
     }
 
+    function stripHiddenBidiControls(str) {
+      return String(str ?? "").replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");
+    }
+
     function escapeXml(str) {
-      return String(str ?? "")
+      return stripHiddenBidiControls(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1410,7 +1413,6 @@
       const vaultDocs = await LocalVaultDB.getAllCompletedDocuments();
       state.vaultDocsMap = new Map(vaultDocs.map((d) => [d.id, d]));
 
-      // Ensure any locally stored full document in IndexedDB is visible in savedHistory
       const existingVaultIds = new Set(state.savedHistory.map((h) => h.vaultId || h.id));
       let addedFromVault = false;
       for (const vDoc of vaultDocs) {
@@ -1571,14 +1573,12 @@
         return;
       }
 
-      // Deep clone so edits update state & IndexedDB cleanly
       const clonedDoc = JSON.parse(JSON.stringify(fullDoc));
       clonedDoc.vaultId = fullDoc.id;
       state.completedDocuments = [clonedDoc];
 
       document.getElementById("historyModal").classList.add("hidden");
 
-      // Switch directly to Step 3 Result Preview without requiring API key re-entry
       state.currentStep = 3;
       document.querySelectorAll(".step-panel").forEach((panel, idx) => {
         panel.classList.toggle("hidden", idx + 1 !== 3);
@@ -1835,7 +1835,219 @@
     }
 
     // =========================================================================
-    // 9. STEP 2: FILE UPLOAD (.PDF, IMAGES, .DOCX WITH MEDIA/TABLES, .TXT)
+    // 9. COMPLEX TABLE GRID NORMALIZER (Colspan, Rowspan, Headers & Legacy Rows)
+    // =========================================================================
+    /**
+     * Normalizes a table block into a verified occupancy-checked grid.
+     * Supports both the new `tableRows: [{ cells: [{ text, colspan, rowspan, isHeader }] }]`
+     * schema and legacy `rows: string[][]` arrays from older saved history.
+     * Returns:
+     *  - `totalCols`: exact column count across the table
+     *  - `rows`: array of `{ isHeaderRow, cells: [{ cell, rawCellIdx, colStart, colspan, rowspan, isHeader }] }`
+     *  - `gridSlots`: 2D array `[r][c]` of `{ kind: 'start'|'v_merge_cont'|'h_covered', ... }` for Word XML
+     */
+    function normalizeTableGrid(blk) {
+      if (!blk || blk.type !== "table") {
+        return { totalCols: 0, rows: [], gridSlots: [] };
+      }
+
+      // Migrate legacy blk.rows (string[][]) seamlessly into canonical blk.tableRows
+      if ((!Array.isArray(blk.tableRows) || blk.tableRows.length === 0) && Array.isArray(blk.rows) && blk.rows.length > 0) {
+        blk.tableRows = blk.rows.map((rowArr, rIdx) => ({
+          cells: (Array.isArray(rowArr) ? rowArr : []).map((val) => ({
+            text: String(val ?? ""),
+            colspan: 1,
+            rowspan: 1,
+            isHeader: rIdx === 0,
+          })),
+        }));
+      }
+
+      if (!Array.isArray(blk.tableRows) || blk.tableRows.length === 0) {
+        return { totalCols: 0, rows: [], gridSlots: [] };
+      }
+
+      // Ensure each row object has a valid `cells` array
+      const rawRows = blk.tableRows.filter((r) => r && Array.isArray(r.cells));
+      blk.tableRows = rawRows;
+      const numRows = rawRows.length;
+      if (numRows === 0) {
+        return { totalCols: 0, rows: [], gridSlots: [] };
+      }
+
+      // Pass 1: Compute true maximum column count accounting for active rowspans & colspans
+      const pass1Occupied = Array.from({ length: numRows }, () => ({}));
+      let maxColUsed = 1;
+
+      for (let r = 0; r < numRows; r++) {
+        let c = 0;
+        const cells = rawRows[r].cells;
+        for (let idx = 0; idx < cells.length; idx++) {
+          while (pass1Occupied[r][c]) {
+            c++;
+          }
+          const rawCell = cells[idx] || {};
+          const cs = Math.max(1, Math.min(32, parseInt(rawCell.colspan, 10) || 1));
+          const rs = Math.max(1, Math.min(numRows - r, parseInt(rawCell.rowspan, 10) || 1));
+
+          for (let rr = r; rr < r + rs; rr++) {
+            for (let cc = c; cc < c + cs; cc++) {
+              pass1Occupied[rr][cc] = true;
+            }
+          }
+          c += cs;
+          if (c > maxColUsed) maxColUsed = c;
+        }
+        // Account for vertical merges extending into row `r` beyond the last explicit cell
+        for (const colKey of Object.keys(pass1Occupied[r])) {
+          const colNum = Number(colKey) + 1;
+          if (colNum > maxColUsed) maxColUsed = colNum;
+        }
+      }
+
+      const totalCols = Math.max(1, maxColUsed);
+
+      // Pass 2: Build strict occupancy matrix, clamp spans to grid boundaries, and pad short rows
+      const occupied = Array.from({ length: numRows }, () => Array(totalCols).fill(false));
+      const gridSlots = Array.from({ length: numRows }, () => Array(totalCols).fill(null));
+      const normalizedRows = [];
+
+      for (let r = 0; r < numRows; r++) {
+        const rawCells = rawRows[r].cells;
+        const placedCells = [];
+        let c = 0;
+
+        for (let rawIdx = 0; rawIdx < rawCells.length; rawIdx++) {
+          while (c < totalCols && occupied[r][c]) {
+            c++;
+          }
+          if (c >= totalCols) break;
+
+          let cellObj = rawCells[rawIdx];
+          if (!cellObj || typeof cellObj !== "object") {
+            cellObj = { text: String(cellObj ?? ""), colspan: 1, rowspan: 1, isHeader: r === 0 };
+            rawCells[rawIdx] = cellObj;
+          }
+
+          // Clamp colspan so it neither exceeds totalCols nor collides with occupied cells
+          const requestedCs = Math.max(1, Math.min(totalCols - c, parseInt(cellObj.colspan, 10) || 1));
+          let validCs = 1;
+          while (validCs < requestedCs && !occupied[r][c + validCs]) {
+            validCs++;
+          }
+
+          // Clamp rowspan so it neither exceeds numRows nor collides with occupied cells below
+          const requestedRs = Math.max(1, Math.min(numRows - r, parseInt(cellObj.rowspan, 10) || 1));
+          let validRs = 1;
+          while (validRs < requestedRs) {
+            let canExtend = true;
+            for (let cc = c; cc < c + validCs; cc++) {
+              if (occupied[r + validRs][cc]) {
+                canExtend = false;
+                break;
+              }
+            }
+            if (!canExtend) break;
+            validRs++;
+          }
+
+          const isHeader = typeof cellObj.isHeader === "boolean" ? cellObj.isHeader : r === 0;
+          cellObj.text = String(cellObj.text ?? "");
+          cellObj.colspan = validCs;
+          cellObj.rowspan = validRs;
+          cellObj.isHeader = isHeader;
+
+          // Mark occupied matrix and populate gridSlots for Word OpenXML emission
+          for (let rr = r; rr < r + validRs; rr++) {
+            for (let cc = c; cc < c + validCs; cc++) {
+              occupied[rr][cc] = true;
+              if (rr === r && cc === c) {
+                gridSlots[rr][cc] = {
+                  kind: "start",
+                  cell: cellObj,
+                  colStart: c,
+                  colspan: validCs,
+                  rowspan: validRs,
+                  isHeader,
+                };
+              } else if (rr > r && cc === c) {
+                gridSlots[rr][cc] = {
+                  kind: "v_merge_cont",
+                  colspan: validCs,
+                };
+              } else {
+                gridSlots[rr][cc] = {
+                  kind: "h_covered",
+                };
+              }
+            }
+          }
+
+          placedCells.push({
+            cell: cellObj,
+            rawCellIdx: rawIdx,
+            colStart: c,
+            colspan: validCs,
+            rowspan: validRs,
+            isHeader,
+          });
+
+          c += validCs;
+        }
+
+        // Auto-pad any remaining unoccupied columns at the end/gaps of row `r`
+        const rowDefaultHeader =
+          placedCells.length > 0 ? placedCells.every((pc) => pc.isHeader) : r === 0;
+
+        for (let col = 0; col < totalCols; col++) {
+          if (!occupied[r][col]) {
+            const fillerCell = {
+              text: "",
+              colspan: 1,
+              rowspan: 1,
+              isHeader: rowDefaultHeader,
+            };
+            const newRawIdx = rawCells.length;
+            rawCells.push(fillerCell);
+
+            occupied[r][col] = true;
+            gridSlots[r][col] = {
+              kind: "start",
+              cell: fillerCell,
+              colStart: col,
+              colspan: 1,
+              rowspan: 1,
+              isHeader: rowDefaultHeader,
+            };
+
+            placedCells.push({
+              cell: fillerCell,
+              rawCellIdx: newRawIdx,
+              colStart: col,
+              colspan: 1,
+              rowspan: 1,
+              isHeader: rowDefaultHeader,
+            });
+          }
+        }
+
+        placedCells.sort((a, b) => a.colStart - b.colStart);
+
+        normalizedRows.push({
+          isHeaderRow: placedCells.length > 0 && placedCells.every((pc) => pc.isHeader),
+          cells: placedCells,
+        });
+      }
+
+      return {
+        totalCols,
+        rows: normalizedRows,
+        gridSlots,
+      };
+    }
+
+    // =========================================================================
+    // 10. STEP 2: FILE UPLOAD (.PDF, IMAGES, .DOCX WITH MEDIA/TABLES, .TXT)
     // =========================================================================
     const ALLOWED_EXTENSIONS = new Set(["pdf", "png", "jpg", "jpeg", "webp", "txt", "docx"]);
 
@@ -1863,7 +2075,8 @@
 
     /**
      * Parses an incoming .docx archive structurally, preserving embedded images
-     * (word/media/*), native tables (<w:tbl>), headings, lists, and explicit page breaks.
+     * (word/media/*), native tables with gridSpan/vMerge/tblHeader into `tableRows`,
+     * headings, lists, and explicit page breaks.
      */
     async function extractStructuredPagesFromDocx(file) {
       const buf = await file.arrayBuffer();
@@ -1945,23 +2158,63 @@
         const tag = child.tagName;
 
         if (tag === "w:tbl") {
-          const rows = [];
-          for (const tr of Array.from(child.getElementsByTagName("w:tr"))) {
+          const tableRows = [];
+          const activeVerticalMerges = new Map(); // colIndex -> starting cell object
+          const trList = Array.from(child.getElementsByTagName("w:tr"));
+
+          trList.forEach((tr, rIdx) => {
+            const trPr = tr.getElementsByTagName("w:trPr")[0];
+            const hasTblHeader = trPr ? trPr.getElementsByTagName("w:tblHeader").length > 0 : false;
             const rowCells = [];
+            let colCursor = 0;
+
             for (const tc of Array.from(tr.children)) {
               if (tc.tagName !== "w:tc") continue;
+              const tcPr = tc.getElementsByTagName("w:tcPr")[0];
+              const gridSpanEl = tcPr?.getElementsByTagName("w:gridSpan")[0];
+              const colspan = gridSpanEl ? Math.max(1, parseInt(gridSpanEl.getAttribute("w:val"), 10) || 1) : 1;
+
+              const vMergeEl = tcPr?.getElementsByTagName("w:vMerge")[0];
+              const vMergeVal = vMergeEl ? (vMergeEl.getAttribute("w:val") || "continue") : null;
+
               const cellText = Array.from(tc.getElementsByTagName("w:p"))
                 .map((p) => extractParagraphText(p).trim())
                 .filter(Boolean)
                 .join(" ");
-              rowCells.push(cellText);
+
+              if (vMergeEl && vMergeVal !== "restart") {
+                // Continuation of an active vertical merge from a row above
+                const rootCell = activeVerticalMerges.get(colCursor);
+                if (rootCell) {
+                  rootCell.rowspan = (rootCell.rowspan || 1) + 1;
+                }
+                colCursor += colspan;
+                continue;
+              }
+
+              const isHeaderCell = hasTblHeader || rIdx === 0;
+              const cellObj = {
+                text: cellText,
+                colspan,
+                rowspan: 1,
+                isHeader: isHeaderCell,
+              };
+
+              if (vMergeEl && vMergeVal === "restart") {
+                activeVerticalMerges.set(colCursor, cellObj);
+              } else {
+                activeVerticalMerges.delete(colCursor);
+              }
+
+              rowCells.push(cellObj);
+              colCursor += colspan;
             }
-            if (rowCells.length > 0) {
-              rows.push(rowCells);
-            }
-          }
-          if (rows.length > 0) {
-            rawElements.push({ type: "table", rows, text: "" });
+
+            tableRows.push({ cells: rowCells });
+          });
+
+          if (tableRows.length > 0) {
+            rawElements.push({ type: "table", tableRows, text: "" });
           }
           continue;
         }
@@ -2041,7 +2294,7 @@
         } else if (blk.type === "list") {
           weight = Math.max(2, blk.items.length);
         } else if (blk.type === "table") {
-          weight = Math.max(4, blk.rows.length * 2);
+          weight = Math.max(4, (blk.tableRows?.length || 1) * 2);
         } else if (blk.type === "figure") {
           weight = 8;
         }
@@ -2144,8 +2397,8 @@
     }
 
     /**
-     * Renders a rich visual canvas of a logical .docx page (including embedded images,
-     * headings, lists, and table grids) so Overlay PDF export & Split View work identically on .docx too!
+     * Renders a visual preview canvas of a logical .docx page (including embedded images,
+     * headings, lists, and complex merged tables) so Split View works identically on .docx too.
      */
     async function renderDocxLogicalPagePreviewCanvas(logicalPage, pageNum, fileName) {
       const canvas = document.createElement("canvas");
@@ -2191,37 +2444,46 @@
           continue;
         }
 
-        if (blk.type === "table" && Array.isArray(blk.rows) && blk.rows.length > 0) {
-          const rowH = 30;
-          const totalH = Math.min(360, blk.rows.length * rowH);
-          const cols = Math.max(1, blk.rows[0].length);
-          const colW = maxWidth / cols;
-          const startY = y;
+        if (blk.type === "table") {
+          const normTable = normalizeTableGrid(blk);
+          if (normTable.rows.length > 0) {
+            const rowH = 30;
+            const cols = Math.max(1, normTable.totalCols);
+            const colW = maxWidth / cols;
+            const startY = y;
 
-          ctx.strokeStyle = "#cbd5e1";
-          ctx.lineWidth = 1;
-          for (let r = 0; r < blk.rows.length && y + rowH <= 1070; r++) {
-            if (r === 0) {
-              ctx.fillStyle = "#f1f5f9";
-              ctx.fillRect(50, y, maxWidth, rowH);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1;
+            for (let r = 0; r < normTable.rows.length && y + rowH <= 1070; r++) {
+              const placedCells = normTable.rows[r].cells;
+              for (const pc of placedCells) {
+                const cellX = 50 + pc.colStart * colW;
+                const cellW = pc.colspan * colW;
+                const cellH = Math.min(1070 - y, pc.rowspan * rowH);
+                if (pc.isHeader) {
+                  ctx.fillStyle = "#eef2ff";
+                  ctx.fillRect(cellX, y, cellW, cellH);
+                } else {
+                  ctx.fillStyle = "#ffffff";
+                  ctx.fillRect(cellX, y, cellW, cellH);
+                }
+                ctx.strokeRect(cellX, y, cellW, cellH);
+                ctx.fillStyle = "#1e293b";
+                ctx.font = pc.isHeader ? "bold 13px Heebo, Inter, sans-serif" : "13px Heebo, Inter, sans-serif";
+                const cellStr = String(pc.cell.text || "").slice(0, 32 * pc.colspan);
+                ctx.fillText(cellStr, cellX + 6, y + 20);
+              }
+              y += rowH;
             }
-            for (let c = 0; c < cols; c++) {
-              ctx.strokeRect(50 + c * colW, y, colW, rowH);
-              ctx.fillStyle = "#1e293b";
-              ctx.font = r === 0 ? "bold 13px Heebo, Inter, sans-serif" : "13px Heebo, Inter, sans-serif";
-              const cellStr = String(blk.rows[r]?.[c] || "").slice(0, 32);
-              ctx.fillText(cellStr, 56 + c * colW, y + 20);
-            }
-            y += rowH;
+            blk.box_2d = [
+              Math.round((startY / canvas.height) * 1000),
+              Math.round((50 / canvas.width) * 1000),
+              Math.round((Math.max(y, startY + rowH) / canvas.height) * 1000),
+              Math.round(((50 + maxWidth) / canvas.width) * 1000),
+            ];
+            y += 16;
+            continue;
           }
-          blk.box_2d = [
-            Math.round((startY / canvas.height) * 1000),
-            Math.round((50 / canvas.width) * 1000),
-            Math.round((Math.max(y, startY + totalH) / canvas.height) * 1000),
-            Math.round(((50 + maxWidth) / canvas.width) * 1000),
-          ];
-          y += 16;
-          continue;
         }
 
         const startY = y;
@@ -2505,7 +2767,7 @@
     }
 
     // =========================================================================
-    // 10. STEP 3A: ACCURATE SUMMARY BASED ONLY ON SELECTED PAGES
+    // 11. STEP 3A: ACCURATE SUMMARY BASED ONLY ON SELECTED PAGES
     // =========================================================================
     function buildPreRunSummary() {
       const isHe = state.uiLang === "he";
@@ -2555,7 +2817,7 @@
     }
 
     // =========================================================================
-    // 11. STEP 3B & 3C: TRANSLATION ENGINE, SPLIT VIEW & LIVE EDITING
+    // 12. STEP 3B & 3C: TRANSLATION ENGINE, SPLIT VIEW & LIVE EDITING
     // =========================================================================
     function applyContrastEnhancement(sourceCanvas, contrastFactor = 1.38) {
       const outCanvas = document.createElement("canvas");
@@ -2604,9 +2866,56 @@
       };
     }
 
+    /**
+     * Removes any 'figure' block whose box_2d overlaps by more than 40%
+     * with a 'table' block on the same page so tables are never duplicated as images.
+     */
+    function filterOverlappingTableFigures(blocks) {
+      if (!Array.isArray(blocks) || blocks.length === 0) return [];
+
+      const normalizeBox = (box2d) => {
+        if (!Array.isArray(box2d) || box2d.length !== 4) return null;
+        const [ry1, rx1, ry2, rx2] = box2d.map(Number);
+        if ([ry1, rx1, ry2, rx2].some((v) => Number.isNaN(v))) return null;
+        const y1 = Math.max(0, Math.min(1000, Math.min(ry1, ry2)));
+        const y2 = Math.max(0, Math.min(1000, Math.max(ry1, ry2)));
+        const x1 = Math.max(0, Math.min(1000, Math.min(rx1, rx2)));
+        const x2 = Math.max(0, Math.min(1000, Math.max(rx1, rx2)));
+        const w = x2 - x1;
+        const h = y2 - y1;
+        if (w <= 0 || h <= 0) return null;
+        return { y1, x1, y2, x2, area: w * h };
+      };
+
+      const tableRects = blocks
+        .filter((b) => b && b.type === "table")
+        .map((b) => normalizeBox(b.box_2d))
+        .filter(Boolean);
+
+      if (tableRects.length === 0) return blocks;
+
+      return blocks.filter((blk) => {
+        if (!blk || blk.type !== "figure") return true;
+        const figRect = normalizeBox(blk.box_2d);
+        if (!figRect) return true;
+
+        const overlapsTable = tableRects.some((tRect) => {
+          const ix1 = Math.max(tRect.x1, figRect.x1);
+          const iy1 = Math.max(tRect.y1, figRect.y1);
+          const ix2 = Math.min(tRect.x2, figRect.x2);
+          const iy2 = Math.min(tRect.y2, figRect.y2);
+          if (ix2 <= ix1 || iy2 <= iy1) return false;
+          const intersectionArea = (ix2 - ix1) * (iy2 - iy1);
+          return intersectionArea / tRect.area > 0.4;
+        });
+
+        return !overlapsTable;
+      });
+    }
+
     function groupBlocksIntoLayoutRows(rawBlocks, isDocRtl) {
-      // Attach original block index (_origIdx) so live edits always map back to the exact block
-      const indexedBlocks = (rawBlocks || [])
+      const filteredBlocks = filterOverlappingTableFigures(rawBlocks || []);
+      const indexedBlocks = filteredBlocks
         .map((b, origIdx) => (b ? { ...b, _origIdx: origIdx } : null))
         .filter((b) => b && b.type !== "header_footer");
       if (indexedBlocks.length === 0) return [];
@@ -2795,14 +3104,15 @@
 
       try {
         const parsed = JSON.parse(cleaned);
+        const rawBlocks = Array.isArray(parsed.blocks) ? parsed.blocks : [];
         return {
-          blocks: Array.isArray(parsed.blocks) ? parsed.blocks : [],
+          blocks: filterOverlappingTableFigures(rawBlocks),
           wasTruncated: false,
         };
       } catch {
         const salvaged = salvageTruncatedBlocksJson(cleaned);
         return {
-          blocks: salvaged,
+          blocks: filterOverlappingTableFigures(salvaged),
           wasTruncated: true,
         };
       }
@@ -2812,14 +3122,24 @@
       if (!sessionGlossary || !Array.isArray(blocks)) return;
       const texts = [];
       for (const blk of blocks) {
+        if (!blk) continue;
         if (blk.text) texts.push(blk.text);
-        if (Array.isArray(blk.items)) texts.push(...blk.items);
-        if (Array.isArray(blk.rows)) {
-          for (const row of blk.rows) {
-            if (Array.isArray(row)) texts.push(...row);
+        if (Array.isArray(blk.items)) {
+          for (const it of blk.items) {
+            if (it) texts.push(it);
+          }
+        }
+        if (Array.isArray(blk.tableRows)) {
+          for (const row of blk.tableRows) {
+            if (row && Array.isArray(row.cells)) {
+              for (const cell of row.cells) {
+                if (cell && cell.text) texts.push(cell.text);
+              }
+            }
           }
         }
       }
+
       const combined = texts.join("\n");
       const regex = /([^\(\)\[\]\n,:;]{2,45}?)\s*\(([A-Za-z][A-Za-z0-9\s\-./&+]{1,50})\)/g;
       let match;
@@ -2914,7 +3234,11 @@
         `Detect every content block in reading order with normalized box_2d = [ymin, xmin, ymax, xmax] (0..1000). ` +
         `Classify each block's type as one of: 'heading', 'paragraph', 'table', 'list', 'equation', 'figure', 'caption', or 'header_footer'. ` +
         `Rules per type: ` +
-        `- For 'table', populate 'rows' as a 2D array of strings (rows x columns) with every cell translated individually in its exact row and column position, and set 'text' to "". ` +
+        `- For 'table', populate 'tableRows' as an array of row objects, each containing 'cells' (an array of cell objects with 'text', 'colspan', 'rowspan', and 'isHeader'), and set 'text' to "". ` +
+        `  Table merging & header rules: ` +
+        `  1) If a cell is merged horizontally across N columns, return it ONCE with colspan: N and do NOT add redundant empty cells for the covered columns in that row. ` +
+        `  2) If a cell is merged vertically across M rows, return it ONCE only in the starting row where it begins with rowspan: M, and do NOT repeat it in the rows underneath. ` +
+        `  3) Identify top or side header rows/columns and mark those cells with isHeader: true (and regular data cells with isHeader: false). ` +
         `- For 'list', set 'ordered' (boolean: true if numbered, false if bulleted), populate 'items' as an array of translated item strings, and set 'text' to "". ` +
         `- For 'equation', put the mathematical formula/equation in 'text'. ` +
         `- For 'figure', set 'box_2d' around the diagram/chart/image and set 'text' to translated internal diagram labels (or "" if pure photo). ` +
@@ -2958,12 +3282,27 @@
                     },
                     box_2d: { type: "ARRAY", items: { type: "NUMBER" } },
                     text: { type: "STRING" },
-                    rows: {
+                    tableRows: {
                       type: "ARRAY",
                       nullable: true,
                       items: {
-                        type: "ARRAY",
-                        items: { type: "STRING" },
+                        type: "OBJECT",
+                        properties: {
+                          cells: {
+                            type: "ARRAY",
+                            items: {
+                              type: "OBJECT",
+                              properties: {
+                                text: { type: "STRING" },
+                                colspan: { type: "INTEGER" },
+                                rowspan: { type: "INTEGER" },
+                                isHeader: { type: "BOOLEAN" },
+                              },
+                              required: ["text", "colspan", "rowspan", "isHeader"],
+                            },
+                          },
+                        },
+                        required: ["cells"],
                       },
                     },
                     ordered: {
@@ -3069,10 +3408,14 @@
                 return b;
               });
 
-            return [...remappedTop, ...remappedBottom].filter((b) => b.type !== "header_footer");
+            return filterOverlappingTableFigures(
+              [...remappedTop, ...remappedBottom].filter((b) => b.type !== "header_footer")
+            );
           }
 
-          return parsedResult.blocks.filter((b) => b && b.type !== "header_footer");
+          return filterOverlappingTableFigures(
+            parsedResult.blocks.filter((b) => b && b.type !== "header_footer")
+          );
         }
 
         if (response.status === 429 && attempt < 4) {
@@ -3129,7 +3472,8 @@
 
       const serializedItems = translatableBlocks.map((b, idx) => {
         if (b.type === "table") {
-          return `[BLOCK ${idx} | TABLE_JSON]: ${JSON.stringify(b.rows)}`;
+          normalizeTableGrid(b);
+          return `[BLOCK ${idx} | TABLE_ROWS_JSON]: ${JSON.stringify(b.tableRows)}`;
         }
         if (b.type === "list") {
           return `[BLOCK ${idx} | LIST_ITEMS]: ${JSON.stringify(b.items)}`;
@@ -3146,7 +3490,7 @@
         jpegUrl,
         targetLang,
         modelName,
-        `${customNote ? customNote + ". " : ""}Preserve the exact sequence of headings, paragraphs, lists, and tables (with 2D rows arrays).`,
+        `${customNote ? customNote + ". " : ""}Preserve the exact sequence of headings, paragraphs, lists, and tables (with tableRows preserving colspan, rowspan, and isHeader).`,
         signal,
         {
           ...options,
@@ -3449,8 +3793,8 @@
                 ? `Translating ${batchSize} pages in parallel (${batchPageNums.join(", ")})`
                 : `Translating Page ${batchPageNums[0]}`,
               isHe
-                ? `שומר על מונחים עקביים, טבלאות, עמודות, תמונות ורצף בין העמודים ל-${targetLang}...`
-                : `Preserving glossary consistency, tables, dual-column layout, figures, and continuity into ${targetLang}...`
+                ? `שומר על מונחים עקביים, טבלאות (כולל מיזוגי תאים), עמודות, תמונות ורצף בין העמודים ל-${targetLang}...`
+                : `Preserving glossary consistency, complex merged tables, dual-column layout, figures, and continuity into ${targetLang}...`
             );
 
             const waveGlossarySnapshot = new Map(sessionGlossary);
@@ -3498,7 +3842,6 @@
           updateLiveFilesList();
           await LocalVaultDB.remove("active_checkpoint");
 
-          // Save the complete translated document into IndexedDB (retaining last 8 full docs)
           const savedVaultId = await persistCompletedDocToVault(docRecord);
 
           await saveCompletedJobToCloud({
@@ -3643,25 +3986,32 @@
         return `<h4 ${metaAttrs} data-edit-kind="text" contenteditable="true" spellcheck="false" class="text-base sm:text-lg font-extrabold text-slate-900 mt-2 mb-2 rounded-md px-1 -mx-1 cursor-text outline-none">${formatHtmlWithBidiIsolation(blk.text, isDocRtl)}</h4>`;
       }
 
-      if (blk.type === "table" && Array.isArray(blk.rows) && blk.rows.length > 0) {
-        const rowsHtml = blk.rows
-          .map((row, rIdx) => {
-            const cellTag = rIdx === 0 ? "th" : "td";
-            const rowBg = rIdx === 0 ? "bg-slate-100 font-bold text-slate-900" : "bg-white text-slate-700";
-            const cellsHtml = (Array.isArray(row) ? row : [])
-              .map(
-                (cell, cIdx) =>
-                  `<${cellTag} data-edit-kind="table-cell" data-row-idx="${rIdx}" data-col-idx="${cIdx}" contenteditable="true" spellcheck="false" class="border border-slate-300 px-3 py-2 text-start align-top cursor-text outline-none focus:bg-amber-50/80">${formatHtmlWithBidiIsolation(cell, isDocRtl)}</${cellTag}>`
-              )
-              .join("");
-            return `<tr class="${rowBg}">${cellsHtml}</tr>`;
-          })
-          .join("");
-        return `
-          <div ${metaAttrs} class="my-4 overflow-x-auto rounded-xl border border-slate-300 shadow-2xs">
-            <table dir="${isDocRtl ? "rtl" : "ltr"}" class="w-full border-collapse text-xs sm:text-sm">${rowsHtml}</table>
-          </div>
-        `;
+      if (blk.type === "table") {
+        const normTable = normalizeTableGrid(blk);
+        if (normTable.rows.length > 0) {
+          const rowsHtml = normTable.rows
+            .map((normRow, rIdx) => {
+              const cellsHtml = normRow.cells
+                .map(({ cell, rawCellIdx, colspan, rowspan, isHeader }) => {
+                  const cellTag = isHeader ? "th" : "td";
+                  const cellStyleClass = isHeader
+                    ? "bg-indigo-50/90 font-bold text-slate-900"
+                    : "bg-white font-normal text-slate-700";
+                  const colspanAttr = colspan > 1 ? ` colspan="${colspan}"` : "";
+                  const rowspanAttr = rowspan > 1 ? ` rowspan="${rowspan}"` : "";
+                  return `<${cellTag}${colspanAttr}${rowspanAttr} data-edit-kind="table-cell" data-row-idx="${rIdx}" data-cell-idx="${rawCellIdx}" contenteditable="true" spellcheck="false" class="border border-slate-300 px-3 py-2 text-start align-top cursor-text outline-none focus:bg-amber-50/80 ${cellStyleClass}">${formatHtmlWithBidiIsolation(cell.text, isDocRtl)}</${cellTag}>`;
+                })
+                .join("");
+              return `<tr>${cellsHtml}</tr>`;
+            })
+            .join("");
+
+          return `
+            <div ${metaAttrs} class="my-4 overflow-x-auto rounded-xl border border-slate-300 shadow-2xs">
+              <table dir="${isDocRtl ? "rtl" : "ltr"}" class="w-full border-collapse text-xs sm:text-sm">${rowsHtml}</table>
+            </div>
+          `;
+        }
       }
 
       if (blk.type === "list" && Array.isArray(blk.items) && blk.items.length > 0) {
@@ -3884,9 +4234,14 @@
 
           if (editKind === "table-cell") {
             const rIdx = Number(editEl.getAttribute("data-row-idx"));
-            const cIdx = Number(editEl.getAttribute("data-col-idx"));
-            if (Array.isArray(blk.rows) && Array.isArray(blk.rows[rIdx])) {
-              blk.rows[rIdx][cIdx] = cleanText;
+            const cellIdx = Number(editEl.getAttribute("data-cell-idx"));
+            if (
+              Array.isArray(blk.tableRows) &&
+              blk.tableRows[rIdx] &&
+              Array.isArray(blk.tableRows[rIdx].cells) &&
+              blk.tableRows[rIdx].cells[cellIdx]
+            ) {
+              blk.tableRows[rIdx].cells[cellIdx].text = cleanText;
             }
           } else if (editKind === "list-item") {
             const itemIdx = Number(editEl.getAttribute("data-item-idx"));
@@ -3914,15 +4269,15 @@
         btn.addEventListener("click", async () => {
           const idx = Number(btn.getAttribute("data-download-pdf-idx"));
           if (state.completedDocuments[idx]) {
-            await downloadSingleOverlayPdf(state.completedDocuments[idx]);
+            await downloadSingleCleanPdf(state.completedDocuments[idx]);
           }
         });
       });
     }
 
     // =========================================================================
-    // 12. REAL .DOCX WORD EXPORT (Dual-Column Layout Tables, Native Tables,
-    //     Lists, LTR Equations, Explicit Arial Font & BiDi Parentheses Isolation)
+    // 13. REAL .DOCX WORD EXPORT (Dual-Column Layout Tables, Complex Merged
+    //     Tables with gridSpan/vMerge, Lists, LTR Equations, Arial & BiDi)
     // =========================================================================
     function getPageHeaderLabel(targetLang, pageNum) {
       const labels = {
@@ -3936,11 +4291,11 @@
       return labels[targetLang] || `— Page ${pageNum} —`;
     }
 
-    function buildBidiWordRunsXml(text, isDocRtl, extraRunPropsXml = "") {
-      const str = String(text ?? "");
+    function buildWordRunsXml(text, isDocRtl, extraRunPropsXml = "") {
+      const str = stripHiddenBidiControls(text);
       if (!str) return "";
 
-      const arialFontXml = `<w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>`;
+      const arialFontXml = `<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>`;
 
       if (!isDocRtl) {
         return `
@@ -3950,15 +4305,21 @@
           </w:r>`;
       }
 
-      const parts = str.split(/(\([A-Za-z0-9][A-Za-z0-9\s\-.,:/&+'"%()]*\))/g);
+      const ltrTokenRegex =
+        /(\([A-Za-z0-9][^()]*\)|[A-Za-z0-9]+(?:[._\-/:+@&'][A-Za-z0-9]+)*%?(?:\s+(?:\([A-Za-z0-9][^()]*\)|[A-Za-z0-9]+(?:[._\-/:+@&'][A-Za-z0-9]+)*%?))*)/g;
+      const parts = str.split(ltrTokenRegex);
+
       return parts
-        .filter((part) => part.length > 0)
+        .filter((part) => part && part.length > 0)
         .map((part) => {
-          const isParenLatin = /^\([A-Za-z0-9][A-Za-z0-9\s\-.,:/&+'"%()]*\)$/.test(part);
-          if (isParenLatin) {
+          const isLtrSegment =
+            /^(?:\([A-Za-z0-9][^()]*\)|[A-Za-z0-9]+(?:[._\-/:+@&'][A-Za-z0-9]+)*%?(?:\s+(?:\([A-Za-z0-9][^()]*\)|[A-Za-z0-9]+(?:[._\-/:+@&'][A-Za-z0-9]+)*%?))*)$/.test(
+              part
+            );
+          if (isLtrSegment) {
             return `
               <w:r>
-                <w:rPr>${arialFontXml}${extraRunPropsXml}</w:rPr>
+                <w:rPr>${arialFontXml}<w:lang w:val="en-US"/>${extraRunPropsXml}</w:rPr>
                 <w:t xml:space="preserve">${escapeXml(part)}</w:t>
               </w:r>`;
           }
@@ -3984,58 +4345,104 @@
       if (!blk || blk.type === "header_footer") return "";
       let xmlOut = "";
 
-      if (blk.type === "table" && Array.isArray(blk.rows) && blk.rows.length > 0) {
-        const rowsXml = blk.rows
-          .map((row, rIdx) => {
-            const isHeaderRow = rIdx === 0;
-            const trPrXml = isHeaderRow ? `<w:trPr><w:tblHeader/></w:trPr>` : "";
-            const shdXml = isHeaderRow ? `<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>` : "";
-            const boldXml = isHeaderRow ? `<w:b/><w:bCs/>` : "";
-            const cellsXml = (Array.isArray(row) ? row : [])
-              .map((cellText) => {
-                const cellRuns = buildBidiWordRunsXml(
-                  cellText,
+      if (blk.type === "table") {
+        const normTable = normalizeTableGrid(blk);
+        if (normTable.rows.length > 0 && normTable.totalCols > 0) {
+          const numCols = normTable.totalCols;
+          const totalTableWidthDxa = Math.max(2400, Math.round(9638 * columnWidthScale));
+          const colWidthDxa = Math.max(600, Math.floor(totalTableWidthDxa / numCols));
+          const tblGridXml = Array.from(
+            { length: numCols },
+            () => `<w:gridCol w:w="${colWidthDxa}"/>`
+          ).join("");
+
+          const rowsXml = normTable.gridSlots
+            .map((rowSlots, rIdx) => {
+              const isHeaderRow = normTable.rows[rIdx]?.isHeaderRow || false;
+              const trPrXml = isHeaderRow ? `<w:trPr><w:tblHeader/></w:trPr>` : "";
+
+              let cellsXml = "";
+              for (let c = 0; c < numCols; c++) {
+                const slot = rowSlots[c];
+                if (!slot || slot.kind === "h_covered") continue;
+
+                const spanW = colWidthDxa * (slot.colspan || 1);
+                const gridSpanXml = slot.colspan > 1 ? `<w:gridSpan w:val="${slot.colspan}"/>` : "";
+
+                if (slot.kind === "v_merge_cont") {
+                  cellsXml += `
+                    <w:tc>
+                      <w:tcPr>
+                        <w:tcW w:w="${spanW}" w:type="dxa"/>
+                        ${gridSpanXml}
+                        <w:vMerge/>
+                        <w:vAlign w:val="center"/>
+                      </w:tcPr>
+                      <w:p><w:pPr>${bidiTag}</w:pPr></w:p>
+                    </w:tc>`;
+                  continue;
+                }
+
+                // slot.kind === "start"
+                const vMergeXml = slot.rowspan > 1 ? `<w:vMerge w:val="restart"/>` : "";
+                const shdXml = slot.isHeader
+                  ? `<w:shd w:val="clear" w:color="auto" w:fill="EEF2FF"/>`
+                  : "";
+                const boldXml = slot.isHeader ? `<w:b/><w:bCs/>` : "";
+                const rawCellText = String(slot.cell?.text ?? "");
+                const cellRuns = buildWordRunsXml(
+                  rawCellText,
                   isDocRtl,
                   `${boldXml}<w:sz w:val="22"/><w:szCs w:val="22"/>`
                 );
-                return `
+
+                cellsXml += `
                   <w:tc>
-                    <w:tcPr>${shdXml}</w:tcPr>
+                    <w:tcPr>
+                      <w:tcW w:w="${spanW}" w:type="dxa"/>
+                      ${gridSpanXml}
+                      ${vMergeXml}
+                      <w:vAlign w:val="center"/>
+                      ${shdXml}
+                    </w:tcPr>
                     <w:p>
                       <w:pPr>${bidiTag}<w:spacing w:before="40" w:after="40" w:line="250" w:lineRule="auto"/></w:pPr>
                       ${cellRuns}
                     </w:p>
                   </w:tc>`;
-              })
-              .join("");
-            return `<w:tr>${trPrXml}${cellsXml}</w:tr>`;
-          })
-          .join("");
+              }
 
-        xmlOut += `
-          <w:tbl>
-            <w:tblPr>
-              ${tblBidiTag}
-              <w:tblW w:w="5000" w:type="pct"/>
-              <w:tblCellMar>
-                <w:top w:w="80" w:type="dxa"/>
-                <w:left w:w="110" w:type="dxa"/>
-                <w:bottom w:w="80" w:type="dxa"/>
-                <w:right w:w="110" w:type="dxa"/>
-              </w:tblCellMar>
-              <w:tblBorders>
-                <w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-                <w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-                <w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-                <w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-                <w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-                <w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
-              </w:tblBorders>
-            </w:tblPr>
-            ${rowsXml}
-          </w:tbl>
-          <w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr></w:p>`;
-        return xmlOut;
+              return `<w:tr>${trPrXml}${cellsXml}</w:tr>`;
+            })
+            .join("");
+
+          xmlOut += `
+            <w:tbl>
+              <w:tblPr>
+                ${tblBidiTag}
+                <w:tblW w:w="${totalTableWidthDxa}" w:type="dxa"/>
+                <w:tblLayout w:type="fixed"/>
+                <w:tblCellMar>
+                  <w:top w:w="80" w:type="dxa"/>
+                  <w:left w:w="110" w:type="dxa"/>
+                  <w:bottom w:w="80" w:type="dxa"/>
+                  <w:right w:w="110" w:type="dxa"/>
+                </w:tblCellMar>
+                <w:tblBorders>
+                  <w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                  <w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                  <w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                  <w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                  <w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+                </w:tblBorders>
+              </w:tblPr>
+              <w:tblGrid>${tblGridXml}</w:tblGrid>
+              ${rowsXml}
+            </w:tbl>
+            <w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr></w:p>`;
+          return xmlOut;
+        }
       }
 
       if (blk.type === "list" && Array.isArray(blk.items) && blk.items.length > 0) {
@@ -4044,7 +4451,7 @@
           : `<w:ind w:left="360" w:hanging="220"/>`;
         blk.items.forEach((itemText, iIdx) => {
           const prefix = blk.ordered ? `${iIdx + 1}. ` : "• ";
-          const itemRuns = buildBidiWordRunsXml(
+          const itemRuns = buildWordRunsXml(
             prefix + itemText,
             isDocRtl,
             `<w:sz w:val="24"/><w:szCs w:val="24"/>`
@@ -4063,7 +4470,7 @@
           <w:p>
             <w:pPr><w:jc w:val="center"/><w:spacing w:before="100" w:after="120" w:line="260" w:lineRule="auto"/></w:pPr>
             <w:r>
-              <w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>
+              <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>
               <w:t xml:space="preserve">${escapeXml(blk.text)}</w:t>
             </w:r>
           </w:p>`;
@@ -4130,7 +4537,7 @@
           ? `<w:jc w:val="center"/><w:spacing w:before="40" w:after="120" w:line="250" w:lineRule="auto"/>`
           : `<w:spacing w:before="60" w:after="140" w:line="276" w:lineRule="auto"/>`;
 
-        const runsXml = buildBidiWordRunsXml(
+        const runsXml = buildWordRunsXml(
           blk.text,
           isDocRtl,
           `${boldXml}${italicXml}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`
@@ -4167,7 +4574,7 @@
         }
 
         const pageHeaderText = getPageHeaderLabel(docItem.targetLang, pg.pageNumber);
-        const headerRunsXml = buildBidiWordRunsXml(
+        const headerRunsXml = buildWordRunsXml(
           pageHeaderText,
           isDocRtl,
           `<w:color w:val="64748B"/><w:sz w:val="18"/><w:szCs w:val="18"/>`
@@ -4309,7 +4716,7 @@
       zip.file(
         "word/_rels/document.xml.rels",
         `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+        <Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
           <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
           ${imageRelsXml}
         </Relationships>`
@@ -4364,394 +4771,132 @@
     }
 
     // =========================================================================
-    // 13. IN-PLACE OVERLAY PDF ENGINE (pdf-lib + @pdf-lib/fontkit + Unicode TTF)
+    // 14. CLEAN 1:1 A4 PDF EXPORT (html2canvas 1.4.1 + jsPDF 2.5.1)
     // =========================================================================
-    const cachedPdfFontBytes = {
-      hebrewRegular: null,
-      hebrewBold: null,
-      arabicRegular: null,
-    };
+    function renderCleanPdfBlockHtml(blk, isDocRtl) {
+      if (!blk || blk.type === "header_footer") return "";
 
-    const HEBREW_REGULAR_FONT_URLS = [
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/heebo/Heebo%5Bwght%5D.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/rubik/Rubik%5Bwght%5D.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/miriamlibre/MiriamLibre-Regular.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/varelaround/VarelaRound-Regular.ttf",
-    ];
+      if (blk.type === "heading") {
+        return `<h2 style="margin: 10px 0 8px 0; font-size: 18px; font-weight: 800; line-height: 1.35; color: #0f172a;">${formatHtmlWithBidiIsolation(blk.text, isDocRtl)}</h2>`;
+      }
 
-    const HEBREW_BOLD_FONT_URLS = [
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/miriamlibre/MiriamLibre-Bold.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/heebo/Heebo%5Bwght%5D.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/rubik/Rubik%5Bwght%5D.ttf",
-    ];
+      if (blk.type === "table") {
+        const normTable = normalizeTableGrid(blk);
+        if (normTable.rows.length > 0) {
+          const rowsHtml = normTable.rows
+            .map((normRow) => {
+              const cellsHtml = normRow.cells
+                .map(({ cell, colspan, rowspan, isHeader }) => {
+                  const cellTag = isHeader ? "th" : "td";
+                  const rowBg = isHeader ? "#eef2ff" : "#ffffff";
+                  const fontWeight = isHeader ? "700" : "400";
+                  const cellColor = isHeader ? "#0f172a" : "#1e293b";
+                  const colspanAttr = colspan > 1 ? ` colspan="${colspan}"` : "";
+                  const rowspanAttr = rowspan > 1 ? ` rowspan="${rowspan}"` : "";
+                  return `<${cellTag}${colspanAttr}${rowspanAttr} style="border: 1px solid #cbd5e1; padding: 7px 10px; text-align: start; vertical-align: middle; font-weight: ${fontWeight}; color: ${cellColor}; background-color: ${rowBg}; font-size: 12.5px; line-height: 1.45;">${formatHtmlWithBidiIsolation(cell.text, isDocRtl)}</${cellTag}>`;
+                })
+                .join("");
+              return `<tr>${cellsHtml}</tr>`;
+            })
+            .join("");
 
-    const ARABIC_REGULAR_FONT_URLS = [
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Regular.ttf",
-      "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/heebo/Heebo%5Bwght%5D.ttf",
-    ];
+          return `
+            <div style="margin: 12px 0; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+              <table dir="${isDocRtl ? "rtl" : "ltr"}" style="width: 100%; border-collapse: collapse; table-layout: auto;">
+                ${rowsHtml}
+              </table>
+            </div>
+          `;
+        }
+      }
 
-    async function fetchFirstWorkingFontBytes(urlList) {
-      for (const url of urlList) {
-        try {
-          const resp = await fetch(url);
-          if (!resp.ok) continue;
-          const buf = await resp.arrayBuffer();
-          if (buf && buf.byteLength > 8000) {
-            return new Uint8Array(buf);
+      if (blk.type === "list" && Array.isArray(blk.items) && blk.items.length > 0) {
+        const listTag = blk.ordered ? "ol" : "ul";
+        const listStyleType = blk.ordered ? "decimal" : "disc";
+        const itemsHtml = blk.items
+          .map(
+            (it) =>
+              `<li style="margin-bottom: 5px; font-size: 13.5px; line-height: 1.6; color: #1e293b;">${formatHtmlWithBidiIsolation(it, isDocRtl)}</li>`
+          )
+          .join("");
+        return `<${listTag} style="margin: 10px 0; padding-inline-start: 22px; list-style-type: ${listStyleType}; color: #1e293b;">${itemsHtml}</${listTag}>`;
+      }
+
+      if (blk.type === "equation" && blk.text) {
+        return `
+          <div dir="ltr" style="margin: 10px 0; padding: 9px 14px; border-radius: 6px; background-color: #f8fafc; border: 1px solid #cbd5e1; font-family: 'Courier New', monospace; font-size: 13px; color: #0f172a; text-align: center;">
+            ${escapeHtml(blk.text)}
+          </div>
+        `;
+      }
+
+      if (blk.type === "figure" && blk.croppedDataUrl) {
+        return `
+          <div style="margin: 12px 0; padding: 10px; border-radius: 8px; background-color: #f8fafc; border: 1px solid #cbd5e1; text-align: center;">
+            <img src="${blk.croppedDataUrl}" alt="Figure" style="max-height: 280px; max-width: 100%; display: block; margin: 0 auto; border-radius: 4px; border: 1px solid #e2e8f0;" />
+            ${
+              blk.text
+                ? `<div style="margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 6px; background-color: #ffffff; border: 1px solid #c7d2fe; font-size: 12px; font-weight: 500; color: #1e1b4b;">${formatHtmlWithBidiIsolation(blk.text, isDocRtl)}</div>`
+                : ""
+            }
+          </div>
+        `;
+      }
+
+      if (blk.type === "caption") {
+        return `<p style="margin: 2px 0 10px 0; font-size: 11.5px; font-style: italic; color: #64748b; text-align: center;">${formatHtmlWithBidiIsolation(blk.text, isDocRtl)}</p>`;
+      }
+
+      return `<p style="margin: 0 0 10px 0; font-size: 13.5px; line-height: 1.65; color: #1e293b;">${formatHtmlWithBidiIsolation(blk.text, isDocRtl)}</p>`;
+    }
+
+    function buildCleanPdfPageElement(docItem, pg, isDocRtl, isHe) {
+      const pageEl = document.createElement("div");
+      pageEl.setAttribute("dir", isDocRtl ? "rtl" : "ltr");
+      pageEl.style.width = "794px";
+      pageEl.style.minHeight = "1123px";
+      pageEl.style.boxSizing = "border-box";
+      pageEl.style.backgroundColor = "#ffffff";
+      pageEl.style.color = "#1e293b";
+      pageEl.style.padding = "44px 48px";
+      pageEl.style.fontFamily = "'Heebo', 'Inter', Arial, sans-serif";
+
+      const layoutRows = groupBlocksIntoLayoutRows(pg.blocks, isDocRtl);
+      const blocksHtml = layoutRows
+        .map((row) => {
+          if (row.kind === "single") {
+            return renderCleanPdfBlockHtml(row.block, isDocRtl);
           }
-        } catch {
-          // Try next font mirror
-        }
-      }
-      throw new Error("Could not load Unicode TTF font for PDF generation.");
-    }
-
-    async function embedUnicodeFontsForPdf(pdfDoc, targetLang) {
-      if (window.fontkit) {
-        pdfDoc.registerFontkit(window.fontkit);
-      }
-
-      if (targetLang === "Arabic") {
-        if (!cachedPdfFontBytes.arabicRegular) {
-          cachedPdfFontBytes.arabicRegular = await fetchFirstWorkingFontBytes(ARABIC_REGULAR_FONT_URLS);
-        }
-        const regularFont = await pdfDoc.embedFont(cachedPdfFontBytes.arabicRegular, { subset: false });
-        return { regularFont, boldFont: regularFont };
-      }
-
-      if (!cachedPdfFontBytes.hebrewRegular) {
-        cachedPdfFontBytes.hebrewRegular = await fetchFirstWorkingFontBytes(HEBREW_REGULAR_FONT_URLS);
-      }
-      if (!cachedPdfFontBytes.hebrewBold) {
-        try {
-          cachedPdfFontBytes.hebrewBold = await fetchFirstWorkingFontBytes(HEBREW_BOLD_FONT_URLS);
-        } catch {
-          cachedPdfFontBytes.hebrewBold = cachedPdfFontBytes.hebrewRegular;
-        }
-      }
-
-      const regularFont = await pdfDoc.embedFont(cachedPdfFontBytes.hebrewRegular, { subset: false });
-      const boldFont = await pdfDoc.embedFont(cachedPdfFontBytes.hebrewBold, { subset: false });
-      return { regularFont, boldFont };
-    }
-
-    async function loadDataUrlToOffscreenCanvas(dataUrl) {
-      const img = await new Promise((resolve, reject) => {
-        const i = new Image();
-        i.onload = () => resolve(i);
-        i.onerror = reject;
-        i.src = dataUrl;
-      });
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth || img.width || 794;
-      canvas.height = img.naturalHeight || img.height || 1123;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      return { canvas, ctx };
-    }
-
-    function sampleBoxBackgroundColor(ctx, canvasW, canvasH, box2d) {
-      try {
-        const [ry1, rx1, ry2, rx2] = box2d.map(Number);
-        const px1 = Math.max(0, Math.min(canvasW - 1, Math.floor((Math.min(rx1, rx2) / 1000) * canvasW)));
-        const px2 = Math.max(px1 + 1, Math.min(canvasW - 1, Math.ceil((Math.max(rx1, rx2) / 1000) * canvasW)));
-        const py1 = Math.max(0, Math.min(canvasH - 1, Math.floor((Math.min(ry1, ry2) / 1000) * canvasH)));
-        const py2 = Math.max(py1 + 1, Math.min(canvasH - 1, Math.ceil((Math.max(ry1, ry2) / 1000) * canvasH)));
-
-        const samples = [];
-        const addSample = (x, y) => {
-          const sx = Math.max(0, Math.min(canvasW - 1, Math.round(x)));
-          const sy = Math.max(0, Math.min(canvasH - 1, Math.round(y)));
-          const d = ctx.getImageData(sx, sy, 1, 1).data;
-          samples.push([d[0], d[1], d[2]]);
-        };
-
-        const steps = 14;
-        const outOffset = 3;
-        for (let s = 0; s <= steps; s++) {
-          const t = s / steps;
-          const x = px1 + t * (px2 - px1);
-          const y = py1 + t * (py2 - py1);
-          addSample(x, py1 - outOffset);
-          addSample(x, py2 + outOffset);
-          addSample(px1 - outOffset, y);
-          addSample(px2 + outOffset, y);
-        }
-
-        const buckets = new Map();
-        for (const [r, g, b] of samples) {
-          const key = `${Math.round(r / 12) * 12},${Math.round(g / 12) * 12},${Math.round(b / 12) * 12}`;
-          const entry = buckets.get(key) || { count: 0, sumR: 0, sumG: 0, sumB: 0, lum: 0 };
-          entry.count += 1;
-          entry.sumR += r;
-          entry.sumG += g;
-          entry.sumB += b;
-          entry.lum = (entry.sumR + entry.sumG + entry.sumB) / (3 * entry.count);
-          buckets.set(key, entry);
-        }
-
-        const allBuckets = Array.from(buckets.values());
-        const lightBuckets = allBuckets.filter((b) => b.lum >= 140);
-        const candidates = lightBuckets.length > 0 ? lightBuckets : allBuckets;
-        candidates.sort((a, b) => b.count - a.count);
-
-        const best = candidates[0];
-        if (best && best.count > 0) {
-          return {
-            r: Math.round(best.sumR / best.count) / 255,
-            g: Math.round(best.sumG / best.count) / 255,
-            b: Math.round(best.sumB / best.count) / 255,
-          };
-        }
-      } catch {
-        // Fallback to clean white if pixel read fails
-      }
-      return { r: 1, g: 1, b: 1 };
-    }
-
-    function mirrorBracketsForRtl(str) {
-      const mirrorMap = {
-        "(": ")",
-        ")": "(",
-        "[": "]",
-        "]": "[",
-        "{": "}",
-        "}": "{",
-        "<": ">",
-        ">": "<",
-      };
-      return str.replace(/[()[\]{}<>]/g, (ch) => mirrorMap[ch] || ch);
-    }
-
-    function toVisualOrderForPdfLib(logicalLine, isRtlParagraph) {
-      const line = String(logicalLine ?? "");
-      if (!line || !isRtlParagraph) return line;
-
-      const hasRtlChars = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line);
-      if (!hasRtlChars) return line;
-
-      const tokenRegex = /(\([A-Za-z0-9][A-Za-z0-9\s\-.,:/&+'"%()]*\)|[A-Za-z0-9]+(?:[.,:/\-_+&'][A-Za-z0-9]+)*%?)/g;
-      const runs = [];
-      let lastIndex = 0;
-      let match;
-
-      while ((match = tokenRegex.exec(line)) !== null) {
-        if (match.index > lastIndex) {
-          const rtlChunk = line.slice(lastIndex, match.index);
-          const reversedRtl = mirrorBracketsForRtl(Array.from(rtlChunk).reverse().join(""));
-          runs.push({ dir: "rtl", text: reversedRtl });
-        }
-        runs.push({ dir: "ltr", text: match[0] });
-        lastIndex = tokenRegex.lastIndex;
-      }
-
-      if (lastIndex < line.length) {
-        const tailChunk = line.slice(lastIndex);
-        const reversedTail = mirrorBracketsForRtl(Array.from(tailChunk).reverse().join(""));
-        runs.push({ dir: "rtl", text: reversedTail });
-      }
-
-      return runs
-        .reverse()
-        .map((r) => r.text)
+          const colTemplate = row.columns.map((c) => `${c.widthPct}%`).join(" ");
+          const colsHtml = row.columns
+            .map((col) => {
+              const innerHtml = col.blocks
+                .map((b) => renderCleanPdfBlockHtml(b, isDocRtl))
+                .join("");
+              return `<div style="min-width: 0;">${innerHtml}</div>`;
+            })
+            .join("");
+          return `<div style="display: grid; grid-template-columns: ${colTemplate}; gap: 18px; align-items: start; margin-bottom: 12px;">${colsHtml}</div>`;
+        })
         .join("");
+
+      const pageBadge = isHe ? `עמוד ${pg.pageNumber}` : `Page ${pg.pageNumber}`;
+      pageEl.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #64748b; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+          <span>${escapeHtml(docItem.fileName)}</span>
+          <span>${escapeHtml(pageBadge)}</span>
+        </div>
+        <div>${blocksHtml}</div>
+      `;
+
+      return pageEl;
     }
 
-    function wrapLogicalTextForPdf(text, font, fontSize, maxWidthPt) {
-      const safeWidth = Math.max(12, maxWidthPt);
-      const paragraphs = String(text ?? "").split(/\r?\n/);
-      const wrappedLines = [];
-
-      for (const para of paragraphs) {
-        const trimmed = para.trim();
-        if (!trimmed) continue;
-
-        const words = trimmed.split(/\s+/);
-        let currentLine = "";
-
-        for (const word of words) {
-          const candidate = currentLine ? `${currentLine} ${word}` : word;
-          let candidateW = 0;
-          try {
-            candidateW = font.widthOfTextAtSize(candidate, fontSize);
-          } catch {
-            candidateW = candidate.length * fontSize * 0.5;
-          }
-
-          if (candidateW <= safeWidth || !currentLine) {
-            let wordW = 0;
-            try {
-              wordW = font.widthOfTextAtSize(word, fontSize);
-            } catch {
-              wordW = word.length * fontSize * 0.5;
-            }
-            if (!currentLine && wordW > safeWidth) {
-              let sub = "";
-              for (const ch of Array.from(word)) {
-                const nextSub = sub + ch;
-                let subW = 0;
-                try {
-                  subW = font.widthOfTextAtSize(nextSub, fontSize);
-                } catch {
-                  subW = nextSub.length * fontSize * 0.5;
-                }
-                if (subW > safeWidth && sub.length > 0) {
-                  wrappedLines.push(sub);
-                  sub = ch;
-                } else {
-                  sub = nextSub;
-                }
-              }
-              currentLine = sub;
-            } else {
-              currentLine = candidate;
-            }
-          } else {
-            wrappedLines.push(currentLine);
-            currentLine = word;
-          }
-        }
-        if (currentLine) {
-          wrappedLines.push(currentLine);
-        }
+    async function downloadSingleCleanPdf(docItem) {
+      const JsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!window.html2canvas || !JsPDFCtor || !docItem || !Array.isArray(docItem.pages) || docItem.pages.length === 0) {
+        return;
       }
-
-      return wrappedLines;
-    }
-
-    function autoFitTextIntoPdfBox(text, font, boxWidthPt, boxHeightPt, blockType = "paragraph") {
-      const padX = Math.min(4, boxWidthPt * 0.04);
-      const padY = Math.min(3, boxHeightPt * 0.05);
-      const innerW = Math.max(10, boxWidthPt - padX * 2);
-      const innerH = Math.max(8, boxHeightPt - padY * 2);
-      const lineHeightRatio = 1.24;
-
-      const charCount = Math.max(1, String(text || "").length);
-      let startSize = Math.sqrt((innerW * innerH) / (charCount * 1.45));
-
-      if (blockType === "heading") {
-        startSize = Math.min(20, Math.max(9.5, Math.min(startSize * 1.15, innerH * 0.62)));
-      } else if (blockType === "caption") {
-        startSize = Math.min(10, Math.max(7, Math.min(startSize, innerH * 0.48)));
-      } else if (blockType === "table_cell") {
-        startSize = Math.min(10, Math.max(6.5, Math.min(startSize, innerH * 0.5)));
-      } else {
-        startSize = Math.min(12.5, Math.max(7.5, startSize));
-      }
-
-      const minSize = 5.5;
-      let chosenSize = minSize;
-      let chosenLines = [];
-
-      for (let sz = startSize; sz >= minSize; sz -= 0.5) {
-        const lines = wrapLogicalTextForPdf(text, font, sz, innerW);
-        const totalHeight = lines.length * sz * lineHeightRatio;
-        if (totalHeight <= innerH) {
-          chosenSize = sz;
-          chosenLines = lines;
-          break;
-        }
-        chosenSize = sz;
-        chosenLines = lines;
-      }
-
-      const maxFitLines = Math.max(1, Math.floor(innerH / (chosenSize * lineHeightRatio)));
-      if (chosenLines.length > maxFitLines) {
-        chosenLines = chosenLines.slice(0, maxFitLines);
-      }
-
-      return {
-        fontSize: chosenSize,
-        lines: chosenLines,
-        lineHeightPt: chosenSize * lineHeightRatio,
-        padX,
-        padY,
-      };
-    }
-
-    function drawTextOverlayInsideBox(pdfPage, pageW, pageH, box2d, text, options) {
-      const {
-        bgColor,
-        font,
-        isRtlParagraph,
-        blockType = "paragraph",
-        alignCenter = false,
-        insetNorm = 0,
-      } = options;
-
-      const [ry1, rx1, ry2, rx2] = box2d.map(Number);
-      const y1Norm = Math.max(0, Math.min(1000, Math.min(ry1, ry2) + insetNorm));
-      const y2Norm = Math.max(y1Norm + 2, Math.min(1000, Math.max(ry1, ry2) - insetNorm));
-      const x1Norm = Math.max(0, Math.min(1000, Math.min(rx1, rx2) + insetNorm));
-      const x2Norm = Math.max(x1Norm + 2, Math.min(1000, Math.max(rx1, rx2) - insetNorm));
-
-      const boxLeft = (x1Norm / 1000) * pageW;
-      const boxWidth = Math.max(8, ((x2Norm - x1Norm) / 1000) * pageW);
-      const boxTopFromBottom = pageH - (y1Norm / 1000) * pageH;
-      const boxBottomFromBottom = pageH - (y2Norm / 1000) * pageH;
-      const boxHeight = Math.max(8, boxTopFromBottom - boxBottomFromBottom);
-
-      const feather = insetNorm > 0 ? 0 : 1.0;
-      pdfPage.drawRectangle({
-        x: Math.max(0, boxLeft - feather),
-        y: Math.max(0, boxBottomFromBottom - feather),
-        width: Math.min(pageW, boxWidth + feather * 2),
-        height: Math.min(pageH, boxHeight + feather * 2),
-        color: window.PDFLib.rgb(bgColor.r, bgColor.g, bgColor.b),
-      });
-
-      const cleanText = String(text ?? "").trim();
-      if (!cleanText) return;
-
-      const fit = autoFitTextIntoPdfBox(cleanText, font, boxWidth, boxHeight, blockType);
-      const darkInk = window.PDFLib.rgb(0.08, 0.1, 0.14);
-
-      const totalRenderedH = fit.lines.length * fit.lineHeightPt;
-      const extraVertSpace = Math.max(0, boxHeight - fit.padY * 2 - totalRenderedH);
-      const topOffset =
-        blockType === "table_cell" || blockType === "equation" || (blockType === "heading" && fit.lines.length === 1)
-          ? fit.padY + extraVertSpace * 0.45
-          : fit.padY;
-
-      let cursorY = boxTopFromBottom - topOffset - fit.fontSize * 0.85;
-
-      for (const logicalLine of fit.lines) {
-        if (cursorY < boxBottomFromBottom + 1) break;
-        const visualLine = toVisualOrderForPdfLib(logicalLine, isRtlParagraph);
-
-        let lineWidth = 0;
-        try {
-          lineWidth = font.widthOfTextAtSize(visualLine, fit.fontSize);
-        } catch {
-          lineWidth = visualLine.length * fit.fontSize * 0.5;
-        }
-
-        let drawX = boxLeft + fit.padX;
-        if (alignCenter) {
-          drawX = boxLeft + Math.max(fit.padX, (boxWidth - lineWidth) / 2);
-        } else if (isRtlParagraph) {
-          drawX = Math.max(boxLeft + fit.padX, boxLeft + boxWidth - fit.padX - lineWidth);
-        }
-
-        try {
-          pdfPage.drawText(visualLine, {
-            x: drawX,
-            y: cursorY,
-            size: fit.fontSize,
-            font,
-            color: darkInk,
-          });
-        } catch {
-          // Skip unencodable control characters safely
-        }
-
-        cursorY -= fit.lineHeightPt;
-      }
-    }
-
-    async function downloadSingleOverlayPdf(docItem) {
-      if (!window.PDFLib || !docItem || !Array.isArray(docItem.pages) || docItem.pages.length === 0) return;
 
       const isHe = state.uiLang === "he";
       const isDocRtl = ["Hebrew", "Arabic"].includes(docItem.targetLang);
@@ -4761,140 +4906,126 @@
       if (spinnerEl) spinnerEl.classList.remove("hidden");
       if (iconEl) iconEl.classList.add("hidden");
 
+      const offscreenStage = document.createElement("div");
+      offscreenStage.style.position = "fixed";
+      offscreenStage.style.left = "-10000px";
+      offscreenStage.style.top = "0";
+      offscreenStage.style.width = "794px";
+      offscreenStage.style.backgroundColor = "#ffffff";
+      offscreenStage.style.zIndex = "-1";
+      document.body.appendChild(offscreenStage);
+
       try {
-        const pdfDoc = await window.PDFLib.PDFDocument.create();
-        const { regularFont, boldFont } = await embedUnicodeFontsForPdf(pdfDoc, docItem.targetLang);
+        const pdf = new JsPDFCtor("p", "mm", "a4");
+        const a4WidthMm = 210;
+        const a4HeightMm = 297;
+        let isFirstPdfPage = true;
 
         for (const pg of docItem.pages) {
-          if (!pg.sourceThumbDataUrl) continue;
+          offscreenStage.innerHTML = "";
+          const pageEl = buildCleanPdfPageElement(docItem, pg, isDocRtl, isHe);
+          offscreenStage.appendChild(pageEl);
 
-          const { canvas: srcCanvas, ctx: srcCtx } = await loadDataUrlToOffscreenCanvas(pg.sourceThumbDataUrl);
-          const imgW = srcCanvas.width || pg.sourceCanvasWidth || 794;
-          const imgH = srcCanvas.height || pg.sourceCanvasHeight || 1123;
+          const imgs = Array.from(pageEl.querySelectorAll("img"));
+          await Promise.all(
+            imgs.map((img) =>
+              img.complete
+                ? Promise.resolve()
+                : new Promise((res) => {
+                    img.onload = res;
+                    img.onerror = res;
+                  })
+            )
+          );
 
-          const pageW = 595.28;
-          const pageH = pageW * (imgH / imgW);
-          const pdfPage = pdfDoc.addPage([pageW, pageH]);
-
-          const isPng = pg.sourceThumbDataUrl.startsWith("data:image/png");
-          const base64Bytes = Uint8Array.from(atob(pg.sourceThumbDataUrl.split(",")[1]), (c) => c.charCodeAt(0));
-          const embeddedBgImage = isPng
-            ? await pdfDoc.embedPng(base64Bytes)
-            : await pdfDoc.embedJpg(base64Bytes);
-
-          pdfPage.drawImage(embeddedBgImage, {
-            x: 0,
-            y: 0,
-            width: pageW,
-            height: pageH,
+          const canvas = await window.html2canvas(pageEl, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false,
+            onclone: (clonedDoc) => {
+              Array.from(clonedDoc.querySelectorAll("style")).forEach((styleTag) => {
+                const cssText = styleTag.textContent || "";
+                if (cssText.includes("oklch(") || cssText.includes("oklab(") || cssText.includes("color-mix(")) {
+                  styleTag.remove();
+                }
+              });
+            },
           });
 
-          for (const blk of pg.blocks || []) {
-            if (!blk || blk.type === "figure" || blk.type === "header_footer") continue;
-            if (!Array.isArray(blk.box_2d) || blk.box_2d.length !== 4) continue;
+          const totalImgHeightMm = (canvas.height * a4WidthMm) / canvas.width;
 
-            if (blk.type === "table" && Array.isArray(blk.rows) && blk.rows.length > 0) {
-              const [ty1, tx1, ty2, tx2] = blk.box_2d.map(Number);
-              const tableY1 = Math.min(ty1, ty2);
-              const tableY2 = Math.max(ty1, ty2);
-              const tableX1 = Math.min(tx1, tx2);
-              const tableX2 = Math.max(tx1, tx2);
+          if (totalImgHeightMm <= a4HeightMm + 1) {
+            if (!isFirstPdfPage) pdf.addPage();
+            isFirstPdfPage = false;
+            const imgData = canvas.toDataURL("image/jpeg", 0.95);
+            pdf.addImage(imgData, "JPEG", 0, 0, a4WidthMm, Math.min(a4HeightMm, totalImgHeightMm));
+          } else {
+            const sliceHeightPx = Math.floor(canvas.width * (a4HeightMm / a4WidthMm));
+            let offsetY = 0;
+            while (offsetY < canvas.height) {
+              const currentSliceH = Math.min(sliceHeightPx, canvas.height - offsetY);
+              const sliceCanvas = document.createElement("canvas");
+              sliceCanvas.width = canvas.width;
+              sliceCanvas.height = currentSliceH;
+              const sCtx = sliceCanvas.getContext("2d");
+              sCtx.fillStyle = "#ffffff";
+              sCtx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+              sCtx.drawImage(
+                canvas,
+                0,
+                offsetY,
+                canvas.width,
+                currentSliceH,
+                0,
+                0,
+                canvas.width,
+                currentSliceH
+              );
 
-              const numRows = blk.rows.length;
-              const numCols = Math.max(1, ...blk.rows.map((r) => (Array.isArray(r) ? r.length : 0)));
-              const rowSpan = (tableY2 - tableY1) / numRows;
-              const colSpan = (tableX2 - tableX1) / numCols;
-
-              for (let r = 0; r < numRows; r++) {
-                const rowCells = Array.isArray(blk.rows[r]) ? blk.rows[r] : [];
-                for (let c = 0; c < numCols; c++) {
-                  const cellBox = [
-                    tableY1 + r * rowSpan,
-                    tableX1 + c * colSpan,
-                    tableY1 + (r + 1) * rowSpan,
-                    tableX1 + (c + 1) * colSpan,
-                  ];
-                  const cellBg = sampleBoxBackgroundColor(srcCtx, imgW, imgH, cellBox);
-                  const cellText = String(rowCells[c] ?? "").trim();
-
-                  drawTextOverlayInsideBox(pdfPage, pageW, pageH, cellBox, cellText, {
-                    bgColor: cellBg,
-                    font: r === 0 ? boldFont : regularFont,
-                    isRtlParagraph: isDocRtl,
-                    blockType: "table_cell",
-                    alignCenter: false,
-                    insetNorm: 2.2,
-                  });
-                }
-              }
-              continue;
+              if (!isFirstPdfPage) pdf.addPage();
+              isFirstPdfPage = false;
+              const sliceHeightMm = (currentSliceH * a4WidthMm) / canvas.width;
+              pdf.addImage(sliceCanvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, a4WidthMm, sliceHeightMm);
+              offsetY += currentSliceH;
             }
-
-            let blockText = String(blk.text ?? "").trim();
-            if (blk.type === "list" && Array.isArray(blk.items) && blk.items.length > 0) {
-              blockText = blk.items
-                .map((it, idx) => (blk.ordered ? `${idx + 1}. ${it}` : `• ${it}`))
-                .join("\n");
-            }
-
-            const bgColor = sampleBoxBackgroundColor(srcCtx, imgW, imgH, blk.box_2d);
-            const isHeading = blk.type === "heading";
-            const isEquation = blk.type === "equation";
-            const isCaption = blk.type === "caption";
-
-            drawTextOverlayInsideBox(pdfPage, pageW, pageH, blk.box_2d, blockText, {
-              bgColor,
-              font: isHeading ? boldFont : regularFont,
-              isRtlParagraph: isEquation ? false : isDocRtl,
-              blockType: blk.type,
-              alignCenter: isEquation || isCaption,
-              insetNorm: 0,
-            });
           }
         }
 
-        const pdfBytes = await pdfDoc.save();
-        const blob = new Blob([pdfBytes], { type: "application/pdf" });
-        const downloadUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
         const baseName = docItem.fileName.replace(/\.[^/.]+$/, "");
-        a.href = downloadUrl;
-        a.download = `${baseName}_translated_overlay.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        pdf.save(`${baseName}_translated.pdf`);
       } catch (err) {
         showToast(
           isHe
             ? `שגיאה ביצירת קובץ ה-PDF: ${err.message || ""}`
-            : `Error creating Overlay PDF: ${err.message || ""}`,
+            : `Error creating PDF: ${err.message || ""}`,
           "error"
         );
       } finally {
+        offscreenStage.remove();
         if (spinnerEl) spinnerEl.classList.add("hidden");
         if (iconEl) iconEl.classList.remove("hidden");
       }
     }
 
-    async function downloadAllGeneratedOverlayPdfs() {
+    async function downloadAllGeneratedCleanPdfs() {
       if (state.completedDocuments.length === 0) return;
       for (let i = 0; i < state.completedDocuments.length; i++) {
-        await downloadSingleOverlayPdf(state.completedDocuments[i]);
+        await downloadSingleCleanPdf(state.completedDocuments[i]);
         if (i < state.completedDocuments.length - 1) {
           await new Promise((r) => setTimeout(r, 350));
         }
       }
       showToast(
         state.uiLang === "he"
-          ? "קובץ ה-PDF הדומה למקור הורד למחשב שלך!"
-          : "Original-layout PDF downloaded to your computer!",
+          ? "קובץ ה-PDF הורד למחשב שלך!"
+          : "PDF file downloaded to your computer!",
         "success"
       );
     }
 
     // =========================================================================
-    // 14. EVENT LISTENERS
+    // 15. EVENT LISTENERS
     // =========================================================================
     document.getElementById("langHeBtn").addEventListener("click", () => applyLanguage("he"));
     document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
@@ -5126,7 +5257,7 @@
       if (state.abortController) state.abortController.abort();
     });
 
-    document.getElementById("btnDownloadAllPdf").addEventListener("click", downloadAllGeneratedOverlayPdfs);
+    document.getElementById("btnDownloadAllPdf").addEventListener("click", downloadAllGeneratedCleanPdfs);
     document.getElementById("btnDownloadAllDocx").addEventListener("click", downloadAllGeneratedWordDocs);
     document.getElementById("btnNewTranslation").addEventListener("click", () => goToStep(2));
 
